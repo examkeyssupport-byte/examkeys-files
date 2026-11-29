@@ -1,12 +1,12 @@
 {
   "com.steprecurring.app": [
     {
-      "id": "step-foundation-2",
-      "title": "كتاب التأسيس – ستيب (الإصدار الثاني)",
-      "subtitle": "7 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + used to و be used to، جمل If الشرطية، الأفعال الناقصة (modals)، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-foundation-2.pdf?v=1",
-      "pages": 72,
-      "mb": 5,
+      "id": "step-foundation-3",
+      "title": "كتاب التأسيس – ستيب (الإصدار الثالث)",
+      "subtitle": "10 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المبني للمجهول، الكلام المنقول، المعدود وغير المعدود، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-foundation-3.pdf?v=1",
+      "pages": 99,
+      "mb": 7,
       "free": true
     },
     {
@@ -93,21 +93,21 @@
       "free": true
     },
     {
-      "id": "qudrat-foundation-3",
-      "title": "كتاب التأسيس – الكمي (الإصدار الثالث)",
-      "subtitle": "15 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المتباينات، الأسس والجذور، خطوات حل المسألة الكلامية، السرعة والوقت، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-3.pdf?v=1",
-      "pages": 118,
-      "mb": 9,
+      "id": "qudrat-foundation-4",
+      "title": "كتاب التأسيس – الكمي (الإصدار الرابع)",
+      "subtitle": "20 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + مسائل العدّ اليومية، الزوايا والمثلثات، المحيط والمساحة، الدائرة والمضلعات، الحجم والإحداثيات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-4.pdf?v=1",
+      "pages": 166,
+      "mb": 11,
       "free": true
     },
     {
-      "id": "qudrat-foundation-verbal-3",
-      "title": "كتاب التأسيس – اللفظي (الإصدار الثالث)",
-      "subtitle": "14 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + علاقات أقل شهرة في التناظر، معنى الكلمة الصعبة، العلاقة بين الجمل وفكرة النص، القطعة الطويلة، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-verbal-3.pdf?v=1",
-      "pages": 106,
-      "mb": 8,
+      "id": "qudrat-foundation-verbal-4",
+      "title": "كتاب التأسيس – اللفظي (الإصدار الرابع)",
+      "subtitle": "16 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الاختبار التجريبي الأول، الاختبار التجريبي الثاني، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-verbal-4.pdf?v=1",
+      "pages": 121,
+      "mb": 9,
       "free": true
     },
     {
@@ -185,21 +185,21 @@
   ],
   "com.rukhsarecurring.app": [
     {
-      "id": "rukhsa-foundation-general-1",
-      "title": "كتاب التأسيس – التربوي العام (الإصدار الأول)",
-      "subtitle": "درسان من الصفر بشرح مفصّل: النظرية السلوكية، المعرفية والبنائية، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-general-1.pdf?v=1",
-      "pages": 33,
-      "mb": 2,
+      "id": "rukhsa-foundation-general-2",
+      "title": "كتاب التأسيس – التربوي العام (الإصدار الثاني)",
+      "subtitle": "5 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + باندورا وماسلو والدافعية، الفروق الفردية والتعليم المتمايز، التخطيط وصياغة الأهداف، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-general-2.pdf?v=1",
+      "pages": 71,
+      "mb": 5,
       "free": true
     },
     {
-      "id": "rukhsa-foundation-english-1",
-      "title": "كتاب التأسيس – الإنجليزي (الإصدار الأول)",
-      "subtitle": "3 دروس من الصفر بشرح مفصّل: طرق ومداخل التدريس، التدريس التواصلي والتخطيط، نظريات الاكتساب وأخطاء المتعلم، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-english-1.pdf?v=1",
-      "pages": 58,
-      "mb": 4,
+      "id": "rukhsa-foundation-english-2",
+      "title": "كتاب التأسيس – الإنجليزي (الإصدار الثاني)",
+      "subtitle": "6 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + تدريس المهارات والقراءة والاستماع، أنواع التقويم وصفات الاختبار الجيد، الأصوات ووصفها، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-english-2.pdf?v=1",
+      "pages": 103,
+      "mb": 6,
       "free": true
     },
     {
@@ -358,39 +358,39 @@
   ],
   "com.tahsilirecurring.app": [
     {
-      "id": "tahsili-foundation-math-2",
-      "title": "كتاب التأسيس – الرياضيات (الإصدار الثاني)",
-      "subtitle": "6 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الدوال، تبسيط العبارات والجذور، الاحتمال، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-math-2.pdf?v=1",
-      "pages": 62,
-      "mb": 5,
+      "id": "tahsili-foundation-math-3",
+      "title": "كتاب التأسيس – الرياضيات (الإصدار الثالث)",
+      "subtitle": "9 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الأعداد المركبة، النهايات، الاشتقاق، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-math-3.pdf?v=1",
+      "pages": 85,
+      "mb": 7,
       "free": true
     },
     {
-      "id": "tahsili-foundation-physics-1",
-      "title": "كتاب التأسيس – الفيزياء (الإصدار الأول)",
-      "subtitle": "3 دروس من الصفر بشرح مفصّل: المتجهات والسرعة والتسارع، الحركة الدورانية، النواة والاضمحلال، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-physics-1.pdf?v=1",
-      "pages": 38,
-      "mb": 4,
+      "id": "tahsili-foundation-physics-2",
+      "title": "كتاب التأسيس – الفيزياء (الإصدار الثاني)",
+      "subtitle": "6 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الكهرباء الساكنة والمكثف، التيار والدوائر والمحول، قوانين نيوتن والجاذبية، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-physics-2.pdf?v=1",
+      "pages": 80,
+      "mb": 7,
       "free": true
     },
     {
-      "id": "tahsili-foundation-chemistry-1",
-      "title": "كتاب التأسيس – الكيمياء (الإصدار الأول)",
-      "subtitle": "3 دروس من الصفر بشرح مفصّل: تركيب الذرة، الأكسدة والاختزال، المادة وتصنيفها، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-chemistry-1.pdf?v=1",
-      "pages": 40,
-      "mb": 4,
+      "id": "tahsili-foundation-chemistry-2",
+      "title": "كتاب التأسيس – الكيمياء (الإصدار الثاني)",
+      "subtitle": "7 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المول، التوزيع الإلكتروني والجدول الدوري، الأيونات والمركبات الأيونية، الروابط التساهمية، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-chemistry-2.pdf?v=1",
+      "pages": 84,
+      "mb": 7,
       "free": true
     },
     {
-      "id": "tahsili-foundation-biology-1",
-      "title": "كتاب التأسيس – الأحياء (الإصدار الأول)",
-      "subtitle": "3 دروس من الصفر بشرح مفصّل: الفقاريات، الفيروسات والطحالب ونواقل الأمراض، الدم والمناعة، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-biology-1.pdf?v=1",
-      "pages": 48,
-      "mb": 4,
+      "id": "tahsili-foundation-biology-2",
+      "title": "كتاب التأسيس – الأحياء (الإصدار الثاني)",
+      "subtitle": "7 دروس من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المخلوقات وبيئتها، الهضم والجزيئات الحيوية، التجربة والخلية والأنسجة، الهيكل والأعصاب والهرمونات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-biology-2.pdf?v=1",
+      "pages": 105,
+      "mb": 8,
       "free": true
     },
     {
