@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 – Around Town | مراجعة ليلة الامتحان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1f2340;--muted:#5d6280;--bg:#f5f6fb;--card:#fff;--purple:#6b3fa0;--blue:#2f6fd6;--orange:#f07c1e;--green:#1f9d55;--red:#d64545;--line:#e3e5f0}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:18px}
+.en,[lang=en]{font-family:Inter,Arial,sans-serif;direction:ltr;unicode-bidi:isolate}
+header{background:linear-gradient(135deg,var(--purple),var(--blue));color:#fff;padding:34px 20px 28px;text-align:center}
+header h1{margin:0;font-size:34px;font-family:Inter,Arial,sans-serif;letter-spacing:.5px}
+header p{margin:6px 0 0;font-size:19px;opacity:.95}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--purple);background:#f1ecf8;padding:6px 12px;border-radius:20px;font-size:15px;font-weight:600}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+section{background:var(--card);border-radius:18px;padding:22px 22px 26px;margin:20px 0;box-shadow:0 2px 10px rgba(30,30,80,.06)}
+h2{margin:0 0 6px;font-size:26px;color:var(--purple)}
+h2 .num{display:inline-block;background:var(--orange);color:#fff;border-radius:10px;padding:0 10px;margin-left:8px;font-family:Inter}
+h3{margin:18px 0 8px;font-size:21px;color:var(--blue)}
+.note{background:#fff7e8;border-right:5px solid var(--orange);padding:10px 14px;border-radius:10px;margin:12px 0}
+.gold{background:#eefaf2;border-right:5px solid var(--green);padding:10px 14px;border-radius:10px;margin:12px 0}
+.warn{background:#fdeeee;border-right:5px solid var(--red);padding:10px 14px;border-radius:10px;margin:12px 0}
+.plan{counter-reset:s;list-style:none;padding:0;margin:0}
+.plan li{counter-increment:s;padding:8px 46px 8px 8px;position:relative;border-bottom:1px dashed var(--line)}
+.plan li::before{content:counter(s);position:absolute;right:6px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;line-height:30px;font-family:Inter;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.card{border:2px solid var(--line);border-radius:14px;padding:10px;text-align:center;cursor:pointer;transition:.15s;background:#fff;user-select:none}
+.card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.card .emo{font-size:34px;line-height:1.2}
+.card .w{font-family:Inter;font-weight:700;font-size:19px;direction:ltr}
+.card .ar{color:var(--muted);font-size:16px}
+.card .say{font-size:13px;color:var(--blue)}
+table{width:100%;border-collapse:collapse;margin:10px 0}
+td,th{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th{background:#f1ecf8;color:var(--purple)}
+td.en,th.en{text-align:left}
+.big{font-size:21px}
+.hl{background:#fff2a8;padding:0 3px;border-radius:4px;font-weight:700}
+.quiz{margin-top:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:#fbfbfe}
+.q .qt{font-family:Inter;direction:ltr;text-align:left;font-size:19px;font-weight:600}
+.q .qn{color:var(--muted);font-family:Inter;margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;direction:ltr;justify-content:flex-start}
+.opts button{font-family:Inter;font-size:17px;padding:7px 16px;border-radius:10px;border:2px solid #cfd3e6;background:#fff;cursor:pointer;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.ok{background:var(--green);border-color:var(--green);color:#fff}
+.opts button.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opts button:disabled{cursor:default}
+.why{display:none;margin-top:8px;font-size:16px;padding:6px 10px;border-radius:8px}
+.why.show{display:block}
+.why.ok{background:#eefaf2;color:#155c33}
+.why.bad{background:#fdeeee;color:#8a2323}
+.score{position:sticky;bottom:10px;margin-top:12px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:17px}
+.score button{font-family:inherit;background:var(--orange);border:0;color:#fff;padding:5px 12px;border-radius:8px;cursor:pointer;font-size:15px}
+.dialog{direction:ltr;text-align:left;font-family:Inter}
+.dialog .l{display:flex;gap:10px;margin:6px 0;align-items:flex-start}
+.dialog .who{min-width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dialog .A .who{background:var(--blue)}.dialog .B .who{background:var(--purple)}
+.dialog .bubble{background:#f1f4fb;border-radius:12px;padding:6px 12px;font-size:18px}
+.dialog .B .bubble{background:#f4eefa}
+.sp{border:0;background:#e8efff;color:var(--blue);border-radius:8px;padding:2px 8px;cursor:pointer;font-size:14px;margin-inline-start:6px;font-family:inherit}
+.para{direction:ltr;text-align:left;font-family:Inter;font-size:19px;line-height:1.9;background:#fbfbfe;border:1px dashed #c9cde3;border-radius:12px;padding:14px 16px}
+.compass{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;direction:ltr;margin:12px 0}
+.box{width:150px;text-align:center;border:2px solid var(--line);border-radius:14px;padding:8px;font-family:Inter}
+.box svg{width:110px;height:70px}
+.box b{display:block;font-size:17px}
+.box span{font-family:"IBM Plex Sans Arabic";color:var(--muted);font-size:15px}
+#result{display:none;text-align:center;font-size:22px;padding:16px;border-radius:14px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:10px}
+@media print{nav,.score,.sp{display:none}section{box-shadow:none;break-inside:avoid}}
+@media (max-width:600px){body{font-size:17px}header h1{font-size:27px}section{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Unit 4 · Around Town</h1>
+  <p>مراجعة ليلة الامتحان — كل اللي محتاجه عشان تعدّي وتجيب درجة حلوة 💪</p>
+</header>
+<nav>
+  <a href="#plan">الخطة</a><a href="#places">أماكن المدينة</a><a href="#prep">حروف الجر</a><a href="#there">There is / are</a><a href="#some">a / some / any</a><a href="#nature">الطبيعة</a><a href="#reading">القراءة</a><a href="#dir">الاتجاهات</a><a href="#writing">الكتابة</a><a href="#test">الاختبار النهائي</a>
+</nav>
+<main>
+
+<section id="plan">
+  <h2>🗺️ خطة الليلة (ساعة ونص تكفي)</h2>
+  <ol class="plan">
+    <li>اضغط على كروت الكلمات واسمع النطق (١٥ دقيقة) — <b>الكلمات هي أسهل درجات في الامتحان</b>.</li>
+    <li>افهم ٣ قواعد بس: حروف الجر · <span class="en">There is / There are</span> · <span class="en">a / some / any</span> (٢٠ دقيقة).</li>
+    <li>حل التمارين تحت كل قاعدة — لو غلطت، اقرأ السبب اللي بيظهر (٢٠ دقيقة).</li>
+    <li>احفظ الحوار القصير بتاع السؤال عن مكان + فقرة الكتابة الجاهزة (١٥ دقيقة).</li>
+    <li>حل <a href="#test">الاختبار النهائي</a> — لو جبت ١٦ من ٢٠ أو أكثر، إنت جاهز ✅ ونام بدري.</li>
+  </ol>
+  <div class="note">💡 أي كلمة إنجليزي عليها زر <button class="sp" onclick="say('Hello')">🔊</button> اضغطه وهتسمع نطقها.</div>
+</section>
+
+<section id="places">
+  <h2><span class="num">1</span>أماكن في المدينة <span class="en">Places in a town</span></h2>
+  <p>اضغط على الكارت عشان تسمع الكلمة. ركّز على <b>الإملاء</b> لأنها بتيجي في الامتحان.</p>
+  <div class="cards" id="placeCards"></div>
+  <h3>بنعمل إيه في كل مكان؟</h3>
+  <table>
+    <tr><th>المكان</th><th>بنعمل فيه</th></tr>
+    <tr><td class="en">a café / a restaurant</td><td>ناكل ونشرب — <span class="en">eating, meeting friends</span></td></tr>
+    <tr><td class="en">a supermarket / a shopping centre</td><td>نشتري أكل وحاجات — <span class="en">buying food</span></td></tr>
+    <tr><td class="en">a bank</td><td>نسحب فلوس — <span class="en">getting money</span></td></tr>
+    <tr><td class="en">a bus stop / a train station / a car park</td><td>السفر والمواصلات — <span class="en">travelling</span></td></tr>
+    <tr><td class="en">a cinema / a park / a square</td><td>نقابل أصحابنا ونتفسح — <span class="en">meeting friends</span></td></tr>
+  </table>
+  <div class="quiz" data-set="places"></div>
+</section>
+
+<section id="prep">
+  <h2><span class="num">2</span>حروف الجر للمكان <span class="en">Prepositions of place</span></h2>
+  <p>٤ كلمات بس — احفظ الصورة:</p>
+  <div class="compass">
+    <div class="box"><svg viewBox="0 0 110 70"><rect x="30" y="15" width="50" height="45" fill="#7cc4c4" stroke="#333"/><circle cx="55" cy="40" r="11" fill="#8a63c9"/></svg><b>in</b><span>جوّه / في</span></div>
+    <div class="box"><svg viewBox="0 0 110 70"><rect x="15" y="15" width="50" height="45" fill="#7cc4c4" stroke="#333"/><circle cx="85" cy="38" r="11" fill="#8a63c9"/></svg><b>near</b><span>قريب من</span></div>
+    <div class="box"><svg viewBox="0 0 110 70"><circle cx="20" cy="38" r="11" fill="#8a63c9"/><rect x="45" y="15" width="50" height="45" fill="#7cc4c4" stroke="#333"/></svg><b>on the left of</b><span>على شمال</span></div>
+    <div class="box"><svg viewBox="0 0 110 70"><rect x="15" y="15" width="50" height="45" fill="#7cc4c4" stroke="#333"/><circle cx="90" cy="38" r="11" fill="#8a63c9"/></svg><b>on the right of</b><span>على يمين</span></div>
+  </div>
+  <table>
+    <tr><th class="en">Preposition</th><th class="en">Example</th><th>المعنى</th></tr>
+    <tr><td class="en"><b>in</b></td><td class="en">She is <b>in</b> the supermarket. The supermarket is <b>in</b> South Street.</td><td>هي في السوبرماركت. السوبرماركت في شارع ساوث.</td></tr>
+    <tr><td class="en"><b>near</b></td><td class="en">The people are <b>near</b> the bus stop.</td><td>الناس قريبين من محطة الأتوبيس.</td></tr>
+    <tr><td class="en"><b>on the left of</b></td><td class="en">The bank is <b>on the left of</b> the café.</td><td>البنك على شمال الكافيه.</td></tr>
+    <tr><td class="en"><b>on the right of</b></td><td class="en">The restaurant is <b>on the right of</b> the cinema.</td><td>المطعم على يمين السينما.</td></tr>
+  </table>
+  <div class="gold">✅ قاعدة ذهبية: مع الشارع نستخدم <span class="hl en">in</span> → <span class="en">in Victoria Street, in Station Road</span>.<br>✅ لا تنسَ <span class="hl en">the</span> و <span class="hl en">of</span>: <span class="en">on <u>the</u> left <u>of</u></span>.</div>
+  <div class="quiz" data-set="prep"></div>
+</section>
+
+<section id="there">
+  <h2><span class="num">3</span><span class="en">There is / There are</span> (يوجد)</h2>
+  <p>بنستخدمها عشان نقول <b>"فيه"</b> حاجة في مكان.</p>
+  <table class="big">
+    <tr><th></th><th>مفرد (حاجة واحدة)</th><th>جمع (أكتر من واحدة)</th></tr>
+    <tr><td>✔ إثبات</td><td class="en">There<b>'s</b> a bank. <small>(= There is)</small></td><td class="en">There <b>are</b> two cafés.</td></tr>
+    <tr><td>✖ نفي</td><td class="en">There <b>isn't</b> a train station.</td><td class="en">There <b>aren't any</b> big shops.</td></tr>
+    <tr><td>❓ سؤال</td><td class="en"><b>Is there</b> a hotel?<br>Yes, there <b>is</b>. / No, there <b>isn't</b>.</td><td class="en"><b>Are there any</b> restaurants?<br>Yes, there <b>are</b>. / No, there <b>aren't</b>.</td></tr>
+  </table>
+  <div class="gold">✅ السر كله: بص على الكلمة اللي بعدها —<br>
+  • لو قبلها <span class="en hl">a / an</span> أو مفرد → <span class="en hl">is</span><br>
+  • لو رقم (<span class="en">two, three…</span>) أو جمع بـ <span class="en">s</span> أو <span class="en">some / a lot of</span> → <span class="en hl">are</span></div>
+  <div class="warn">❌ غلط شائع: <span class="en">There're</span> — ماتكتبهاش! اكتب <span class="en">There are</span> كاملة.<br>❌ في الإجابة القصيرة ماتختصرش: <span class="en">Yes, there <b>is</b>.</span> (مش <span class="en">Yes, there's.</span>)</div>
+  <div class="quiz" data-set="there"></div>
+</section>
+
+<section id="some">
+  <h2><span class="num">4</span><span class="en">a / an / some / any / a lot of</span></h2>
+  <table class="big">
+    <tr><th>الكلمة</th><th>إمتى؟</th><th class="en">Example</th></tr>
+    <tr><td class="en"><b>a</b></td><td>مفرد، الكلمة تبدأ بحرف ساكن</td><td class="en">There's <b>a</b> bank.</td></tr>
+    <tr><td class="en"><b>an</b></td><td>مفرد، الكلمة تبدأ بحرف متحرك <span class="en">a e i o u</span></td><td class="en">There's <b>an</b> old university.<br>There's <b>an</b> Italian restaurant.</td></tr>
+    <tr><td class="en"><b>some</b></td><td>جمع في <b>الإثبات</b> (بعض)</td><td class="en">There are <b>some</b> beautiful streets.</td></tr>
+    <tr><td class="en"><b>any</b></td><td>جمع في <b>النفي ✖</b> و<b>السؤال ❓</b></td><td class="en">There aren't <b>any</b> shops.<br>Are there <b>any</b> cafés?</td></tr>
+    <tr><td class="en"><b>a lot of</b></td><td>جمع، عدد كبير (كتير)</td><td class="en">There are <b>a lot of</b> nice cafés.</td></tr>
+  </table>
+  <div class="gold">✅ احفظ الجملة دي: <b>some للإثبات — any للنفي والسؤال</b>.</div>
+  <div class="quiz" data-set="some"></div>
+</section>
+
+<section id="nature">
+  <h2><span class="num">5</span>معالم طبيعية <span class="en">Natural features</span></h2>
+  <div class="cards" id="natureCards"></div>
+  <div class="note">🌍 معلومات من الكتاب ممكن تيجي: <span class="en">The Nile is a <b>river</b>. Mount Fuji is a <b>mountain</b> in Japan. Copacabana is a famous <b>beach</b> in Brazil. The Mediterranean is a famous <b>sea</b>. The Amazon <b>rainforest</b>. Rome has seven <b>hills</b>. Greece has about 1,400 <b>islands</b>. Canada has over three million <b>lakes</b>.</span></div>
+  <div class="quiz" data-set="nature"></div>
+</section>
+
+<section id="reading">
+  <h2><span class="num">6</span>القراءة: <span class="en">Places to visit in York</span> و <span class="en">Paris</span></h2>
+  <h3>ملخص نص York</h3>
+  <div class="para">York is a fantastic city in England. There's a famous cathedral – <b>York Minster</b> – it's <b>600 years old</b>. There's a big university and a lot of nice cafés and restaurants.<br>
+  Hotel: <b>the King's Hotel</b> in Mount Street — very friendly and <b>it isn't expensive</b>.<br>
+  Restaurant: Mike's favourite Indian restaurant is <b>Akash</b>. It's <b>near</b> the King's Hotel.<br>
+  Town near York: <b>Market Weighton</b> — there <b>isn't</b> a train station, there <b>aren't any</b> big shops, but there are some fantastic cafés.</div>
+  <h3>ملخص نص Paris</h3>
+  <div class="para">There's a river called <b>the Seine</b>. There are <b>two islands</b> in the river. There <b>aren't</b> any beaches (Paris isn't near the sea). There <b>aren't</b> any mountains, but there are <b>a lot of hills</b> – Montmartre is 130 metres high. There <b>aren't</b> any forests in Paris, but there are lakes and forests <b>near</b> the city.</div>
+  <h3>نص الكتابة: <span class="en">Vicky – My town</span></h3>
+  <div class="para">Vicky is from <b>Cáceres</b>. It's in <b>Spain</b> (she is Spanish). Cáceres is famous for its <b>historic town centre</b>. Her favourite restaurant is <b>El Horno</b>, in the centre, in Calle San Martín. The <b>Monfragüe National Park</b> is near Cáceres.</div>
+  <div class="quiz" data-set="reading"></div>
+</section>
+
+<section id="dir">
+  <h2><span class="num">7</span>السؤال عن الطريق <span class="en">Asking for directions</span></h2>
+  <p>احفظ الحوار ده زي ما هو — بيجي غالبًا "أكمل الحوار". اضغط 🔊 واسمع.</p>
+  <div class="dialog" id="dialog"></div>
+  <table>
+    <tr><th class="en">Phrase</th><th>المعنى</th></tr>
+    <tr><td class="en">Excuse me.</td><td>لو سمحت (عشان تلفت الانتباه)</td></tr>
+    <tr><td class="en">Is there a bank near here?</td><td>فيه بنك قريب من هنا؟</td></tr>
+    <tr><td class="en">Where's Market Street?</td><td>فين شارع ماركت؟</td></tr>
+    <tr><td class="en">It's down there, on the right / on the left.</td><td>هناك تحت، على اليمين / على الشمال</td></tr>
+    <tr><td class="en">I don't know. Sorry.</td><td>معرفش، آسف</td></tr>
+    <tr><td class="en">Thank you. — You're welcome. / No problem.</td><td>شكرًا — العفو / ولا يهمك</td></tr>
+  </table>
+  <div class="quiz" data-set="dir"></div>
+</section>
+
+<section id="writing">
+  <h2><span class="num">8</span>الكتابة: <span class="en">Write about your town</span></h2>
+  <p>لو جالك سؤال "اكتب فقرة عن مدينتك"، احفظ القالب ده وغيّر الكلمات الملوّنة بس:</p>
+  <div class="para">
+  The name of my town is <span class="hl">Al-Ahsa</span>. It's in <span class="hl">Saudi Arabia</span>.<br>
+  It's famous for its <span class="hl">palm trees and dates</span>.<br>
+  There's a beautiful <span class="hl">park</span> and there are a lot of good <span class="hl">restaurants</span> and <span class="hl">shops</span>.<br>
+  There's also a big <span class="hl">university</span>.<br>
+  My favourite restaurant is <span class="hl">Al Nakheel</span>. It's in <span class="hl">the centre</span>.<br>
+  There isn't a <span class="hl">beach</span> in my town, but there's a famous mountain near my town. Its name is <span class="hl">Al-Qarah</span>. It's a beautiful place!
+  </div>
+  <button class="sp" onclick="sayEl(this.previousElementSibling)">🔊 اسمع الفقرة</button>
+  <div class="note">✍️ نصايح للكتابة: ابدأ كل جملة بحرف <b>كبير</b> (Capital)، واختمها بـ <b>نقطة .</b> — واستخدم <span class="en">There's / There are / It's</span> كتير، دي اللي المدرس عايزها.</div>
+  <h3>أسئلة الكتابة اللي بتساعدك</h3>
+  <table>
+    <tr><td class="en">What is the name of your town?</td><td>اسم مدينتك إيه؟</td></tr>
+    <tr><td class="en">Where is it?</td><td>هي فين؟ (أي دولة)</td></tr>
+    <tr><td class="en">Why is it famous?</td><td>مشهورة بإيه؟</td></tr>
+    <tr><td class="en">Is there a university?</td><td>فيه جامعة؟</td></tr>
+    <tr><td class="en">What's your favourite restaurant? Where is it?</td><td>إيه مطعمك المفضل؟ فين؟</td></tr>
+    <tr><td class="en">What place can you visit near the town?</td><td>إيه المكان اللي تقدر تزوره قريب من المدينة؟</td></tr>
+  </table>
+</section>
+
+<section id="test">
+  <h2>🏆 الاختبار النهائي (٢٠ سؤال)</h2>
+  <p>زي الامتحان بالظبط. حل من غير ما تبص فوق، وبعدين شوف درجتك.</p>
+  <div class="quiz" data-set="final" data-final="1"></div>
+  <div id="result"></div>
+</section>
+
+<section>
+  <h2>📌 آخر حاجة قبل ما تنام</h2>
+  <div class="gold">
+  1) <span class="en">There <b>is</b> + a/an</span> ← مفرد &nbsp;|&nbsp; <span class="en">There <b>are</b> + some / two / a lot of</span> ← جمع<br>
+  2) <span class="en"><b>some</b></span> = إثبات &nbsp;|&nbsp; <span class="en"><b>any</b></span> = نفي وسؤال<br>
+  3) <span class="en"><b>an</b></span> قبل <span class="en">a e i o u</span>: <span class="en">an old…, an Italian…, an island</span><br>
+  4) <span class="en">Is there…? → Yes, there <b>is</b>. / No, there <b>isn't</b>.</span><br>
+  5) <span class="en">on <b>the</b> left <b>of</b> / on <b>the</b> right <b>of</b> / near / in</span><br>
+  6) في الامتحان: اقرأ السؤال كويس، ماتسيبش سؤال فاضي — حتى لو مش متأكد اختار إجابة.
+  </div>
+  <p style="text-align:center;font-size:22px">بالتوفيق يا بطل 🌟 <span class="en">Good luck!</span></p>
+</section>
+</main>
+<footer>Cutting Edge Starter · Unit 4 Around Town (pages 28–35)</footer>
+
+<script>
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>/en-GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function sayEl(el){say(el.innerText)}
+speechSynthesis&&speechSynthesis.getVoices();
+
+const places=[["☕","a café","كافيه / مقهى"],["🍽️","a restaurant","مطعم"],["🎬","a cinema","سينما"],["🏨","a hotel","فندق"],["🛒","a supermarket","سوبرماركت"],["🏦","a bank","بنك"],["🚏","a bus stop","موقف أتوبيس"],["🚆","a train station","محطة قطار"],["⛲","a square","ميدان"],["🌳","a park","حديقة / منتزه"],["🅿️","a car park","موقف سيارات"],["🏬","a shopping centre","مركز تسوق / مول"],["⛪","a cathedral","كاتدرائية (كنيسة كبيرة)"],["🎓","a university","جامعة"],["🛍️","a shop","محل"],["🛣️","a street","شارع"]];
+const nature=[["🏖️","a beach","شاطئ"],["⛰️","a hill","تل"],["🏝️","an island","جزيرة"],["💧","a lake","بحيرة"],["🏔️","a mountain","جبل"],["🌴","a rainforest","غابة مطيرة"],["🌊","a river","نهر"],["🌊","the sea","البحر"],["🌲","a forest","غابة"]];
+function cards(id,arr){document.getElementById(id).innerHTML=arr.map(([e,w,a])=>`<div class="card" onclick="say('${w}')"><div class="emo">${e}</div><div class="w">${w}</div><div class="ar">${a}</div><div class="say">🔊 اضغط</div></div>`).join('')}
+cards('placeCards',places);cards('natureCards',nature);
+
+const dlg=[["A","Excuse me."],["B","Yes?"],["A","Is there a bank near here?"],["B","Yes, there's a bank in Market Street."],["A","Where's Market Street?"],["B","It's down there, on the right."],["A","Thank you."],["B","You're welcome."]];
+document.getElementById('dialog').innerHTML=dlg.map(([w,t])=>`<div class="l ${w}"><div class="who">${w}</div><div class="bubble">${t} <button class="sp" onclick="say(\`${t}\`)">🔊</button></div></div>`).join('');
+
+// [question, options, correctIndex, arabic reason]
+const Q={
+places:[
+["We buy food in a ____ .",["bank","supermarket","bus stop"],1,"السوبرماركت = نشتري فيه أكل."],
+["We get money in a ____ .",["bank","cinema","park"],0,"البنك = نسحب منه فلوس."],
+["We watch films in a ____ .",["hotel","cinema","square"],1,"السينما = نتفرج على أفلام."],
+["We stay at night in a ____ .",["hotel","café","car park"],0,"الفندق = ننام فيه لما نسافر."],
+["We wait for the bus at the ____ .",["train station","bus stop","bank"],1,"موقف الأتوبيس = bus stop."],
+["We park the car in a ____ .",["car park","park","square"],0,"موقف العربيات = car park (مش park لوحدها = حديقة)."]],
+prep:[
+["The supermarket is ____ South Street.",["in","on","near of"],0,"مع الشارع نستخدم in."],
+["The bank is on the left ____ the café.",["in","of","to"],1,"on the left OF — لازم of."],
+["The people are ____ the bus stop.",["near","near of","on near"],0,"near لوحدها من غير of."],
+["The restaurant is on ____ right of the cinema.",["a","the","—"],1,"on THE right of — لازم the."],
+["She is ____ the supermarket.",["in","on the left","of"],0,"جوه المكان = in."]],
+there:[
+["There ____ three apples on the table.",["'s","are"],1,"three = جمع → are."],
+["There ____ a bottle of water in my bag.",["'s","are"],0,"a bottle = مفرد → 's (is)."],
+["There ____ an Italian restaurant near here.",["'s","are"],0,"an … = مفرد → 's."],
+["There ____ two people in the car.",["'s","are"],1,"two = جمع → are."],
+["There ____ a bank next to the supermarket.",["'s","are"],0,"a bank = مفرد → 's."],
+["There ____ five children in the cinema.",["'s","are"],1,"five = جمع → are."],
+["____ there a good hotel in York?",["Is","Are"],0,"a hotel مفرد → Is there…?"],
+["Are there any cafés? — Yes, there ____ .",["is","are","'re"],1,"السؤال بـ Are → الإجابة Yes, there are."],
+["Is there a train station? — No, there ____ .",["isn't","aren't","not"],0,"السؤال بـ Is → No, there isn't."]],
+some:[
+["There is ____ beautiful square in the city centre.",["a","any"],0,"مفرد في الإثبات → a."],
+["There are ____ taxis near the train station.",["any","some"],1,"جمع في الإثبات → some."],
+["Is there ____ cinema near here?",["a lot of","a"],1,"Is there + مفرد → a."],
+["Are there ____ buses to the shopping centre?",["a","any"],1,"سؤال جمع → any."],
+["There aren't ____ cheap hotels in the city centre.",["some","any"],1,"نفي → any."],
+["There are ____ big shops in this area.",["any","a lot of"],1,"إثبات جمع → a lot of (any للنفي والسؤال بس)."],
+["There isn't ____ train station in my town.",["a","an"],0,"train يبدأ بحرف ساكن → a."],
+["Are there ____ supermarkets near here?",["a","any"],1,"سؤال جمع → any."],
+["There's ____ old university.",["a","an"],1,"old يبدأ بحرف متحرك o → an."]],
+nature:[
+["The Mediterranean is a famous ____ .",["river","sea"],1,"البحر المتوسط = sea."],
+["There are about 1,400 ____ in Greece.",["seas","islands"],1,"اليونان فيها جزر كتير = islands."],
+["There are over three million ____ in Canada.",["lakes","rainforests"],0,"كندا = بحيرات lakes."],
+["The Nile is a ____ . It's about 6,650 km long.",["river","sea"],0,"النيل = نهر river."],
+["There are about 40,000 different plants in the Amazon ____ .",["hill","rainforest"],1,"الأمازون = غابة مطيرة rainforest."],
+["Mount Fuji is a ____ in Japan.",["rainforest","mountain"],1,"Mount = جبل mountain."],
+["Copacabana is a famous ____ in Brazil.",["beach","island"],0,"كوباكابانا = شاطئ beach."],
+["There are seven ____ in the city of Rome.",["beaches","hills"],1,"روما = سبع تلال hills."]],
+reading:[
+["York Minster (the cathedral) is 600 years old.",["True","False"],0,"صح: it's 600 years old."],
+["The King's Hotel is very expensive.",["True","False"],1,"غلط: it isn't expensive."],
+["Mike's favourite Indian restaurant is in the King's Hotel.",["True","False"],1,"غلط: it's NEAR the King's Hotel."],
+["There's a train station in Market Weighton.",["True","False"],1,"غلط: there isn't a train station."],
+["The shops in Market Weighton are very big.",["True","False"],1,"غلط: there aren't any big shops."],
+["What is the name of the river in Paris?",["the Nile","the Seine","the Thames"],1,"نهر باريس = the Seine."],
+["Are there any beaches in Paris?",["Yes, there are.","No, there aren't."],1,"لا، باريس مش قريبة من البحر."],
+["What nationality is Vicky?",["Italian","Spanish","English"],1,"Cáceres في إسبانيا → Spanish."]],
+dir:[
+["A: ____ me. — B: Yes?",["Sorry","Excuse","Thank"],1,"Excuse me = لو سمحت."],
+["Is there a ____ near here?",["bank","Market"],0,"Is there a bank near here?"],
+["Where's Market Street? — It's down there, on the ____ .",["right","welcome","problem"],0,"on the right / on the left."],
+["A: Thank you. — B: You're ____ .",["welcome","right","sorry"],0,"You're welcome = العفو."]],
+final:[
+["We buy food in a ____ .",["cinema","supermarket","bank"],1,"supermarket."],
+["We take the train at the ____ .",["train station","car park","square"],0,"train station."],
+["The bank is on the left ____ the hotel.",["in","of","near"],1,"on the left of."],
+["My hotel is ____ Victoria Street.",["in","of","on the left"],0,"شارع → in."],
+["There ____ a big park in my town.",["is","are"],0,"a park مفرد → is."],
+["There ____ a lot of nice cafés.",["is","are"],1,"a lot of = جمع → are."],
+["There ____ any big shops.",["isn't","aren't"],1,"any + جمع نفي → aren't."],
+["____ there any restaurants near the hotel?",["Is","Are"],1,"any restaurants جمع → Are."],
+["Is there a cinema here? — Yes, there ____ .",["is","'s","are"],0,"Yes, there is. (ماتختصرش)"],
+["There are ____ beautiful old streets.",["any","some","a"],1,"إثبات جمع → some."],
+["Are there ____ hotels in the centre?",["some","any","a"],1,"سؤال جمع → any."],
+["There's ____ island in the river.",["a","an"],1,"island يبدأ بـ i → an."],
+["There isn't ____ train station in Market Weighton.",["a","any"],0,"مفرد → a."],
+["The Nile is a ____ .",["river","mountain","beach"],0,"river."],
+["Mount Fuji is a ____ .",["lake","mountain","sea"],1,"mountain."],
+["We swim in the sea at the ____ .",["beach","hill","bank"],0,"beach."],
+["Excuse me. Where's Market Street? — It's down there, on the ____ .",["left","welcome","sorry"],0,"on the left/right."],
+["Thank you. — You're ____ .",["problem","welcome","right"],1,"You're welcome."],
+["Which sentence is correct?",["There're two cafés.","There are two cafés.","There is two cafés."],1,"There are كاملة، ومش There're."],
+["Which sentence is correct?",["There are a bank.","There is a bank.","There is any banks."],1,"There is + a + مفرد."]]
+};
+
+document.querySelectorAll('.quiz').forEach(box=>{
+  const set=Q[box.dataset.set],fin=box.dataset.final;let done=0,right=0;
+  box.innerHTML=set.map((q,i)=>`<div class="q" data-i="${i}"><div class="qt"><span class="qn">${i+1}.</span>${q[0]} <button class="sp" onclick="say(this.parentNode.innerText.replace(/^\\d+\\./,'').replace('🔊','').replace(/_+/g,'blank'))">🔊</button></div><div class="opts">${q[1].map((o,j)=>`<button data-j="${j}">${o}</button>`).join('')}</div><div class="why"></div></div>`).join('')+
+  `<div class="score"><span>${fin?'درجتك':'نتيجتك'}: <b class="sc">0</b> / ${set.length}</span><button class="again">↻ حل تاني</button></div>`;
+  const upd=()=>{box.querySelector('.sc').textContent=right;
+    if(fin&&done===set.length){const r=document.getElementById('result');r.style.display='block';
+      const p=right/set.length;r.style.background=p>=.8?'#eefaf2':p>=.5?'#fff7e8':'#fdeeee';
+      r.innerHTML=`درجتك <b>${right} / ${set.length}</b><br>`+(p>=.8?'🎉 ممتاز! إنت جاهز للامتحان — نام بدري.':p>=.5?'👍 كويس! راجع الأسئلة الحمرا واقرأ القاعدة بتاعتها، وحل تاني.':'💪 ولا يهمك — ارجع للقواعد ٣ و ٤ واقرأ الجدول، وبعدين حل تاني.');
+      r.scrollIntoView({behavior:'smooth',block:'center'})}};
+  box.querySelectorAll('.q').forEach(qd=>{const q=set[qd.dataset.i];
+    qd.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+      const j=+b.dataset.j,ok=j===q[2];qd.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add('ok')});
+      if(!ok)b.classList.add('bad');const w=qd.querySelector('.why');w.className='why show '+(ok?'ok':'bad');
+      w.textContent=(ok?'✔ صح! ':'✖ الإجابة الصح: '+q[1][q[2]]+' — ')+q[3];done++;if(ok)right++;upd();});});
+  box.querySelector('.again').onclick=()=>{done=0;right=0;box.querySelectorAll('.q').forEach(qd=>{qd.querySelectorAll('button[data-j]').forEach(x=>{x.disabled=false;x.className=''});qd.querySelector('.why').className='why'});upd();if(fin)document.getElementById('result').style.display='none';box.scrollIntoView({behavior:'smooth'})};
+});
+</script>
+</body>
+</html>
