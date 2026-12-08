@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Super Goal 3 - Units 3-4 Revision Questions</title>
+<style>
+:root{--ink:#1c2333;--mut:#5f687a;--line:#d7deea;--u3:#1f5fa8;--u3b:#e8f1fb;--u4:#b4530b;--u4b:#fdf0e4;--mx:#5b3fa0;--mxb:#efeafb;--ok:#17743b;--okb:#e3f6e9;--no:#b3261e;--nob:#fde9e7;--c:var(--u3);--cb:var(--u3b)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:18px/1.6 "Segoe UI",Tahoma,Arial,sans-serif;background:#f2f4f8}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #111;outline-offset:2px}
+header{background:linear-gradient(120deg,#16233d,#2c4a7c);color:#fff;padding:26px 18px 70px;text-align:center}
+header h1{margin:0;font-size:34px;letter-spacing:.3px}
+header p{margin:6px 0 0;opacity:.85}
+.wrap{max-width:900px;margin:-50px auto 0;padding:0 14px 60px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{flex:1;min-width:150px;border:0;border-radius:16px;padding:14px 10px;background:#fff;box-shadow:0 4px 14px #0002;font-weight:800;font-size:19px;border-bottom:5px solid transparent}
+.tab small{display:block;font-weight:600;color:var(--mut);font-size:14px}
+.tab[data-u="3"].on{border-color:var(--u3);color:var(--u3)}
+.tab[data-u="4"].on{border-color:var(--u4);color:var(--u4)}
+.tab[data-u="m"].on{border-color:var(--mx);color:var(--mx)}
+.u4{--c:var(--u4);--cb:var(--u4b)}.um{--c:var(--mx);--cb:var(--mxb)}
+.bar{position:sticky;top:0;z-index:5;margin:14px 0 0;background:#fff;border-radius:14px;box-shadow:0 2px 8px #0001;padding:10px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.bar .sc{font-weight:800;color:var(--c);min-width:130px}
+.meter{flex:1;min-width:120px;height:12px;background:var(--cb);border-radius:8px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--c);transition:width .4s}
+.btn{border:2px solid var(--c);background:var(--c);color:#fff;border-radius:12px;padding:6px 16px;font-weight:700;min-height:42px}
+.btn.g{background:#fff;color:var(--c)}
+section.part{background:#fff;border-radius:16px;margin-top:16px;padding:16px 18px;border-top:6px solid var(--c);box-shadow:0 2px 8px #0001}
+.part h2{margin:0 0 2px;font-size:22px;color:var(--c)}
+.part .hint{color:var(--mut);font-size:15px;margin:0 0 10px}
+.passage{background:var(--cb);border-left:5px solid var(--c);border-radius:10px;padding:10px 16px;margin:8px 0 14px}
+.passage h3{margin:0 0 4px;font-size:18px}
+.passage p{margin:6px 0}
+.q{border-top:1px dashed var(--line);padding:12px 0 10px}
+.q:first-of-type{border-top:0}
+.qt{font-weight:600;display:flex;gap:8px}
+.qt .n{flex:none;min-width:30px;height:30px;border-radius:50%;background:var(--cb);color:var(--c);font-weight:800;font-size:15px;display:inline-flex;align-items:center;justify-content:center}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--c);text-align:center;color:var(--ok);font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0 38px}
+.opt{border:2px solid #aab4c4;background:#fff;border-radius:11px;padding:6px 14px;font-weight:600;min-height:42px;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--c);background:var(--cb)}
+.opt b{color:var(--mut);margin-right:6px}
+.opt.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--nob);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.opt:disabled{cursor:default}
+.opt.dim{opacity:.45}
+.typ{margin:8px 0 0 38px;display:flex;gap:8px;flex-wrap:wrap}
+.typ input{border:2px solid #aab4c4;border-radius:11px;padding:6px 12px;min-height:42px;width:min(320px,100%)}
+.typ input.ok{border-color:var(--ok);background:var(--okb)}
+.typ input.no{border-color:var(--no);background:var(--nob)}
+.fb{margin:8px 0 0 38px;border-radius:10px;padding:6px 12px;font-size:16px}
+.fb.ok{background:var(--okb);color:var(--ok)}
+.fb.no{background:var(--nob);color:var(--no)}
+.fb .ar{direction:rtl;unicode-bidi:isolate;display:inline-block;color:var(--ink);opacity:.85}
+.model{display:none;margin-top:10px;background:#fffbe9;border:2px dashed #e0c264;border-radius:12px;padding:10px 16px}
+.model.show{display:block}
+.write textarea{width:100%;min-height:150px;border:2px solid #aab4c4;border-radius:12px;padding:10px;font:inherit}
+.done{display:none;text-align:center;margin-top:18px;background:#fff;border-radius:16px;padding:20px;border:3px solid var(--c)}
+.done.show{display:block}
+.done .big{font-size:44px;font-weight:900;color:var(--c)}
+.key{display:none}
+footer{text-align:center;color:var(--mut);font-size:14px;margin-top:24px}
+@media (max-width:560px){header h1{font-size:26px}.opts,.typ,.fb{margin-left:0}}
+@media print{
+ body{background:#fff;font-size:13pt}
+ header{background:none;color:#000;padding:0 0 8px}
+ .tabs,.bar,.btn,.fb,footer,.done{display:none!important}
+ .wrap{margin:0;max-width:none}
+ section.part{box-shadow:none;border:1px solid #999;border-top:4px solid #444;break-inside:auto;page-break-inside:auto}
+ .q{break-inside:avoid}
+ .opt{border:1px solid #888;min-height:0;padding:2px 10px}
+ .opt.ok,.opt.no{background:#fff;color:#000;text-decoration:none;border-color:#888}
+ .typ input{border:0;border-bottom:1px solid #000;border-radius:0}
+ .key{display:block;break-before:page;page-break-before:always}
+ .key h2{font-size:18pt}
+ .key ol{columns:2;font-size:12pt}
+ .model{display:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+ <h1>Super Goal 3 · Units 3 &amp; 4</h1>
+ <p>Revision Questions</p>
+</header>
+<div class="wrap">
+ <nav class="tabs" role="tablist">
+  <button class="tab on" data-u="3" role="tab">Unit 3<small>Travel</small></button>
+  <button class="tab" data-u="4" role="tab">Unit 4<small>Food &amp; Cooking</small></button>
+  <button class="tab" data-u="m" role="tab">Mixed Test<small>Units 3 + 4</small></button>
+ </nav>
+ <div class="bar">
+  <span class="sc" id="sc">0 / 0</span>
+  <div class="meter"><i id="mt"></i></div>
+  <button class="btn g" id="reset" type="button">Start again</button>
+  <button class="btn" id="print" type="button">Print</button>
+ </div>
+ <main id="main"></main>
+ <div class="done" id="done"><div class="big" id="dsc"></div><div id="dmsg"></div></div>
+ <div class="key" id="key"></div>
+ <footer>Super Goal 3 · Units 3–4</footer>
+</div>
+<script>
+/* ---------- question helpers ----------
+   C(question, [correct, wrong, wrong], why)   multiple choice (first option = correct)
+   TF(statement, true/false, why)
+   T(question, [accepted answers], why)        type the answer          */
+const C=(q,o,w)=>({k:"c",q,o,w});
+const TF=(q,a,w)=>({k:"c",q:q,o:a?["True","False"]:["False","True"],w,tf:1});
+const T=(q,a,w)=>({k:"t",q,a,w});
+
+const U3=[
+{t:"Reading",h:"Read the passages, then answer.",
+ pass:[["Learning Arabic in Abha","Arabic is the language of the Holy Qur’an. More than 400 million people speak it. At the Arabic Language School, students recite the Holy Qur’an, practice conversation, listen, read and write Arabic. They live with a family.","Abha is the capital of Asir province. It is in the mountains, and the climate is mild (12–24 °C). It has traditional houses, modern hospitals, a buzzing marketplace and summer festivals."],
+       ["Adnan’s email from Toronto","Toronto is quite cold, and the food is strange. Adnan got lost on the first day. His teachers are really helpful and his classmates are friendly. Next week, his class is going to visit Niagara Falls."]],
+ q:[
+ C("How many people speak Arabic?",["more than 400 million","more than 40 million","4 million"],"More than 400 million people speak it."),
+ C("Where will the students live in Abha?",["with a family","in a hotel","in a hospital"],"They live with a family."),
+ C("What’s the climate like in Abha?",["mild","very hot","very cold"],"The climate is mild (12–24 °C)."),
+ C("Abha is the capital of ___ province.",["Asir","Riyadh","Jazan"],"Abha is the capital of Asir."),
+ TF("Abha has a buzzing marketplace.",1,"buzzing = busy and lively."),
+ TF("Adnan didn’t get lost on his first day.",0,"He got lost on the first day."),
+ TF("Adnan’s classmates are friendly.",1,"His classmates are friendly."),
+ C("What is Adnan’s class going to visit?",["Niagara Falls","Big Ben","a museum"],"Next week they are going to visit Niagara Falls.")]},
+{t:"Vocabulary",h:"Choose the correct word.",
+ q:[
+ C("What time is our ___ to Riyadh?",["flight","suitcase","gate"],"flight = a journey by plane."),
+ C("Is my seat number on my ___?",["boarding pass","vaccination","suitcase"],"The seat number is on the boarding pass."),
+ C("Americans need a ___ to travel to China.",["visa","suitcase","tag"],"visa = تأشيرة"),
+ C("Passengers are allowed 20 kilos of ___.",["baggage","climate","gate"],"baggage = bags and suitcases."),
+ C("A flu ___ can help to protect you from flu.",["vaccination","difficulty","departure"],"vaccination = تطعيم"),
+ C("Put a name ___ on your suitcase to identify it.",["tag","visa","flight"],"tag = بطاقة اسم"),
+ C("Sara speaks with an American ___.",["accent","climate","liquid"],"accent = the way you pronounce words."),
+ C("When ice melts, it becomes ___.",["liquid","safety","accent"],"liquid = a substance such as water."),
+ C("Do not agree to pack any items from ___.",["strangers","liquids","accents"],"strangers = people you don’t know."),
+ C("Passengers should ___ to gate 26.",["proceed","pack","identify"],"proceed = go / move forward."),
+ C("Our flight isn’t on time. It’s ___.",["delayed","required","major"],"delayed = late."),
+ C("Good-bye. We’ll ___ you.",["miss","board","check"],"miss = feel sad without someone."),
+ C("You will ___ up the language quickly.",["pick","run","take"],"pick up = learn."),
+ C("unique =",["special","strange","to be chosen"],"unique = special, the only one."),
+ C("heritage =",["traditions","money from relatives","a preserved building"],"heritage = traditions.")]},
+{t:"Odd word out",h:"Choose the word that does not belong.",
+ q:[
+ C("stranger · ticket · passport · boarding pass",["stranger","ticket","passport","boarding pass"],"The others are things you need to travel."),
+ C("very · across · around · through",["very","across","around","through"],"The others are prepositions of movement."),
+ C("gate · flight · baggage · cucumber",["cucumber","gate","flight","baggage"],"The others are airport words.")]},
+{t:"Grammar",h:"Choose the correct answer.",
+ q:[
+ C("Eman ___ now.",["is cooking","cooks","cooked"],"now → am / is / are + verb-ing"),
+ C("Dana and Sara ___ to the mall tomorrow.",["are going","went","goes"],"Present progressive for a fixed future plan; two people → are."),
+ C("What are you ___ tonight?",["doing","do","did"],"are + you + verb-ing"),
+ C("I am going to ___ to London next week.",["travel","travelling","travelled"],"going to + base verb"),
+ C("Ahmed probably ___ in a hotel.",["will stay","stay","staying"],"probably / maybe → will + base verb"),
+ C("I will ___ there tomorrow.",["be","am","is"],"will + be"),
+ C("My plans are definite. I ___ to the mall tonight.",["am going to go","will probably go","go to"],"A definite plan → be going to"),
+ C("He got up early ___ the plane.",["to catch","catching","catches"],"Purpose (why?) → to + base verb"),
+ C("They’ll probably go skiing when they ___ on vacation.",["are","were","will be"],"No will after when / before / after / as soon as."),
+ C("As soon as we ___, we’re going straight to the hotel.",["arrive","will arrive","arrived"],"Future time clause → present simple"),
+ C("He went shopping while his wife ___ dinner.",["cooked","cook","will cook"],"went (past) → cooked (past)"),
+ C("Muslims walk ___ the Kabah.",["around","through","across"],"around = in a circle"),
+ C("The train passed ___ a tunnel.",["through","around","along"],"a tunnel → through"),
+ C("They want to walk ___ Millennium Bridge.",["across","into","out of"],"a bridge → across"),
+ C("It has ___ large campus.",["quite a","a quite","quite"],"quite a + adjective + noun")]},
+{t:"Do as shown",h:"Write the answer.",
+ q:[
+ T("Farah probably (send) a gift tomorrow. → Farah ___ probably send a gift tomorrow. (correct the verb)",["will"],"probably → will"),
+ T("Omar will go to school tomorrow. (negative) → Omar ___ go to school tomorrow.",["won’t","will not"],"will → won’t"),
+ T("Sara is going to sleep early. (negative) → Sara ___ going to sleep early.",["isn’t","is not"],"is → isn’t"),
+ T("He’s going to Paris to (studying) French. → He’s going to Paris to ___ French.",["study"],"to + base verb"),
+ T("They’ll go skiing when they (is) on vacation. → … when they ___ on vacation.",["are"],"they → are"),
+ T("My teachers are helpful. (use: really) → My teachers are ___ helpful.",["really"],"really comes before the adjective.")]},
+{t:"Spelling",h:"Write the missing letter.",
+ q:[
+ T("acc _ nt  (لهجة)",["e"],"accent"),
+ T("bagga _ e  (أمتعة)",["g"],"baggage"),
+ T("_ accination  (تطعيم)",["v"],"vaccination"),
+ T("l _ quid  (سائل)",["i"],"liquid"),
+ T("suit _ ase  (شنطة سفر)",["c"],"suitcase"),
+ T("fli _ ht  (رحلة طيران)",["g"],"flight")]},
+{t:"Writing",h:"Write an email to a friend about studying abroad (6–8 sentences). Use: going to, will, very / really.",write:1,
+ model:["Hi Ahmed,","I am studying English in London.","The weather is very cold and the food is strange.","My teachers are really helpful.","My classmates are very friendly.","Next week, I am going to visit a museum.","I will send you some photos.","Your friend,","Khalid"]}
+];
+
+const U4=[
+{t:"Reading",h:"Read the passages, then answer.",
+ pass:[["Foods from the Americas","Tomatoes are from Mexico and Central America. The Spanish introduced them to Europe. The British thought they were poisonous. Now Egypt is a top tomato producer.","The avocado is an oily fruit with vitamins A, B and C. Early sailors called it “seaman’s butter” because it lasts for a long time.","Chocolate was the drink of the Aztecs. Moctezuma drank 50 cups a day from a gold cup. Henri Nestlé made the first chocolate bar in Switzerland in the nineteenth century."],
+       ["Food as medicine","Some people use food as medicine. For a headache, they use ripe bananas or lemon. For tired, red eyes, they use a ripe apple or cucumber slices. For a cold, they use garlic and vinegar. There is little research to prove that these remedies work."]],
+ q:[
+ TF("The Spanish introduced tomatoes to Europe.",1,"The Spanish introduced them to Europe."),
+ TF("Tomatoes are not grown in the Middle East.",0,"Egypt is a top tomato producer."),
+ TF("Early sailors used avocados because they tasted like butter.",0,"Because avocados last for a long time."),
+ TF("The first chocolate bars date from the twentieth century.",0,"The nineteenth century."),
+ C("Who thought tomatoes were poisonous?",["the British","the French","the Spanish"],"The British thought they were poisonous."),
+ C("Who made the first chocolate bar?",["Henri Nestlé","Moctezuma","the Aztecs"],"Henri Nestlé, in Switzerland."),
+ C("To take away a ___, you can use ripe bananas.",["headache","cold","cucumber"],"Headache → ripe bananas or lemon."),
+ C("Some people say garlic and ___ will make a cold go away.",["vinegar","apples","butter"],"A cold → garlic and vinegar.")]},
+{t:"Vocabulary",h:"Choose the correct word.",
+ q:[
+ C("Is eating a clove of ___ every day good for you?",["garlic","sugar","salt"],"a clove of garlic = فص ثوم"),
+ C("The main ingredient of guacamole is ___.",["avocado","mango","rice"],"Guacamole is made from avocado."),
+ C("This book has 50 delicious ___.",["recipes","salts","condiments"],"recipe = instructions for cooking"),
+ C("___ is made from wheat.",["Flour","Lamb","Salt"],"flour = طحين"),
+ C("Tom poured milk on his ___.",["cereal","meat","cheese"],"cereal with milk"),
+ C("a small dish before the main meal =",["appetizer","condiment","flour"],"appetizer = مقبلات"),
+ C("Ketchup and salt are ___.",["condiments","recipes","fruit"],"condiments = things you add for taste"),
+ C("a sea creature with a long body and ten arms =",["squid","crab","shrimp"],"squid = حبار"),
+ C("The water is beginning to ___.",["boil","bake","spread"],"boil = يغلي"),
+ C("He ___ some strawberry jam on his toast.",["spread","boiled","steamed"],"spread = يدهن"),
+ C("___ the meat over hot coals for five minutes.",["Grill","Mix","Add"],"hot coals → grill"),
+ C("Bakers ___ in huge ovens.",["bake","boil","spread"],"bake = cook in an oven"),
+ C("I need a ___ to stir my tea.",["teaspoon","kilo","package"],"teaspoon = ملعقة شاي"),
+ C("Can you get a ___ of butter and a dozen eggs?",["package","dozen","kilo"],"a package of butter"),
+ C("I can’t wait. =",["I am very eager.","Everything is organized.","I can’t eat any more."],"I can’t wait = I’m excited.")]},
+{t:"Odd word out",h:"Choose the word that does not belong.",
+ q:[
+ C("mango · papaya · pineapple · onion",["onion","mango","papaya","pineapple"],"onion is a vegetable; the others are fruit."),
+ C("sausage · lamb · beef · avocado",["avocado","sausage","lamb","beef"],"avocado is a fruit; the others are meat."),
+ C("milk · cheese · butter · cookie",["cookie","milk","cheese","butter"],"The others are dairy products."),
+ C("grill · fry · steam · rice",["rice","grill","fry","steam"],"The others are cooking verbs.")]},
+{t:"Grammar",h:"Choose the correct answer.",
+ q:[
+ C("How ___ bananas do you eat?",["many","much","little"],"bananas can be counted → many"),
+ C("How ___ milk do you drink?",["much","many","few"],"milk can’t be counted → much"),
+ C("I like my coffee with ___ milk.",["a little","a few","many"],"uncountable → a little"),
+ C("There are ___ monkeys at the zoo.",["a few","a little","much"],"countable → a few"),
+ C("There aren’t ___ people here today.",["many","much","a little"],"people is plural → many"),
+ C("There isn’t ___ butter for a cake.",["enough","many","a few"],"enough = كفاية"),
+ C("I don’t want to buy ___.",["anything","nothing","something"],"not / n’t → anything"),
+ C("The fridge is empty. There is ___ to eat here.",["nothing","anything","something"],"No not in the sentence → nothing"),
+ C("I’m thirsty. I want ___ to drink.",["something","anything","nothing"],"positive sentence → something"),
+ C("___, boil the water. Next, put the egg in.",["First","Finally","After that"],"The first step → First"),
+ C("Fry the onion ___ it is golden brown.",["until","first","finally"],"until = إلى أن"),
+ C("Samar hurt ___ when she climbed a tree.",["herself","myself","itself"],"she → herself"),
+ C("Lama and Leen solved the problem ___.",["themselves","herself","itself"],"they → themselves"),
+ C("Welcome everyone! Please help ___ to coffee.",["yourselves","yourself","myself"],"you (plural) → yourselves"),
+ C("The oven will turn ___ off.",["itself","himself","themselves"],"it → itself"),
+ C("I was thirsty, ___ I drank a glass of water.",["so","because","first"],"so + result"),
+ C("Avocados are good for you ___ they’re rich in vitamins.",["because","so","until"],"because + reason")]},
+{t:"Do as shown",h:"Write the answer.",
+ q:[
+ T("How ___ cheese is there? (much / many)",["much"],"cheese can’t be counted → much"),
+ T("How ___ eggs do you need? (much / many)",["many"],"eggs can be counted → many"),
+ T("I bought (herself) a new laptop. → I bought ___ a new laptop.",["myself"],"I → myself"),
+ T("I have something for lunch. (negative) → I don’t have ___ for lunch.",["anything"],"don’t → anything"),
+ T("Ali lost his car keys, (because) he took a taxi. → Ali lost his car keys, ___ he took a taxi.",["so"],"result → so"),
+ T("She doesn’t drink (many) water. → She doesn’t drink ___ water.",["much"],"water can’t be counted → much")]},
+{t:"Spelling",h:"Write the missing letter.",
+ q:[
+ T("p _ rsley  (بقدونس)",["a"],"parsley"),
+ T("f _ our  (طحين)",["l"],"flour"),
+ T("yo _ urt  (زبادي)",["g"],"yogurt"),
+ T("rec _ pe  (وصفة)",["i"],"recipe"),
+ T("a _ ocado  (أفوكادو)",["v"],"avocado"),
+ T("_ ereal  (كورن فليكس)",["c"],"cereal")]},
+{t:"Writing",h:"Write your favorite recipe (6–8 sentences). Use: First, Next, Then, After that, Finally.",write:1,
+ model:["My favorite recipe is fruit salad.","First, wash the fruit.","Next, cut the fruit into small pieces.","Then, put the fruit in a large bowl.","After that, add a little honey.","Finally, mix everything and put it in the refrigerator.","I like it because it is healthy and delicious."]}
+];
+
+/* Mixed test: a sample from both units */
+function mixed(){
+ const pick=(arr,t,n)=>shuffle(arr.find(s=>s.t===t).q).slice(0,n);
+ const R=(t,n)=>[...pick(U3,t,n),...pick(U4,t,n)];
+ return [
+  {t:"Vocabulary",h:"Choose the correct word.",q:shuffle(R("Vocabulary",6))},
+  {t:"Grammar",h:"Choose the correct answer.",q:shuffle(R("Grammar",8))},
+  {t:"Odd word out",h:"Choose the word that does not belong.",q:R("Odd word out",2)},
+  {t:"Do as shown",h:"Write the answer.",q:shuffle(R("Do as shown",3))},
+  {t:"Spelling",h:"Write the missing letter.",q:shuffle(R("Spelling",3))}
+ ];
+}
+
+/* ---------- engine ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const fmt=s=>esc(s).replace(/___/g,'<span class="blank">&nbsp;</span>');
+const norm=s=>s.trim().toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g," ").replace(/[.!]$/,"");
+let cur="3",total=0,score=0,answered=0,keyList=[];
+
+function render(u){
+ cur=u;document.body.className=u==="4"?"u4":u==="m"?"um":"";
+ document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.u===u));
+ const data=(u==="3"?U3:u==="4"?U4:mixed()).filter(s=>s.t!=="Reading");
+ const M=$("main");M.innerHTML="";total=0;score=0;answered=0;keyList=[];let n=0;
+ const L="ABCD";
+ data.forEach(sec=>{
+  const S=document.createElement("section");S.className="part";
+  S.innerHTML=`<h2>${sec.t}</h2><p class="hint">${sec.h}</p>`;
+  (sec.pass||[]).forEach(p=>{const d=document.createElement("div");d.className="passage";d.innerHTML=`<h3>${esc(p[0])}</h3>`+p.slice(1).map(x=>`<p>${esc(x)}</p>`).join("");S.appendChild(d)});
+  if(sec.write){
+   const w=document.createElement("div");w.className="write";
+   w.innerHTML=`<textarea aria-label="Your writing"></textarea><p><button class="btn g" type="button">Show a model answer</button></p><div class="model">${sec.model.map(esc).join("<br>")}</div>`;
+   w.querySelector("button").onclick=e=>{const m=w.querySelector(".model");m.classList.toggle("show");e.target.textContent=m.classList.contains("show")?"Hide the model answer":"Show a model answer"};
+   S.appendChild(w);M.appendChild(S);return;
+  }
+  sec.q.forEach(it=>{
+   n++;total++;const num=n;
+   const Q=document.createElement("div");Q.className="q";
+   Q.innerHTML=`<div class="qt"><span class="n">${num}</span><span>${fmt(it.q)}</span></div>`;
+   const fb=document.createElement("div");fb.className="fb";fb.hidden=true;
+   const show=(ok,ans)=>{answered++;if(ok)score++;fb.hidden=false;fb.className="fb "+(ok?"ok":"no");
+    fb.innerHTML=(ok?"✔ Correct. ":"✘ Answer: <b>"+esc(ans)+"</b>. ")+`<span class="ar">${esc(it.w)}</span>`;
+    const bl=Q.querySelector(".blank");if(bl&&ok!==null)bl.textContent=ans;upd()};
+   if(it.k==="c"){
+    const opts=it.tf?it.o.slice().sort((a,b)=>a==="True"?-1:1):shuffle(it.o);
+    keyList.push(`${num}. ${it.o[0]}`);
+    const box=document.createElement("div");box.className="opts";
+    opts.forEach((o,i)=>{const b=document.createElement("button");b.type="button";b.className="opt";b.innerHTML=`<b>${L[i]}</b>${esc(o)}`;
+     b.onclick=()=>{const ok=o===it.o[0];box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;const t=x.textContent.slice(1);if(t===it.o[0])x.classList.add("ok");else if(x!==b)x.classList.add("dim")});if(!ok)b.classList.add("no");show(ok,it.o[0])};
+     box.appendChild(b)});
+    Q.appendChild(box);
+   }else{
+    keyList.push(`${num}. ${it.a[0]}`);
+    const box=document.createElement("div");box.className="typ";
+    box.innerHTML=`<input type="text" autocomplete="off" spellcheck="false" aria-label="Answer ${num}"><button class="btn g" type="button">Check</button>`;
+    const inp=box.querySelector("input"),bt=box.querySelector("button");
+    const go=()=>{if(!inp.value.trim())return;const ok=it.a.some(a=>norm(a)===norm(inp.value));inp.classList.add(ok?"ok":"no");inp.readOnly=true;bt.disabled=true;bt.hidden=true;show(ok,it.a[0])};
+    bt.onclick=go;inp.onkeydown=e=>{if(e.key==="Enter")go()};
+    Q.appendChild(box);
+   }
+   Q.appendChild(fb);S.appendChild(Q);
+  });
+  M.appendChild(S);
+ });
+ $("key").innerHTML=`<h2>Answer Key · ${u==="m"?"Mixed Test":"Unit "+u}</h2><ol style="list-style:none;padding:0">${keyList.map(k=>`<li>${esc(k)}</li>`).join("")}</ol>`;
+ $("done").classList.remove("show");upd();window.scrollTo({top:0});
+}
+function upd(){
+ $("sc").textContent=`${score} / ${total}  ·  ${answered} answered`;
+ $("mt").style.width=(total?answered/total*100:0)+"%";
+ if(total&&answered===total){const p=Math.round(score/total*100);$("dsc").textContent=`${score} / ${total}`;
+  $("dmsg").textContent=p>=90?"Excellent! 🌟":p>=70?"Very good! Review the red answers.":"Good try. Read the red answers and try again.";$("done").classList.add("show")}
+}
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>render(t.dataset.u));
+$("reset").onclick=()=>render(cur);
+$("print").onclick=()=>window.print();
+render("3");
+</script>
+</body>
+</html>
