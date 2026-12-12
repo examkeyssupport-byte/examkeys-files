@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mega Goal 2 · Revision · Units 3 &amp; 4</title>
+<style>
+:root{--bg:#f3f5fb;--ink:#1c2333;--mut:#667089;--card:#fff;--ok:#15803d;--okbg:#dcfce7;--no:#dc2626;--nobg:#fee2e2;--c:#4f46e5;--c2:#eef0ff}
+body.u3{--c:#0f8b8d;--c2:#dcf4f3}
+body.u4{--c:#7c3aed;--c2:#efe7ff}
+body.fin{--c:#e67e00;--c2:#fff1dc}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.45}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px 60px}
+header{background:linear-gradient(135deg,var(--c),#1e293b);color:#fff;padding:18px 0 22px;margin-bottom:18px}
+header .wrap{padding-bottom:0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header h1{margin:0;font-size:26px}
+header p{margin:2px 0 0;opacity:.85}
+.back{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;padding:8px 14px}
+.bar{height:10px;background:rgba(0,0,0,.12);border-radius:6px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#a3e635);width:0;transition:width .4s}
+header .bar{background:rgba(255,255,255,.25);width:100%}
+.hstat{font-size:14px;opacity:.9;margin-top:4px}
+/* home */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ucard{background:var(--card);border-radius:20px;padding:22px;box-shadow:0 6px 20px rgba(20,30,60,.08);border:0;text-align:left;border-top:8px solid var(--cc);transition:transform .15s}
+.ucard:hover{transform:translateY(-3px)}
+.ucard .em{font-size:42px}
+.ucard h2{margin:6px 0 2px;font-size:22px}
+.ucard .sub{color:var(--mut);font-size:15px}
+.ucard .bar{background:#e8ebf3}
+/* sections */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{background:var(--card);border:2px solid var(--c2);color:var(--ink);border-radius:999px;padding:6px 14px;font-size:15px}
+.chip b{color:var(--c)}
+.chip.full{background:var(--okbg);border-color:#86efac}
+.sec{background:var(--card);border-radius:20px;padding:18px 18px 8px;margin-bottom:20px;box-shadow:0 4px 16px rgba(20,30,60,.06);scroll-margin-top:12px}
+.sech{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sech h3{margin:0;font-size:20px;flex:1}
+.tag{background:var(--c2);color:var(--c);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:3px 8px}
+.score{font-weight:700;color:var(--c)}
+.small{background:#f1f3f8;border:0;border-radius:8px;padding:6px 12px;font-size:14px;color:var(--mut)}
+details.rule{background:var(--c2);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+details.rule summary{font-weight:700;color:var(--c);cursor:pointer}
+details.rule ul{margin:8px 0 4px;padding-left:20px}
+details.rule li{margin:4px 0}
+.q{border-top:1px solid #eef0f5;padding:14px 0}
+.q:first-of-type{border-top:0}
+.num{display:inline-block;min-width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;text-align:center;font-weight:700;font-size:14px;line-height:28px;margin-right:8px}
+.qt{font-size:18px;margin-bottom:8px}
+.blank{display:inline-block;min-width:70px;border-bottom:2px solid var(--c);text-align:center;color:var(--c);font-weight:700;padding:0 4px}
+.hint{color:var(--mut);font-size:14px;font-style:italic;margin:-4px 0 8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#f6f7fb;border:2px solid #dfe3ee;border-radius:12px;padding:8px 16px;min-width:64px}
+.opt:hover{border-color:var(--c)}
+.opt.right{background:var(--okbg);border-color:#22c55e;color:var(--ok);font-weight:700}
+.opt.wrong{background:var(--nobg);border-color:#f87171;color:var(--no);text-decoration:line-through}
+.done .opt{cursor:default}
+.fb{margin-top:8px;font-size:15px;border-radius:10px;padding:0}
+.fb.ok{background:var(--okbg);color:var(--ok);padding:8px 12px}
+.fb.no{background:var(--nobg);color:#991b1b;padding:8px 12px}
+.fb .why{color:#374151;display:block;margin-top:2px}
+.ar{display:block;direction:rtl;text-align:right;unicode-bidi:plaintext;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.7;color:#1e3a5f;background:#eef6ff;border-right:4px solid #3b82f6;border-radius:8px;padding:6px 10px;margin-top:6px;font-weight:400}
+.corr .ar{font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input.tx{font:inherit;padding:8px 12px;border:2px solid #dfe3ee;border-radius:10px;min-width:180px;flex:1;max-width:420px}
+input.tx.long{max-width:none;width:100%}
+input.tx:focus{outline:0;border-color:var(--c)}
+input.tx.right{border-color:#22c55e;background:var(--okbg)}
+input.tx.wrong{border-color:#f87171;background:var(--nobg)}
+.go{background:var(--c);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.go:disabled{opacity:.4;cursor:default}
+u{text-decoration-color:#ef4444;text-decoration-thickness:2px;text-underline-offset:3px}
+.tiles,.line{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:6px;border-radius:12px}
+.line{background:#f6f7fb;border:2px dashed #cfd5e3;margin-bottom:8px}
+.tile{background:#fff;border:2px solid var(--c);color:var(--c);border-radius:10px;padding:6px 12px;font-weight:600}
+.line .tile{background:var(--c);color:#fff}
+.line.right{border-color:#22c55e;background:var(--okbg)}
+.line.wrong{border-color:#f87171;background:var(--nobg)}
+table.m{border-collapse:collapse;width:100%}
+table.m td{padding:8px 6px;border-top:1px solid #eef0f5;vertical-align:middle}
+table.m td:first-child{font-weight:700;width:34%}
+select{font:inherit;font-size:15px;padding:7px 10px;border:2px solid #dfe3ee;border-radius:10px;background:#fff;max-width:100%}
+select.right{border-color:#22c55e;background:var(--okbg)}
+select.wrong{border-color:#f87171;background:var(--nobg)}
+.corr{color:var(--ok);font-size:14px;font-weight:600;margin-top:3px}
+.chart{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0}
+.chart label{font-size:13px;color:var(--mut);display:block}
+.chart select{width:100%}
+.pic{font-size:44px;letter-spacing:4px}
+.clue{color:var(--mut);font-size:15px;margin-bottom:6px}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.bank span{background:var(--c2);color:var(--c);border-radius:8px;padding:4px 12px;font-weight:700}
+textarea{width:100%;min-height:140px;font:inherit;padding:12px;border:2px solid #dfe3ee;border-radius:12px}
+.check li.y{color:var(--ok)}
+.model{background:#fffbea;border:1px solid #fde68a;border-radius:12px;padding:12px;margin-top:8px}
+/* challenge */
+.big{background:var(--card);border-radius:22px;padding:26px;box-shadow:0 6px 20px rgba(20,30,60,.08);text-align:center}
+.big .qt{font-size:22px;margin:14px 0 18px}
+.big .opts{justify-content:center}
+.big .opt{font-size:18px;padding:12px 22px}
+.from{color:var(--mut);font-size:14px}
+.stars{font-size:46px;margin:6px 0}
+.review{text-align:left;margin-top:16px}
+.review div{border-top:1px solid #eef0f5;padding:8px 0;font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#1e293b;color:#fff;padding:12px 22px;border-radius:14px;font-weight:700;transition:transform .35s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+@media(max-width:600px){.chart{grid-template-columns:1fr}table.m td{display:block;width:100%!important;border:0;padding:4px 0}table.m tr{display:block;border-top:1px solid #eef0f5;padding:6px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap" id="hd"></div></header>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------------- DATA ---------------- */
+const RULE_U3 = `<ul>
+<li><b>be going to</b> + base verb = a plan you already made / something we can see is coming: <i>I <b>am</b> going to travel. He <b>is</b> going to buy. They <b>are</b> going to play.</i></li>
+<li><b>will</b> + base verb = a decision made now, or a guess with <i>maybe / I think</i>: <i>Maybe I <b>will buy</b> a drink.</i></li>
+<li><b>Present progressive</b> (am/is/are + verb-ing) = now, at the moment, these days: <i>Ali <b>is waiting</b>.</i></li>
+<li><b>Adverbs of degree:</b> very, really, extremely, so <i>(before an adjective)</i> · <b>enough</b> <i>(after it: hot enough)</i> · much / far / a lot <i>(before a comparative: much shorter)</i>.</li>
+<li><b>such a/an + (adverb) + adjective + noun:</b> <i>such <b>an extremely</b> funny photo</i>.</li>
+<li><b>Frankly / Actually</b> at the start of a sentence = to be honest / in fact.</li>
+<li><b>WH words:</b> Who → person · Where → place · When → time · How → way (by car) · What → thing.</li></ul>`;
+const RULE_U4 = `<ul>
+<li><b>Verb + direct object + to/for + indirect object:</b> <i>Ali sold <b>a car</b> to <b>Hamad</b>.</i></li>
+<li><b>to</b> → give, send, sell, pass, offer, tell, show, lend · <b>for</b> → buy, make, cook, order, open, translate, get.</li>
+<li>Without a preposition the person comes first: <i>He passed <b>me</b> a salad plate.</i> · With a pronoun thing: <i>He gave <b>it to me</b>.</i></li>
+<li><b>a / an</b> = one, first mention (<b>an</b> before a vowel sound) · <b>the</b> = we know which one · <b>Ø</b> = plurals in general, most cities and countries.</li>
+<li><b>Relative pronouns:</b> who → people · which → things · that → people or things · whom → people (object) · where → places.</li>
+<li><b>Subject or object?</b> If a verb comes right after it → <b>subject</b> (<i>that <u>requires</u></i>). If a noun/pronoun comes after it → <b>object</b> (<i>who <u>I</u> met</i>).</li></ul>`;
+
+const UNITS = [
+{id:'u3', name:'Unit 3', title:'Far and Away', emoji:'✈️', cc:'#0f8b8d', sections:[
+ {id:'g1', tag:'Grammar', title:'Choose the correct form', rule:RULE_U3, items:[
+  {t:'mcq', q:"___, I'm disappointed in the quality of these clothes.", o:['Frankly','very','so','enough'], a:0, why:'<b>Frankly</b> = to be honest. It starts the sentence, followed by a comma.'},
+  {t:'mcq', q:'Is your coffee hot ___?', o:['very','actually','hardly','enough'], a:3, why:'<b>enough</b> comes AFTER the adjective: hot enough.'},
+  {t:'mcq', q:'I am going to ___ to London.', o:['travel','traveled','travels','traveling'], a:0, why:'going to + <b>base verb</b>.'},
+  {t:'mcq', q:'They ___ going to play football.', o:['am','is','are','was'], a:2, why:'They → <b>are</b> going to.'},
+  {t:'mcq', q:'___ he going to buy this car?', o:['Am','Is','Are','Were'], a:1, why:'he → <b>is</b>. In a question, <i>is</i> comes before the subject.'},
+  {t:'mcq', q:'___ is he going to leave? — Next week.', o:['Who','Where','When','What'], a:2, why:'Next week = time → <b>When</b>.'},
+  {t:'mcq', q:'___ is going to travel with him? — His friend.', o:['Who','Where','When','What'], a:0, why:'His friend = a person → <b>Who</b>.'},
+  {t:'mcq', q:"I'm thirsty. Maybe I ___ a drink.", o:['buying','buys','will buy','am going to buy'], a:2, why:'A decision made now, with <i>maybe</i> → <b>will</b>.'},
+  {t:'mcq', q:'Ali ___ for the bus at the moment.', o:['waits','is waiting','will waiting','are waiting'], a:1, why:'<i>at the moment</i> → present progressive: <b>is waiting</b>.'},
+  {t:'mcq', q:'I ___ visit my uncle next Friday.', o:['going to','am going to','is going to','are going to'], a:1, why:'I → <b>am</b> going to (a plan).'},
+  {t:'mcq', q:'My father ___ meet his friend tomorrow. (It is already planned.)', o:['is going to','are going to','am going to','going to'], a:0, why:'My father = he → <b>is going to</b>.'},
+  {t:'mcq', q:'Hurry! They ___ be here soon!', o:['will','going to','is going to',"won't"], a:0, why:'A prediction → <b>will</b> + base verb. (<i>going to</i> needs <i>are</i>.)'}
+ ]},
+ {id:'g2', tag:'Grammar', title:'Correct the errors', note:'Write the correct form of the underlined word(s).', items:[
+  {t:'fix', s:'I am <u>meet</u> my friends tonight.', a:['meeting'], why:'am + verb-<b>ing</b>.'},
+  {t:'fix', s:'Khaled <u>are</u> going to travel to Europe next week.', a:['is'], why:'Khaled = he → <b>is</b>.'},
+  {t:'fix', s:'<u>When</u> are we going to get there? — By car.', a:['how'], why:'By car = the way → <b>How</b>.'},
+  {t:'fix', s:'Maybe I <u>am going to stay</u> with my friends.', a:['will stay'], why:'maybe + a decision now → <b>will stay</b>.'}
+ ]},
+ {id:'g3', tag:'Grammar', title:'Complete the sentences', items:[
+  {t:'fill', q:'The hairstylist cut my hair ___ shorter than I like.', hint:'adverb of degree', a:['much','far','a lot','a little','a bit','slightly','even'], why:'Before a comparative (shorter) use <b>much / far / a lot / a little</b>.'},
+  {t:'fill', q:'___ are they going to travel? — To Dubai.', hint:'WH question word', a:['where'], why:'To Dubai = a place → <b>Where</b>.'},
+  {t:'fill', q:'He ___ a lot these three days.', hint:'eat → present progressive', a:['is eating'], why:'these days → <b>is eating</b>.'},
+  {t:'fill', q:'Ali and Ahmad ___ Dubai for two days.', hint:'visit → be going to', a:['are going to visit'], why:'Ali and Ahmad = they → <b>are going to visit</b>.'},
+  {t:'fill', q:'I need an umbrella. I think it ___ rain.', hint:'will or be going to', a:['is going to','will'], why:'<b>is going to</b> (we can see the clouds) — <b>will</b> after <i>I think</i> is also correct.'}
+ ]},
+ {id:'g4', tag:'Grammar', title:'Do as shown between brackets', items:[
+  {t:'fill', long:true, q:'That is such a funny photo.', hint:'Rewrite using the adverb of degree “extremely”', a:['that is such an extremely funny photo'], why:'<i>a</i> becomes <b>an</b> because <i>extremely</i> starts with a vowel sound.'},
+  {t:'fill', long:true, q:'She is meeting <u>her sisters</u> at the airport.', hint:'Ask a question about the underlined words', a:['who is she meeting at the airport','whom is she meeting at the airport'], why:'her sisters = people → <b>Who</b> is she meeting …?'},
+  {t:'order', hint:'Unscramble the sentence', w:['extremely','That','dangerous','is','road','an'], a:['that is an extremely dangerous road']}
+ ]},
+ {id:'v1', tag:'Vocabulary', title:'Circle the odd word', items:[
+  {t:'mcq', q:'Which word is the odd one?', o:['clearly','frankly','officially','enough'], a:3, why:'The other three end in <b>-ly</b> and give your opinion about a sentence.'},
+  {t:'mcq', q:'Which word is the odd one?', o:['book','sunglasses','water bottle','toothbrush'], a:0, why:'The other three are things you use to look after yourself on a trip.'}
+ ]},
+ {id:'v2', tag:'Vocabulary', title:'Fill in the spaces with a suitable word', bank:['humid','coastal','fertile','tropical'], items:[
+  {t:'bank', q:'Jazan, in southwestern Saudi Arabia, is a ___ city on the Red Sea.', a:'coastal', why:'on the sea → <b>coastal</b>.'},
+  {t:'bank', q:'The climate in Dammam is very hot and ___ in the summer.', a:'humid', why:'hot and wet air → <b>humid</b>.'},
+  {t:'bank', q:'Jazan is famous for its ___ fruits like mango, figs and papaya.', a:'tropical', why:'mango and papaya grow in hot places → <b>tropical</b>.'}
+ ]},
+ {id:'v3', tag:'Vocabulary', title:'Match the words with the meanings', items:[
+  {t:'match', p:[['unique','one of a kind – unusual'],['alternative','another option or choice'],['cozy','warm & comforting'],['frankly','truthfully']]}
+ ]},
+ {id:'v4', tag:'Vocabulary', title:'Match the words with the opposites', items:[
+  {t:'match', p:[['undisturbed','disturbed'],['tasteful','tasteless'],['widespread','limited'],['commercial','non-commercial']]}
+ ]},
+ {id:'v5', tag:'Vocabulary', title:'Choose the correct word for each picture', items:[
+  {t:'mcq', pic:'🌍💚👦👧', clue:'Children looking after the planet', o:['conservation','ranger'], a:0, why:'<b>conservation</b> = protecting nature.'},
+  {t:'mcq', pic:'❄️🏠', clue:'A house made of blocks of snow', o:['igloo','cottage'], a:0, why:'<b>igloo</b>.'},
+  {t:'mcq', pic:'🧴🧼🪥', clue:'Shampoo, soap, toothbrush …', o:['surface','toiletries'], a:1, why:'<b>toiletries</b> = things you use to wash and clean yourself.'},
+  {t:'mcq', pic:'🪓🌳🪵', clue:'Many trees are cut down', o:['cozy','deforestation'], a:1, why:'<b>deforestation</b> = cutting down forests.'},
+  {t:'mcq', pic:'🤏✨', clue:'A small tool to pick up tiny things', o:['trekking','tweezers'], a:1, why:'<b>tweezers</b>.'}
+ ]}
+]},
+{id:'u4', name:'Unit 4', title:'TV around the World', emoji:'📺', cc:'#7c3aed', sections:[
+ {id:'g1', tag:'Grammar', title:'Choose', rule:RULE_U4, items:[
+  {t:'mcq', q:'Amal told ___.', o:['a joke to us','a joke for us','to us a joke','for us a joke'], a:0, why:'tell something <b>to</b> someone.'},
+  {t:'mcq', q:'Ali opened ___.', o:['the door to me','the door for me','me the door','to me the door'], a:1, why:'open something <b>for</b> someone (to help them).'},
+  {t:'mcq', q:'He gave ___.', o:['it to me','me it','it for me','me to it'], a:0, why:'With <i>it</i>: give <b>it to me</b>.'},
+  {t:'mcq', q:'I have got ___ cat.', o:['a','an','the','Ø'], a:0, why:'One cat, first time we mention it → <b>a</b>.'},
+  {t:'mcq', q:'___ cat is grey.', o:['A','An','The','Ø'], a:2, why:'Now we know which cat → <b>The</b>.'},
+  {t:'mcq', q:'Adnan has seen ___ lions.', o:['a','an','the','Ø'], a:3, why:'Plural, in general → <b>no article</b>.'},
+  {t:'mcq', q:'The teacher ___ taught me English is sitting there.', o:['which','whom','who','where'], a:2, why:'A person + verb after it → <b>who</b>.'},
+  {t:'mcq', q:'I like Khawater TV show ___ is aired on MBC channel.', o:['which','who','whom','where'], a:0, why:'A thing (a TV show) → <b>which</b>.'},
+  {t:'mcq', q:'Lamia knows a Saudi chef ___ makes delicious Mandi.', o:['which','what','whom','who'], a:3, why:'A person (a chef) → <b>who</b>.'},
+  {t:'mcq', q:'The contestant <b>who</b> I met won the prize. “who” is acting as a ___ pronoun.', o:['subject','object'], a:1, why:'After <i>who</i> comes a subject (<i>I</i>) → who is the <b>object</b>.'},
+  {t:'mcq', q:'Arabic is a language <b>that</b> requires a lot of practice. “that” is acting as a ___ pronoun.', o:['subject','object'], a:0, why:'After <i>that</i> comes a verb (<i>requires</i>) → that is the <b>subject</b>.'}
+ ]},
+ {id:'g2', tag:'Grammar', title:'Fill in the chart', note:'Choose the direct object, the indirect object and the preposition.', items:[
+  {t:'chart', s:'Ali sold a car to Hamad.', o:['a car','Hamad','Ali'], a:['a car','Hamad','to']},
+  {t:'chart', s:'He passed me a salad plate.', o:['a salad plate','me','He'], a:['a salad plate','me','— (no preposition)']},
+  {t:'chart', s:'Jinan translates a text for Amal.', o:['a text','Amal','Jinan'], a:['a text','Amal','for']}
+ ]},
+ {id:'g3', tag:'Grammar', title:'Complete as shown in parentheses', items:[
+  {t:'fill', q:'My father ordered pizza ___ us.', hint:'a preposition', a:['for'], why:'order something <b>for</b> someone.'},
+  {t:'mcq', q:'Riyadh Season is ___ entertainment festival held in Riyadh, Saudi Arabia.', o:['a','an','the','Ø'], a:1, why:'<i>entertainment</i> starts with a vowel sound → <b>an</b>.'},
+  {t:'mcq', q:'Riyadh Season is held in Riyadh, ___ Saudi Arabia.', o:['a','an','the','Ø'], a:3, why:'Most country names → <b>no article</b>.'},
+  {t:'fill', q:'The popcorn ___ I ate made me thirsty.', hint:'a relative pronoun', a:['which','that'], why:'A thing → <b>which</b> (or <b>that</b>).'}
+ ]},
+ {id:'g4', tag:'Grammar', title:'Correct the underlined mistakes', note:'Write the correct words.', items:[
+  {t:'fix', s:'I sent an email <u>for</u> Adnan. He might read it.', a:['to'], why:'send something <b>to</b> someone.'},
+  {t:'fix', s:'The chef made <u>for us a dessert</u>.', a:['a dessert for us'], why:'verb + thing + <b>for</b> + person: made <b>a dessert for us</b>.'},
+  {t:'fix', s:'I will do math school project <u>on the Friday</u>.', a:['on friday'], why:'Days of the week have no article: <b>on Friday</b>.'},
+  {t:'fix', s:'Ahmad <u>which</u> will host you in the TV show is calling you.', a:['who'], why:'Ahmad is a person → <b>who</b>.'}
+ ]},
+ {id:'g5', tag:'Grammar', title:'Rearrange the sentences', items:[
+  {t:'order', w:['offered','Amal','flowers','to Jinan'], a:['amal offered flowers to jinan']},
+  {t:'order', w:['the show','who','presents','is over there','Ali'], a:['ali who presents the show is over there']}
+ ]},
+ {id:'v1', tag:'Vocabulary', title:'Circle the odd word', items:[
+  {t:'mcq', q:'Which word is the odd one?', o:['transmit','air','game','broadcast'], a:2, why:'<i>transmit, air, broadcast</i> all mean “send a programme out on TV or radio”.'},
+  {t:'mcq', q:'Which word is the odd one?', o:['series','episode','show','invention'], a:3, why:'The other three are TV words.'}
+ ]},
+ {id:'v2', tag:'Vocabulary', title:'Fill in the spaces', bank:['award','version','contestants','prosperous'], items:[
+  {t:'bank', q:'The winner gets a cash ___.', a:'award', why:'a prize → <b>award</b>.'},
+  {t:'bank', q:'Only two ___ left in the competition!', a:'contestants', why:'people in a competition → <b>contestants</b>.'},
+  {t:'bank', q:'Many ___ people are working in the TV industry.', a:'prosperous', why:'rich and successful → <b>prosperous</b>.'},
+  {t:'bank', q:'I like the new software ___ of my cell phone.', a:'version', why:'a new form of software → <b>version</b>.'}
+ ]},
+ {id:'v3', tag:'Vocabulary', title:'Classify: TV People or TV Programs?', items:[
+  {t:'mcq', q:'Game Show', o:['📺 TV People','🎬 TV Programs'], a:1},
+  {t:'mcq', q:'Host', o:['📺 TV People','🎬 TV Programs'], a:0},
+  {t:'mcq', q:'Audience', o:['📺 TV People','🎬 TV Programs'], a:0},
+  {t:'mcq', q:'Crime Drama', o:['📺 TV People','🎬 TV Programs'], a:1},
+  {t:'mcq', q:'Documentary Series', o:['📺 TV People','🎬 TV Programs'], a:1},
+  {t:'mcq', q:'Guest', o:['📺 TV People','🎬 TV Programs'], a:0}
+ ]},
+ {id:'v4', tag:'Vocabulary', title:'Match: word & meaning', items:[
+  {t:'match', p:[['prototype','a first model of something'],['plot','a plan made in secret'],['air','broadcast']]}
+ ]},
+ {id:'v5', tag:'Vocabulary', title:'Match: expression & meaning', items:[
+  {t:'match', p:[['bug','annoy'],['couch potato','one who watches TV a lot'],['get a kick out of','enjoy']]}
+ ]},
+ {id:'v6', tag:'Vocabulary', title:'Unscramble the words (quiz show picture)', items:[
+  {t:'fill', q:'ehT eTbu', hint:'another name for the TV (2 words)', a:['the tube'], why:'<b>the tube</b> = the TV.'},
+  {t:'fill', q:'udAnceie', hint:'the people watching in the studio', a:['audience']},
+  {t:'fill', q:'teonstaCnt', hint:'a person who plays in a game show', a:['contestant']},
+  {t:'fill', q:'vT rramogP', hint:'a show on TV (2 words)', a:['tv program','tv programme']},
+  {t:'fill', q:'osHt', hint:'the person who presents the show', a:['host']},
+  {t:'fill', q:'arAwd', hint:'the prize the winner gets', a:['award']}
+ ]},
+ {id:'w1', tag:'Writing', title:'Describe your favorite TV show', items:[
+  {t:'write', q:'Describe your favorite TV show (no less than 4 sentences).',
+   check:[['Name of the show',/\b(favou?rite|called|name)\b/i],['Type of show (series, game show, documentary …)',/\b(series|show|drama|documentary|cartoon|program|programme|news|comedy)\b/i],['Channel or time',/\b(channel|mbc|on tv|every|at \d|ramadan|night|evening|week)\b/i],['Why you like it',/\b(because|like|love|enjoy|kick)\b/i]],
+   model:'My favorite TV show is Khawater. It is a documentary series on MBC, and it airs every day in Ramadan. The host, Ahmad Al-Shugairi, travels around the world and shows us good ideas from other countries. I get a kick out of watching it with my family because I learn something new in every episode. Frankly, I think it is the best show on TV.'}
+ ]}
+]}
+];
+
+/* ---------------- ARABIC EXPLANATIONS ---------------- */
+const AR = {
+/* Unit 3 */
+'u3.g1.0':'Frankly يعني «بصراحة»، وبتيجي في أول الجملة وبعدها فاصلة. أما very و so فلازم يجي بعدهم صفة، و enough بتيجي بعد الصفة مش في أول الجملة.',
+'u3.g1.1':'enough يعني «بما فيه الكفاية» وبتيجي بعد الصفة: hot enough. أما very فبتيجي قبل الصفة (very hot)، فمينفعش تيجي في آخر الجملة.',
+'u3.g1.2':'بعد going to لازم الفعل يكون في المصدر (من غير أي إضافة): travel. مفيش ed ولا s ولا ing.',
+'u3.g1.3':'They (هم) بتمشي مع are. القاعدة: I ← am · he / she / it ← is · we / you / they ← are.',
+'u3.g1.4':'الفاعل he، فبنستخدم is. وفي السؤال بنقدّم is قبل الفاعل: Is he going to …?',
+'u3.g1.5':'الإجابة Next week (الأسبوع الجاي) = وقت، فبنسأل بـ When (متى). Who للشخص، Where للمكان، What للشيء.',
+'u3.g1.6':'الإجابة His friend (صاحبه) = شخص، فبنسأل بـ Who (مين).',
+'u3.g1.7':'Maybe (يمكن) + قرار لسه واخده دلوقتي (أنا عطشان) ← will + المصدر. أما going to فللخطة المتقررة من قبل.',
+'u3.g1.8':'at the moment يعني «دلوقتي» ← المضارع المستمر: is + فعل بـ ing. و Ali مفرد فبياخد is مش are.',
+'u3.g1.9':'الفاعل I بيمشي مع am: I am going to. وده خطة متقررة (الجمعة الجاية).',
+'u3.g1.10':'My father = he، فبياخد is going to. وهي خطة متقررة (بكرة).',
+'u3.g1.11':'ده توقع (هيوصلوا قريب) ← will + المصدر. going to من غير are غلط، و is متمشيش مع They، و won\'t (مش هيوصلوا) تعكس المعنى مع Hurry (استعجل).',
+'u3.g2.0':'بعد am لازم الفعل ياخد ing (مضارع مستمر): I am meeting.',
+'u3.g2.1':'Khaled شخص واحد = he، فبياخد is مش are.',
+'u3.g2.2':'الإجابة By car (بالعربية) = الطريقة أو الوسيلة، فبنسأل بـ How (إزاي). When للوقت بس.',
+'u3.g2.3':'Maybe (يمكن) معناها قرار مش أكيد بيتاخد دلوقتي ← will stay. أما going to فللخطة الأكيدة.',
+'u3.g3.0':'shorter صفة مقارنة (أقصر). قبل المقارنة بنستخدم much / far / a lot عشان نقوّي المعنى (أقصر بكتير). مينفعش very قبل المقارنة.',
+'u3.g3.1':'الإجابة To Dubai = مكان، فبنسأل بـ Where (فين).',
+'u3.g3.2':'these three days (الأيام دي) ← مضارع مستمر. و He بياخد is: He is eating.',
+'u3.g3.3':'المطلوب be going to. و Ali and Ahmad = they ← are going to + المصدر visit.',
+'u3.g3.4':'محتاج شمسية = فيه دليل قدامي (سحاب) ← is going to. وبعد I think ممكن كمان will. الاتنين صح.',
+'u3.g4.0':'بنحط extremely قبل الصفة funny. ولأن extremely بتبدأ بصوت متحرك (e) بنغيّر a لـ an: such an extremely funny photo.',
+'u3.g4.1':'her sisters (أخواتها) = أشخاص ← نسأل بـ Who. وبعدها نقدّم is قبل الفاعل: Who is she meeting at the airport?',
+'u3.g4.2':'الترتيب: الفاعل That + is + an + extremely (ظرف درجة) + dangerous (صفة) + road (اسم). و an لأن extremely بتبدأ بحرف متحرك.',
+'u3.v1.0':'clearly و frankly و officially كلها ظروف بتنتهي بـ ly وبتعبّر عن رأي في الجملة. أما enough فمعناها «كفاية».',
+'u3.v1.1':'sunglasses (نظارة شمس) و water bottle (زمزمية) و toothbrush (فرشة سنان) حاجات شخصية بتاخدها في الرحلة عشان تهتم بنفسك. أما book (كتاب) فللقراءة.',
+'u3.v2.0':'coastal = ساحلي (على البحر). جازان على البحر الأحمر.',
+'u3.v2.1':'humid = رطب (الجو فيه رطوبة عالية). الدمام حر ورطب في الصيف.',
+'u3.v2.2':'tropical = استوائي. المانجو والبابايا فواكه استوائية. أما fertile فمعناها خصب (أرض كويسة للزراعة).',
+'u3.v3.0.0':'unique = فريد / مميز (مفيش زيه)',
+'u3.v3.0.1':'alternative = بديل / اختيار تاني',
+'u3.v3.0.2':'cozy = دافئ ومريح',
+'u3.v3.0.3':'frankly = بصراحة',
+'u3.v4.0.0':'undisturbed = هادئ ومحدش بيزعجه ↔ disturbed = متضايق / متلخبط',
+'u3.v4.0.1':'tasteful = ذوقه حلو ↔ tasteless = من غير ذوق',
+'u3.v4.0.2':'widespread = منتشر ↔ limited = محدود',
+'u3.v4.0.3':'commercial = تجاري ↔ non-commercial = غير تجاري',
+'u3.v5.0':'conservation = الحفاظ على الطبيعة والبيئة. أما ranger فحارس المحمية.',
+'u3.v5.1':'igloo = بيت من التلج. أما cottage فبيت ريفي صغير.',
+'u3.v5.2':'toiletries = أدوات النظافة الشخصية (شامبو، صابون، فرشة سنان). أما surface فمعناها سطح.',
+'u3.v5.3':'deforestation = قطع الغابات. أما cozy فمعناها دافئ ومريح.',
+'u3.v5.4':'tweezers = ملقاط. أما trekking فالمشي مسافات طويلة في الطبيعة.',
+/* Unit 4 */
+'u4.g1.0':'الفعل tell بيمشي مع to: tell something to someone (قالت نكتة لينا). الترتيب: الحاجة الأول، بعدين to، بعدين الشخص.',
+'u4.g1.1':'الفعل open بيمشي مع for: فتح الباب عشاني (عمل حاجة يساعدني بيها). to مش صح هنا.',
+'u4.g1.2':'لما الحاجة تكون ضمير (it) لازم تيجي الأول وبعدها to + الشخص: gave it to me. ومنقولش gave me it.',
+'u4.g1.3':'قطة واحدة بنتكلم عنها لأول مرة ← a. و cat بتبدأ بحرف ساكن فمش an.',
+'u4.g1.4':'دلوقتي عارفين هي أنهي قطة (اللي لسه اتكلمنا عنها) ← The.',
+'u4.g1.5':'lions جمع وبنتكلم عن الأسود بشكل عام ← من غير أداة (Ø). و a / an للمفرد بس.',
+'u4.g1.6':'The teacher شخص، وبعد الفراغ فعل (taught) ← who. أما which فللأشياء و where للأماكن.',
+'u4.g1.7':'Khawater برنامج = شيء مش شخص ← which. أما who فللأشخاص.',
+'u4.g1.8':'a Saudi chef (طباخ) شخص وبعده فعل makes ← who. و what مش ضمير وصل هنا.',
+'u4.g1.9':'بعد who جه فاعل (I) وبعده الفعل met، يعني who هنا مفعول به (أنا اللي قابلته). لو جه بعدها فعل على طول كانت هتبقى فاعل.',
+'u4.g1.10':'بعد that جه فعل على طول (requires)، يعني that هي الفاعل (اللغة هي اللي بتحتاج تدريب).',
+'u4.g2.0':'المفعول المباشر = الحاجة اللي اتباعت (a car). المفعول غير المباشر = الشخص اللي خدها (Hamad). والفعل sell بياخد to.',
+'u4.g2.1':'الحاجة = a salad plate، والشخص = me. لما الشخص ييجي قبل الحاجة مبنحطش حرف جر. (He passed a salad plate to me نفس المعنى.)',
+'u4.g2.2':'الحاجة اللي اتترجمت = a text، والشخص = Amal. والفعل translate بياخد for (ترجمته عشانها).',
+'u4.g3.0':'order (يطلب) بياخد for: طلب بيتزا عشاننا.',
+'u4.g3.1':'entertainment بتبدأ بصوت متحرك (e) ← an. ده مهرجان واحد بنذكره لأول مرة.',
+'u4.g3.2':'أسماء أغلب الدول من غير أداة: Saudi Arabia و Egypt. (فيه استثناءات زي the USA.)',
+'u4.g3.3':'popcorn شيء مش شخص ← which أو that. أما who فللأشخاص بس.',
+'u4.g4.0':'send (يبعت) بياخد to مش for: sent an email to Adnan.',
+'u4.g4.1':'لما نستخدم حرف جر، الحاجة تيجي الأول وبعدها for + الشخص: made a dessert for us. أو من غير حرف جر: made us a dessert.',
+'u4.g4.2':'أيام الأسبوع مبتاخدش the: on Friday.',
+'u4.g4.3':'Ahmad شخص ← who. أما which فللأشياء بس.',
+'u4.g5.0':'الترتيب: الفاعل (Amal) + الفعل (offered) + الحاجة (flowers) + to + الشخص (Jinan).',
+'u4.g5.1':'Ali هو الفاعل، وبعده جملة الوصل who presents the show بتوصفه، وبعدها باقي الجملة is over there. (علي اللي بيقدّم البرنامج موجود هناك.)',
+'u4.v1.0':'transmit و air و broadcast كلهم معناهم «يذيع / يبث» برنامج. أما game فمعناها لعبة.',
+'u4.v1.1':'series (مسلسل) و episode (حلقة) و show (برنامج) كلمات تلفزيون. أما invention فمعناها اختراع.',
+'u4.v2.0':'award = جائزة. الفايز بياخد جائزة فلوس.',
+'u4.v2.1':'contestants = متسابقين. فاضل اتنين بس في المسابقة.',
+'u4.v2.2':'prosperous = ناجح وغني. ناس ناجحين كتير بيشتغلوا في التلفزيون.',
+'u4.v2.3':'version = إصدار / نسخة. إصدار جديد من برنامج الموبايل.',
+'u4.v3.0':'Game Show = برنامج مسابقات ← برنامج.',
+'u4.v3.1':'Host = مقدّم البرنامج ← شخص.',
+'u4.v3.2':'Audience = الجمهور ← أشخاص.',
+'u4.v3.3':'Crime Drama = مسلسل جريمة ← برنامج.',
+'u4.v3.4':'Documentary Series = مسلسل وثائقي ← برنامج.',
+'u4.v3.5':'Guest = ضيف ← شخص.',
+'u4.v4.0.0':'prototype = نموذج أولي (أول نسخة من اختراع)',
+'u4.v4.0.1':'plot = خطة سرية / مؤامرة (وكمان معناها قصة الفيلم)',
+'u4.v4.0.2':'air = يذيع / يبث (زي broadcast)',
+'u4.v5.0.0':'bug = يضايق / يزعج',
+'u4.v5.0.1':'couch potato = واحد قاعد قدام التلفزيون طول الوقت',
+'u4.v5.0.2':'get a kick out of = يستمتع بـ',
+'u4.v6.0':'the tube = التلفزيون (اسم عامي ليه)',
+'u4.v6.1':'audience = الجمهور',
+'u4.v6.2':'contestant = متسابق',
+'u4.v6.3':'TV program = برنامج تلفزيوني',
+'u4.v6.4':'host = مقدّم البرنامج',
+'u4.v6.5':'award = جائزة',
+'u4.w1.0':'اكتب ٤ جمل على الأقل: اسم البرنامج، نوعه، القناة أو الوقت، وليه بتحبه. ابدأ كل جملة بحرف كبير وخلّصها بنقطة.'
+};
+
+/* ---------------- ENGINE ---------------- */
+const KEY='mg2-rev-u3u4-v1';
+let state={}; try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const $=s=>document.querySelector(s);
+function h(tag,p,...kids){const e=document.createElement(tag);if(p)for(const k in p){const v=p[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k==='html')e.innerHTML=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else e.setAttribute(k,v)}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(c))}return e}
+const norm=s=>String(s).toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"“”()]/g,' ').replace(/\s+/g,' ').trim();
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const blankify=q=>q.replace('___','<span class="blank">&nbsp;</span>');
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2200)}
+function fb(el,ok,why,ans,ar){el.className='fb '+(ok?'ok':'no');el.innerHTML=(ok?'✓ Correct!':'✗ Not quite.'+(ans?' Answer: <b>'+ans+'</b>':''))+(why?'<span class="why">'+why+'</span>':'')+(ar?'<span class="ar" dir="rtl">💡 '+ar+'</span>':'')}
+
+function keysOf(u,s){const out=[];s.items.forEach((it,i)=>{if(it.t==='write')return;if(it.t==='match')it.p.forEach((_,j)=>out.push(`${u.id}.${s.id}.${i}.${j}`));else out.push(`${u.id}.${s.id}.${i}`)});return out}
+function stats(keys){let d=0,ok=0;keys.forEach(k=>{if(state[k]){d++;if(state[k].ok)ok++}});return{d,ok,n:keys.length}}
+function unitKeys(u){return u.sections.flatMap(s=>keysOf(u,s))}
+function record(k,ok,v){state[k]={ok,v};save();refresh()}
+let refreshers=[];function refresh(){refreshers.forEach(f=>f())}
+
+/* item renderers: each returns element; uses stored answer if present */
+function rMcq(it,k){
+ const box=h('div',{class:'q'}),qt=it.q?h('div',{class:'qt',html:blankify(it.q)}):null,opts=h('div',{class:'opts'}),f=h('div',{class:'fb'});
+ const apply=i=>{box.classList.add('done');const ok=i===it.a;opts.children[i].classList.add(ok?'right':'wrong');opts.children[it.a].classList.add('right');if(qt){const b=qt.querySelector('.blank');if(b)b.textContent=it.o[it.a]}fb(f,ok,it.why,ok?null:it.o[it.a],it.ar||AR[k]);return ok};
+ it.o.forEach((o,i)=>opts.append(h('button',{class:'opt',onclick:()=>{if(box.classList.contains('done'))return;record(k,apply(i),i)}},o)));
+ if(it.pic)box.append(h('div',{class:'pic'},it.pic),h('div',{class:'clue'},it.clue));
+ box.append(qt,opts,f);if(state[k])apply(state[k].v);return box}
+
+function rBank(it,k,s){return rMcq({q:it.q,o:s.bank,a:s.bank.indexOf(it.a),why:it.why},k)}
+
+function rFill(it,k){
+ const box=h('div',{class:'q'}),inp=h('input',{class:'tx'+(it.long?' long':''),placeholder:it.long?'Write the full sentence…':'Type your answer',autocomplete:'off',spellcheck:'false'}),btn=h('button',{class:'go'},'Check'),f=h('div',{class:'fb'});
+ const qt=h('div',{class:'qt',html:it.t==='fix'?it.s:(it.long?it.q:blankify(it.q))});
+ const apply=v=>{inp.value=v;inp.disabled=true;btn.disabled=true;const ok=it.a.some(a=>norm(a)===norm(v));inp.classList.add(ok?'right':'wrong');fb(f,ok,it.why,ok?null:(it.long?cap(it.a[0])+(it.a[0].startsWith('who')?'?':'.'):it.a[0]),AR[k]);if(qt.querySelector('.blank'))qt.querySelector('.blank').textContent=ok?v:it.a[0];return ok};
+ const go=()=>{if(!inp.value.trim()){inp.focus();return}const v=inp.value.trim();record(k,apply(v),v)};
+ btn.onclick=go;inp.addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+ box.append(qt,it.hint?h('div',{class:'hint'},'('+it.hint+')'):null,h('div',{class:'row'},inp,btn),f);
+ if(state[k])apply(state[k].v);return box}
+
+function rOrder(it,k){
+ const box=h('div',{class:'q'}),line=h('div',{class:'line'}),pool=h('div',{class:'tiles'}),btn=h('button',{class:'go',disabled:''},'Check'),f=h('div',{class:'fb'});let locked=false;
+ const mk=w=>{const t=h('button',{class:'tile'},w);t.onclick=()=>{if(locked)return;(t.parentNode===pool?line:pool).append(t);btn.disabled=pool.children.length>0};return t};
+ shuffle(it.w).forEach(w=>pool.append(mk(w)));
+ const apply=v=>{locked=true;btn.disabled=true;if(line.children.length===0){line.innerHTML='';v.split('|').forEach(w=>line.append(mk(w)));pool.innerHTML=''}const ok=it.a.includes(norm(v.split('|').join(' ')));line.classList.add(ok?'right':'wrong');fb(f,ok,it.why,ok?null:cap(it.a[0])+'.',AR[k]);return ok};
+ btn.onclick=()=>{const v=[...line.children].map(t=>t.textContent).join('|');record(k,apply(v),v)};
+ box.append(it.hint?h('div',{class:'hint'},'('+it.hint+')'):null,h('div',{class:'hint'},'Tap the words in the right order. Tap again to send a word back.'),line,pool,h('div',{class:'row'},btn),f);
+ if(state[k])apply(state[k].v);return box}
+
+function rChart(it,k){
+ const box=h('div',{class:'q'}),f=h('div',{class:'fb'}),preps=['to','for','— (no preposition)'];
+ const mkSel=opts=>{const s=h('select',null,h('option',{value:''},'choose…'));opts.forEach(o=>s.append(h('option',{value:o},o)));return s};
+ const sels=[mkSel(shuffle(it.o)),mkSel(shuffle(it.o)),mkSel(preps)],btn=h('button',{class:'go'},'Check');
+ const apply=v=>{let ok=true;sels.forEach((s,i)=>{s.value=v[i];s.disabled=true;const r=v[i]===it.a[i];if(!r)ok=false;s.classList.add(r?'right':'wrong')});btn.disabled=true;fb(f,ok,null,ok?null:`direct object: ${it.a[0]} · indirect object: ${it.a[1]} · preposition: ${it.a[2]}`,AR[k]);return ok};
+ btn.onclick=()=>{const v=sels.map(s=>s.value);if(v.includes('')){toast('Choose all three boxes first');return}record(k,apply(v),v)};
+ box.append(h('div',{class:'qt'},it.s),h('div',{class:'chart'},h('div',null,h('label',null,'Direct object (thing)'),sels[0]),h('div',null,h('label',null,'Indirect object (person)'),sels[1]),h('div',null,h('label',null,'Preposition'),sels[2])),h('div',{class:'row'},btn),f);
+ if(state[k])apply(state[k].v);return box}
+
+function rMatch(it,base){
+ const box=h('div',{class:'q'}),tb=h('table',{class:'m'}),rights=shuffle(it.p.map(p=>p[1]));
+ it.p.forEach(([l,r],j)=>{const k=base+'.'+j,s=h('select',null,h('option',{value:''},'choose the meaning…'));rights.forEach(o=>s.append(h('option',{value:o},o)));const c=h('div',{class:'corr'});
+  const apply=v=>{s.value=v;s.disabled=true;const ok=v===r;s.classList.add(ok?'right':'wrong');c.innerHTML=(ok?'':'✓ '+r)+(AR[k]?'<span class="ar" dir="rtl">💡 '+AR[k]+'</span>':'');return ok};
+  s.onchange=()=>{if(s.value)record(k,apply(s.value),s.value)};
+  tb.append(h('tr',null,h('td',null,l),h('td',null,s,c)));if(state[k])apply(state[k].v)});
+ box.append(tb);return box}
+
+function rWrite(it,k){
+ const box=h('div',{class:'q'}),ta=h('textarea',{placeholder:'Start writing here…'}),info=h('div',{class:'hint'}),list=h('ul',{class:'check'}),model=h('div',{class:'model',style:'display:none'},h('b',null,'Model answer: '),it.model);
+ const upd=()=>{const t=ta.value,sent=(t.match(/[^.!?]+[.!?]+/g)||[]).filter(x=>x.trim().split(/\s+/).length>=3).length,words=(t.match(/[A-Za-z']+/g)||[]).length;info.textContent=`${words} words · ${sent} full sentence${sent===1?'':'s'} ${sent>=4?'✓':'(you need at least 4)'}`;list.innerHTML='';it.check.forEach(([lab,re])=>list.append(h('li',{class:re.test(t)?'y':''},(re.test(t)?'✓ ':'○ ')+lab)));list.append(h('li',{class:sent>=4?'y':''},(sent>=4?'✓ ':'○ ')+'At least 4 sentences, each ending with a full stop'));state[k]={w:t};save()};
+ ta.addEventListener('input',upd);if(state[k]&&state[k].w)ta.value=state[k].w;upd();
+ box.append(h('div',{class:'qt'},it.q),AR[k]?h('div',{class:'ar',dir:'rtl',style:'margin-bottom:8px'},'💡 '+AR[k]):null,ta,info,list,h('button',{class:'small',onclick:()=>{model.style.display=model.style.display==='none'?'block':'none'}},'💡 Show / hide a model answer'),model);return box}
+
+function renderItem(u,s,it,i){const k=`${u.id}.${s.id}.${i}`;switch(it.t){case'mcq':return rMcq(it,k);case'bank':return rBank(it,k,s);case'fill':case'fix':return rFill(it,k);case'order':return rOrder(it,k);case'chart':return rChart(it,k);case'match':return rMatch(it,k);case'write':return rWrite(it,k)}}
+
+/* ---------------- VIEWS ---------------- */
+function header(title,sub,emoji,withBack,barKeys){
+ const hd=$('#hd');hd.innerHTML='';
+ if(withBack)hd.append(h('button',{class:'back',onclick:()=>{location.hash='home'}},'← Home'));
+ const bar=h('i'),st=h('div',{class:'hstat'});
+ hd.append(h('div',{style:'flex:1;min-width:220px'},h('h1',null,(emoji?emoji+' ':'')+title),h('p',null,sub),barKeys?h('div',{class:'bar'},bar):null,barKeys?st:null));
+ if(barKeys)refreshers.push(()=>{const x=stats(barKeys);bar.style.width=(x.n?x.d/x.n*100:0)+'%';st.textContent=`${x.d} of ${x.n} answered · ${x.ok} correct`});
+}
+function viewHome(){
+ document.body.className='';
+ const all=UNITS.flatMap(unitKeys);
+ header('Mega Goal 2 · Revision','Worksheets: Unit 3 “Far and Away” + Unit 4 “TV around the World”','📝',false,all);
+ const app=$('#app');
+ const g=h('div',{class:'grid'});
+ UNITS.forEach(u=>{const bar=h('i'),st=h('div',{class:'sub'});refreshers.push(()=>{const x=stats(unitKeys(u));bar.style.width=(x.d/x.n*100)+'%';st.textContent=`${x.d}/${x.n} answered · ${x.ok} correct`});
+  g.append(h('button',{class:'ucard',style:`--cc:${u.cc}`,onclick:()=>{location.hash=u.id}},h('div',{class:'em'},u.emoji),h('h2',null,`${u.name}: ${u.title}`),h('div',{class:'sub'},u.sections.length+' exercises · grammar + vocabulary'),h('div',{class:'bar'},bar),st))});
+ g.append(h('button',{class:'ucard',style:'--cc:#e67e00',onclick:()=>{location.hash='final'}},h('div',{class:'em'},'🏆'),h('h2',null,'Final Challenge'),h('div',{class:'sub'},'20 mixed questions from both units, one by one. Do it last!')));
+ app.append(g,h('p',{style:'text-align:center;margin-top:26px'},h('button',{class:'small',onclick:()=>{if(confirm('Start again from zero? All answers will be cleared.')){state={};save();route()}}},'↺ Clear all my answers')));
+}
+function viewUnit(u){
+ document.body.className=u.id;
+ header(`${u.name}: ${u.title}`,'Answer every exercise. You get the correct answer and the reason at once.',u.emoji,true,unitKeys(u));
+ const app=$('#app'),chips=h('div',{class:'chips'});app.append(chips);
+ u.sections.forEach((s,si)=>{
+  const keys=keysOf(u,s),sc=h('span',{class:'score'}),chip=h('a',{class:'chip',href:'#'+u.id,onclick:e=>{e.preventDefault();document.getElementById(u.id+s.id).scrollIntoView({behavior:'smooth'})}},h('b',null,(si+1)+'. '),s.title);chips.append(chip);
+  let wasFull=null;
+  refreshers.push(()=>{const x=stats(keys);if(!keys.length){sc.textContent='';return}sc.textContent=`${x.ok}/${x.n}`;const full=x.ok===x.n;chip.classList.toggle('full',full);if(wasFull===false&&full)toast('🎉 Perfect! All correct in “'+s.title+'”');wasFull=full});
+  const sec=h('section',{class:'sec',id:u.id+s.id});
+  const reset=h('button',{class:'small',onclick:()=>{keys.forEach(k=>delete state[k]);s.items.forEach((it,i)=>{if(it.t==='write')delete state[`${u.id}.${s.id}.${i}`]});save();route(u.id+s.id)}},'↺ Try again');
+  sec.append(h('div',{class:'sech'},h('span',{class:'num'},si+1),h('h3',null,s.title),h('span',{class:'tag'},s.tag),sc,reset));
+  if(s.rule)sec.append(h('details',{class:'rule'},h('summary',null,'📘 Remember the rules'),h('div',{html:s.rule})));
+  if(s.note)sec.append(h('div',{class:'hint'},s.note));
+  if(s.bank)sec.append(h('div',{class:'bank'},s.bank.map(w=>h('span',null,w))));
+  s.items.forEach((it,i)=>sec.append(renderItem(u,s,it,i)));
+  app.append(sec)});
+ app.append(h('p',{style:'text-align:center'},h('button',{class:'go',onclick:()=>{location.hash=u.id==='u3'?'u4':'final'}},u.id==='u3'?'Next: Unit 4 →':'Go to the Final Challenge 🏆')));
+}
+/* final challenge: mcq-able items from both units */
+function pool(){const P=[];UNITS.forEach(u=>u.sections.forEach(s=>s.items.forEach((it,i)=>{
+ const from=`${u.name} · ${s.title}`,k=`${u.id}.${s.id}.${i}`,ar=AR[k];
+ if(it.t==='mcq'&&!it.pic&&it.q!=='Which word is the odd one?'&&it.o.length>2)P.push({q:it.q,o:it.o,a:it.a,why:it.why,ar,from});
+ else if(it.t==='mcq'&&it.q==='Which word is the odd one?')P.push({q:'Which word is the odd one?',o:it.o,a:it.a,why:it.why,ar,from});
+ else if(it.t==='mcq'&&it.pic)P.push({q:it.clue+' → ___',o:it.o,a:it.a,why:it.why,ar,from});
+ else if(it.t==='bank')P.push({q:it.q,o:s.bank,a:s.bank.indexOf(it.a),why:it.why,ar,from});
+ else if(it.t==='match')it.p.forEach(([l,r],j)=>{const others=shuffle(it.p.filter(p=>p[1]!==r).map(p=>p[1])).slice(0,3),o=shuffle([r,...others]);P.push({q:`“${l}” means ___`,o,a:o.indexOf(r),ar:AR[k+'.'+j],from})});
+ else if(it.t==='fix'&&it.a.length===1&&s.id==='g2'&&u.id==='u3'){}
+})));return P}
+function viewFinal(){
+ document.body.className='fin';
+ header('Final Challenge','20 mixed questions — Units 3 & 4','🏆',true,null);
+ const qs=shuffle(pool()).slice(0,20).map(q=>{const idx=shuffle(q.o.map((_,i)=>i));return{...q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a)}});
+ let n=0,score=0;const wrong=[];const app=$('#app');
+ const show=()=>{app.innerHTML='';
+  if(n>=qs.length){const pct=score/qs.length,stars=pct>=.9?'⭐⭐⭐':pct>=.7?'⭐⭐':pct>=.5?'⭐':'💪';
+   const rv=h('div',{class:'review'});wrong.forEach(w=>rv.append(h('div',{html:`<span class="from">${w.from}</span><br>${blankify(w.q)} → <b style="color:#15803d">${w.o[w.a]}</b>`})));
+   app.append(h('div',{class:'big'},h('div',{class:'stars'},stars),h('h2',null,`${score} / ${qs.length}`),h('p',null,pct>=.9?'Excellent! You are ready for the exam.':pct>=.7?'Very good! Look at your mistakes below, then try again.':'Go back to the units, read the rules, and try again.'),h('button',{class:'go',onclick:viewFinalRestart},'Play again ↻'),wrong.length?h('h3',{style:'text-align:left;margin-top:22px'},'Your mistakes'):null,rv));return}
+  const q=qs[n],box=h('div',{class:'big'}),opts=h('div',{class:'opts'}),f=h('div',{class:'fb',style:'text-align:left'}),nx=h('button',{class:'go',style:'margin-top:14px;display:none'},n===qs.length-1?'See my score':'Next →');
+  const qt=h('div',{class:'qt',html:blankify(q.q)});
+  q.o.forEach((o,i)=>opts.append(h('button',{class:'opt',onclick:()=>{if(box.dataset.done)return;box.dataset.done=1;const ok=i===q.a;if(ok)score++;else wrong.push(q);opts.children[i].classList.add(ok?'right':'wrong');opts.children[q.a].classList.add('right');const b=qt.querySelector('.blank');if(b)b.textContent=q.o[q.a];fb(f,ok,q.why,ok?null:q.o[q.a],q.ar);nx.style.display='inline-block';nx.focus()}},o)));
+  nx.onclick=()=>{n++;show()};
+  box.append(h('div',{class:'from'},`Question ${n+1} of ${qs.length} · ${q.from} · Score ${score}`),h('div',{class:'bar',style:'background:#eee'},h('i',{style:`width:${n/qs.length*100}%`})),qt,opts,f,nx);app.append(box)};
+ show();
+}
+function viewFinalRestart(){route()}
+function route(scrollTo){
+ refreshers=[];$('#app').innerHTML='';const r=location.hash.slice(1)||'home';
+ const u=UNITS.find(x=>x.id===r);
+ if(u)viewUnit(u);else if(r==='final')viewFinal();else viewHome();
+ refresh();
+ if(scrollTo&&document.getElementById(scrollTo))document.getElementById(scrollTo).scrollIntoView();else window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>route());
+route();
+</script>
+</body>
+</html>
