@@ -57,6 +57,15 @@
   ],
   "com.qudratrecurring.app": [
     {
+      "id": "qudrat-week-1212",
+      "title": "🆕 أسئلة جاءت هذا الأسبوع (5 – 12 ديسمبر)",
+      "subtitle": "153 سؤالًا ذكرها المختبرون هذا الأسبوع بالإجابات، 39 منها كانت في التطبيق قبل نشرها",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-week-1212.pdf?v=1",
+      "pages": 35,
+      "mb": 3.5,
+      "free": true
+    },
+    {
       "id": "qudrat-red-1",
       "title": "🔴 الأقسام الحمراء – الجزء الأول (1–32)",
       "subtitle": "238 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
