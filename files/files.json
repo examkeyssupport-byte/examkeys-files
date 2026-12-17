@@ -212,6 +212,15 @@
     ],
     "com.rukhsarecurring.app": [
         {
+            "id": "rukhsa-general-nov26",
+            "title": "أسئلة التربوي العام – اختبار نوفمبر 2026",
+            "subtitle": "101 سؤال تذكّرها المختبرون من اختبار 6–7 نوفمبر، كل سؤال بالحل والشرح، استعدادًا لاختبار فبراير",
+            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general-nov26.pdf?v=1",
+            "pages": 21,
+            "mb": 1,
+            "free": true
+        },
+        {
             "id": "rukhsa-new-1215",
             "title": "جديد الرخصة – أسئلة تجميعات ديسمبر 2026",
             "subtitle": "39 سؤال تخصص جديد (الإنجليزي، العربي، الإسلامية، الإدارية) من تجميعات المختبرين، كل سؤال بالحل والشرح",
