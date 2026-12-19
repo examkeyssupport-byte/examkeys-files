@@ -136,16 +136,19 @@ function stop(keepSeq){if(cur){cur.pause();cur=null}if(!keepSeq&&seqTimer){clear
 function playSeq(keys,gap=250,each){let i=0;stop();const next=()=>{if(i>=keys.length){each&&each(-1);return}each&&each(i);play(keys[i++],()=>{seqTimer=setTimeout(next,gap)})};next()}
 const snd=k=>k&&AUDIO[k]?`<button class="snd" onclick="event.stopPropagation();play('${k}')" title="استمع">🔊</button>`:'';
 // ---------- nav
-const TABS=[['home','🏠 البداية'],['words','📚 الكلمات'],['practice','✍️ تدريب'],['confuse','🔀 كلمات متشابهة'],['reading','📖 القراءة'],['speaking','🗣️ المحادثة'],['mock','📝 امتحان تجريبي'],['mine','⭐ أخطائي']];
+const TABS=[['home','🏠 البداية'],['words','📚 الكلمات'],['practice','✍️ تدريب'],['confuse','🔀 كلمات متشابهة'],['reading','📖 القراءة'],['mock','📝 امتحان تجريبي'],['mine','⭐ أخطائي'],['speaking','🗣️ المحادثة']];
 let view='home';
 function go(v,arg){view=v;stop();$('#pop').style.display='none';$('#nav').innerHTML=TABS.map(([k,t])=>`<button class="${k==v?'on':''}" onclick="go('${k}')">${t}</button>`).join('');(VIEWS[v])(arg);window.scrollTo(0,0)}
 // ---------- HOME
-const PLAN=[['اليوم 1','الوحدة 6 + الوحدة 7: البطاقات ثم التدريب «الكلمة ← المعنى».'],['اليوم 2','الوحدة 8: البطاقات + «أكمل الجملة» + «استمع واختر».'],['اليوم 3','الوحدة 9 + الوحدة 10: البطاقات + التدريب.'],['اليوم 4','كلمات الجسم والمهن + صفحة «كلمات متشابهة».'],['اليوم 5','القراءة 1 و 2 و 3 + جدول كلمات الأسئلة (Who, Where, Why…).'],['اليوم 6','الامتحان التجريبي 1 + مراجعة «أخطائي» + المحادثة A و B.'],['اليوم 7','الامتحان التجريبي 2 + القراءة 4 و 5 + المحادثة C و D + «أخطائي» مرة أخيرة.']];
+const PLAN=[['السبت','الوحدات 6 و 7 و 8: البطاقات ثم تدريب «الكلمة ← المعنى» + «أكمل الجملة».'],['الأحد صباحًا','الوحدتان 9 و 10 + كلمات الجسم والمهن + صفحة «كلمات متشابهة».'],['الأحد مساءً','القراءة 1–5 + جدول كلمات الأسئلة، ثم الامتحان التجريبي 1 كاملًا (ساعتان) وراجع الشرح.'],['الاثنين صباحًا','قبل الامتحان: «أخطائي» فقط (20 دقيقة) + حيل الامتحان. نم جيدًا ليلة الأحد! 😴']];
+const EXAM=new Date('2026-12-21T09:00:00+03:00');
+function countdown(){const ms=EXAM-new Date();if(ms<=0)return 'بالتوفيق اليوم! 🌟';const h=Math.floor(ms/36e5),d=Math.floor(h/24);return d>0?`باقي ${d} يوم و ${h%24} ساعة`:`باقي ${h} ساعة`}
 const VIEWS={};
 VIEWS.home=()=>{
  const mm=uniq.filter(x=>mastered(x.w)).length, pct=Math.round(mm/uniq.length*100);
  const b1=S.best.mock1, b2=S.best.mock2;
  main.innerHTML=`
+ <div class="card" style="background:#14532d;color:#fff;border:0;text-align:center"><div style="font-size:15px;opacity:.9">📅 الامتحان النهائي <span class="en">ENGL103</span> (مفردات + قراءة)</div><div style="font-size:21px;font-weight:800">الاثنين 21 ديسمبر · 9:00 – 11:00 صباحًا</div><div style="font-size:17px;color:#d9f99d">⏳ ${countdown()}</div></div>
  <div class="card hero"><h2>أهلًا يا مهند 👋</h2>
  <p>هذه الصفحة صُمّمت لك لتنجح في امتحان <b class="en">Reading and Vocabulary I – ENGL103</b>. كل الكلمات من كتابك (الوحدات 6–10) ومن الامتحان التجريبي، ومعها المعنى بالعربي والصوت 🔊.</p>
  <p class="mut">✅ اضغط 🔊 لتسمع أي كلمة · ✅ كل تدريب يشرح لك الإجابة بالعربي · ✅ تقدّمك يُحفظ تلقائيًا في هذا الجهاز.</p>
@@ -160,7 +163,7 @@ VIEWS.home=()=>{
  <tr><td>Section II</td><td>أكمل الفراغ في الجملة</td><td>11</td><td>11</td></tr>
  <tr><td>Section III</td><td>3 قطع قراءة وأسئلة عليها</td><td>20</td><td>20</td></tr>
  <tr><th>المجموع</th><th></th><th>49</th><th>40</th></tr></table>
- <p class="mut">⭐ نصف الدرجة من القراءة! والقراءة سهلة إذا عرفت الكلمات وكلمات الأسئلة. وفي امتحان المحادثة 3 أجزاء: أسئلة شخصية ← صور ← سؤال تمريض.</p></div>
+ <p class="mut">⭐ نصف الدرجة من القراءة! والقراءة سهلة إذا عرفت الكلمات وكلمات الأسئلة. (لا يوجد Speaking في هذا الامتحان.)</p></div>
 
  <div class="card"><h3>💡 حيل الامتحان</h3>
  <p><b>Section I – التعريفات:</b> ابحث عن جزء من الكلمة داخل التعريف:
@@ -168,8 +171,8 @@ VIEWS.home=()=>{
  <p><b>Section II – الفراغات:</b> اقرأ الجملة كلها، وابحث عن الدليل (39°C ← fever ، tooth ← dentist). وتذكّر: بعد <span class="en">a / an</span> يأتي اسم، وبعد <span class="en">feel / too</span> تأتي صفة (dizzy, weak).</p>
  <p><b>Section III – القراءة:</b> ① اقرأ السؤال أولًا. ② حدّد كلمة السؤال (Who = من، Where = أين…). ③ ابحث في القطعة عن نفس الكلمات. ④ احذر الفخ: خيار موجود في القطعة لكنه لا يجيب السؤال.</p></div>
 
- <div class="card plan"><h3>🗓️ خطة 7 أيام (علّم ✓ عندما تنتهي)</h3>
- ${PLAN.map(([d,t],i)=>`<label><input type="checkbox" ${S.plan[i]?'checked':''} onchange="S.plan[${i}]=this.checked;save()"><span><b>${d}:</b> ${t}</span></label>`).join('')}</div>
+ <div class="card plan"><h3>🗓️ خطة حتى الامتحان (علّم ✓ عندما تنتهي)</h3>
+ ${PLAN.map(([d,t],i)=>`<label><input type="checkbox" ${S.plan['f'+i]?'checked':''} onchange="S.plan['f${i}']=this.checked;save()"><span><b>${d}:</b> ${t}</span></label>`).join('')}</div>
  <p class="foot">إعداد: Mr. Mahmoud Abuhend · بالتوفيق يا مهند 🌟</p>`};
 // ---------- WORDS
 let wu=6, wmode='list', fl=null;
