@@ -6,7 +6,7 @@
             "subtitle": "99 سؤال قراءة على 29 قطعة من الاختبارات الأخيرة (20 قطعة جديدة)، كل سؤال بالحل والشرح",
             "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1220.pdf?v=2",
             "pages": 30,
-            "mb": 1.0,
+            "mb": 1,
             "free": true
         },
         {
@@ -74,6 +74,15 @@
         }
     ],
     "com.qudratrecurring.app": [
+        {
+            "id": "qudrat-new-1220",
+            "title": "جديد قدرات – تغييرات ديسمبر 2026",
+            "subtitle": "80 سؤال جاءت للمختبرين بعد تغيير النماذج: 67 كمي من الأقسام الجديدة + 13 لفظي، كل سؤال بالحل والشرح",
+            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1220.pdf?v=1",
+            "pages": 18,
+            "mb": 0.8,
+            "free": true
+        },
         {
             "id": "qudrat-new-1215",
             "title": "جديد قدرات – أسئلة 12 – 15 ديسمبر 2026",
