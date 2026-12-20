@@ -42,23 +42,27 @@ button:disabled{opacity:.5}
 <div id="start" class="wrap">
   <div class="card">
     <h1>اختبار الإعادة · الفترة الثانية</h1>
-    <p class="sub" id="etitle"></p>
+    <p class="sub">English · ثاني وثالث ثانوي</p>
     <label for="nm">الاسم الرباعي</label>
     <input id="nm" autocomplete="off" placeholder="اكتب اسمك كاملًا">
     <label for="cl">الفصل</label>
     <input id="cl" autocomplete="off" placeholder="مثال: 2/5">
+    <label for="cd">كود الدخول</label>
+    <input id="cd" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="مثال: 2-K7M3Q" style="font-family:Inter,sans-serif;letter-spacing:2px;text-align:center">
     <div class="rules">
-      • عدد الأسئلة <span id="nq"></span> سؤال، والوقت <span id="nm2"></span> دقيقة.<br>
+      • كود الدخول خاص بك، ويُستخدم مرة واحدة فقط.<br>
+      • عدد الأسئلة 20 سؤالًا، والوقت 25 دقيقة.<br>
       • التصحيح إلكتروني، والدرجة تصل للمعلم مباشرة بعد التسليم.<br>
-      • <b>ممنوع الخروج من الصفحة أو فتح تطبيق آخر أو تبويب آخر — أي خروج يُعتبر غشًّا ويُنهي الاختبار فورًا.</b><br>
-      • يُسمح بمحاولة واحدة فقط.
+      • <b>ممنوع الخروج من الصفحة أو فتح تطبيق آخر أو تبويب آخر — أي خروج يُعتبر غشًّا ويُنهي الاختبار فورًا.</b>
     </div>
+    <p id="err" class="warn" style="margin:0 0 10px"></p>
     <button id="go">ابدأ الاختبار</button>
   </div>
 </div>
 
 <div id="exam" class="hidden">
   <div class="bar"><span id="who"></span><span class="t" id="tm"></span></div>
+  <div class="wrap"><p class="sub" id="etitle2" style="margin:4px 0 0;text-align:center"></p></div>
   <div class="wrap" id="qs"></div>
   <div class="wrap"><button id="send">تسليم الإجابات</button></div>
 </div>
@@ -66,38 +70,41 @@ button:disabled{opacity:.5}
 <div id="end" class="wrap hidden"><div class="card done" id="endbox"></div></div>
 
 <script>
-const EXAMS = {"mg2":{"title":"ثاني ثانوي · Mega Goal 2 · Units 3–5","mins":25,"parts":[{"t":"Match each meaning with the correct word (Unit 3)","items":[{"q":"q1","s":"not spoiled","o":["remote","lush","pristine","deforestation"]},{"q":"q2","s":"geographically isolated","o":["remote","lush","pristine","deforestation"]},{"q":"q3","s":"abundantly green, fertile","o":["remote","lush","pristine","deforestation"]},{"q":"q4","s":"the action of cutting down trees to clear forests","o":["remote","lush","pristine","deforestation"]}]},{"t":"Complete each sentence with a word from the box (Unit 4)","items":[{"q":"q5","s":"People who take part in a contest are called ___.","o":["version","contestants","prosperous","puzzling"]},{"q":"q6","s":"Something that is difficult to understand or solve is ___.","o":["version","contestants","prosperous","puzzling"]},{"q":"q7","s":"Someone who has had financial success is ___.","o":["version","contestants","prosperous","puzzling"]},{"q":"q8","s":"A variation of an earlier or original thing is a ___.","o":["version","contestants","prosperous","puzzling"]}]},{"t":"Match each meaning with the correct word (Unit 5)","items":[{"q":"q9","s":"money received or earned","o":["appreciate","income","cooperate","entail"]},{"q":"q10","s":"to involve or require","o":["appreciate","income","cooperate","entail"]},{"q":"q11","s":"to work together well","o":["appreciate","income","cooperate","entail"]},{"q":"q12","s":"to be grateful for","o":["appreciate","income","cooperate","entail"]}]},{"t":"Grammar. Choose the correct answer (Units 3, 4 & 5)","items":[{"q":"q13","s":"Is your coffee hot ___?","o":["too","enough","very","so"]},{"q":"q14","s":"Adnan and Hussain ___ London for two days.","o":["is going to visit","going to visit","are going to visit","are go to visit"]},{"q":"q15","s":"Can you please translate the program ___ me?","o":["to","at","with","for"]},{"q":"q16","s":"She gave the remote control to me. → She gave ___.","o":["me it","it to me","it for me","to me it"]},{"q":"q17","s":"The contestant ___ won the quiz show prize is a millionaire now.","o":["which","where","when","who"]},{"q":"q18","s":"The manager insisted that he ___ late.","o":["work","works","working","worked"]},{"q":"q19","s":"He works in a bank, ___?","o":["does he","isn’t he","doesn’t he","didn’t he"]},{"q":"q20","s":"You ___ arrive late to work. It is not allowed.","o":["must","mustn’t","have to","needn’t"]}]}]},"mg3":{"title":"ثالث ثانوي · Mega Goal 3 · Units 4–5","mins":25,"parts":[{"t":"Match each meaning with the correct word (Unit 4)","items":[{"q":"q1","s":"captures someone’s attention","o":["enduring","defects","crucial","captivates"]},{"q":"q2","s":"extremely important","o":["enduring","defects","crucial","captivates"]},{"q":"q3","s":"lasting","o":["enduring","defects","crucial","captivates"]},{"q":"q4","s":"imperfections","o":["enduring","defects","crucial","captivates"]}]},{"t":"Complete each sentence with a word from the box (Unit 4)","items":[{"q":"q5","s":"The Lion King is an example of an ___ film.","o":["capture","prestigious","animated","abrupt"]},{"q":"q6","s":"The Nobel Prize is the most ___ award a scientist can win.","o":["capture","prestigious","animated","abrupt"]},{"q":"q7","s":"The ___ ending of the film surprised us.","o":["capture","prestigious","animated","abrupt"]},{"q":"q8","s":"A cameraman’s job is to ___ the scenes on film.","o":["capture","prestigious","animated","abrupt"]}]},{"t":"Match each meaning with the correct word (Unit 5)","items":[{"q":"q9","s":"respect","o":["formula","admire","intended","exclusive"]},{"q":"q10","s":"combination of ingredients","o":["formula","admire","intended","exclusive"]},{"q":"q11","s":"belonging only to one (company)","o":["formula","admire","intended","exclusive"]},{"q":"q12","s":"meant or planned","o":["formula","admire","intended","exclusive"]}]},{"t":"Grammar. Choose the correct answer (Units 4 & 5)","items":[{"q":"q13","s":"Both my father and his boss ___ present in the meeting.","o":["is","was","were","be"]},{"q":"q14","s":"Neither my uncle nor my brothers ___ to see that documentary.","o":["wants","want","wanting","to want"]},{"q":"q15","s":"She was bored, ___ she called her friend.","o":["so","or","nor","yet"]},{"q":"q16","s":"The harder he works at speaking English, the ___ he becomes.","o":["good","best","well","better"]},{"q":"q17","s":"People vote ___ have an impact on their government.","o":["because of","in order to","unless","wherever"]},{"q":"q18","s":"___ you go, there are things for sale.","o":["Unless","Because","Everywhere","Now that"]},{"q":"q19","s":"Unless you study harder, you ___ the test.","o":["will fail","failed","failing","fails"]},{"q":"q20","s":"I’d prefer ___ home. I don’t want to spend all my money.","o":["stay","staying","stays","to stay"]}]}]}};
 const URL_ = 'https://script.google.com/macros/s/AKfycbzLomByQzbA2QAmWO_IjA1jHcvLmHmThxZpDAVZAdRMvkhepn3NVMoJgae9TIG0gEFAXQ/exec';
-const id = (new URLSearchParams(location.search).get('c') || '').toLowerCase().replace(/^(\d)$/, 'mg$1');
-const E = EXAMS[id];
 const $ = s => document.getElementById(s);
-const LS = 'retake_' + id;
-let st = null, timer = null, finished = false, dlg = false;
+const LS = 'retake_p2';
+let st = null, E = null, timer = null, finished = false, dlg = false;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function save(){localStorage.setItem(LS, JSON.stringify(st))}
-function payload(cheat){return JSON.stringify({exam:id,name:st.name,cls:st.cls,answers:st.ans,cheat:cheat||'',seconds:Math.round((Date.now()-st.t0)/1000),attempt:st.attempt})}
+function payload(cheat){return JSON.stringify({action:'submit',code:st.code,name:st.name,cls:st.cls,answers:st.ans,cheat:cheat||'',seconds:Math.round((Date.now()-st.t0)/1000)})}
+function digits(s){return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))}
 
 function showEnd(html){$('start').classList.add('hidden');$('exam').classList.add('hidden');$('end').classList.remove('hidden');$('endbox').innerHTML=html}
+function again(){localStorage.removeItem(LS);location.reload()}
+const AGAIN='<p style="margin-top:22px"><a href="#" onclick="again();return false" style="color:#5b6476;font-size:14px">دخول طالب آخر بكود جديد</a></p>';
 
-if(!E){showEnd('<h1>الرابط غير صحيح</h1>')}
-else{
-  $('etitle').textContent=E.title;
-  $('nq').textContent=E.parts.reduce((n,p)=>n+p.items.length,0);
-  $('nm2').textContent=E.mins;
-  const old = JSON.parse(localStorage.getItem(LS)||'null');
-  if(old && old.done){ showEnd('<h1>لقد أنهيت هذا الاختبار</h1><p>'+(old.cheat?'<span class="warn">تم إنهاء الاختبار بسبب الخروج من الصفحة.</span>':'تم إرسال إجاباتك للمعلم.')+'</p>'); }
-  else if(old && old.t0){ // reopened / reloaded during the exam
-    st=old; finish('أعاد فتح أو تحديث صفحة الاختبار أثناء الحل');
-  }
+const old = JSON.parse(localStorage.getItem(LS)||'null');
+if(old && old.done){ showEnd('<h1>لقد أنهيت هذا الاختبار</h1><p>'+(old.cheat?'<span class="warn">تم إنهاء الاختبار بسبب الخروج من الصفحة.</span>':'تم إرسال إجاباتك للمعلم.')+'</p>'+AGAIN); }
+else if(old && old.t0){ // reopened / reloaded during the exam
+  st=old; E=old.E; finish('أعاد فتح أو تحديث صفحة الاختبار أثناء الحل');
 }
 
-$('go').onclick=()=>{
-  const name=$('nm').value.trim(), cls=$('cl').value.trim();
+$('go').onclick=async()=>{
+  const name=$('nm').value.trim(), cls=$('cl').value.trim(), code=digits($('cd').value).trim();
   if(name.split(/\s+/).length<2){alert('اكتب اسمك كاملًا');return}
   if(!cls){alert('اكتب الفصل');return}
-  st={name,cls,ans:{},t0:Date.now(),attempt:Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
+  if(code.replace(/[^0-9a-z]/gi,'').length<6){alert('اكتب كود الدخول الذي أرسله لك المعلم');return}
+  const b=$('go'); b.disabled=true; b.textContent='جاري التحقق من الكود…'; $('err').textContent='';
+  let j=null;
+  try{ j=await fetch(URL_,{method:'POST',body:JSON.stringify({action:'start',code,name,cls}),headers:{'Content-Type':'text/plain;charset=utf-8'}}).then(r=>r.json()) }catch(e){}
+  b.disabled=false; b.textContent='ابدأ الاختبار';
+  if(!j){ $('err').textContent='تعذّر الاتصال. تأكد من الإنترنت وحاول مرة أخرى.'; return }
+  if(!j.ok){ $('err').textContent=j.msg; return }
+  E={title:j.title,mins:j.mins,parts:j.parts};
+  st={name,cls,code,ans:{},t0:Date.now(),E};
   save(); build();
+  $('etitle2').textContent=E.title;
   $('start').classList.add('hidden');$('exam').classList.remove('hidden');
   $('who').textContent=name;
   try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}
