@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Super Goal 3 · Term 1 General Revision · Asim</title>
+<style>
+:root{--bg:#0f1b2d;--card:#ffffff;--ink:#1b2433;--mute:#6b7689;--line:#e3e8f0;--pri:#2f6fed;--ok:#18a058;--okbg:#e8f7ee;--bad:#e0453a;--badbg:#fdecea;--gold:#f2b705}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:linear-gradient(160deg,#0f1b2d,#1d3557 60%,#264b7a);min-height:100vh;color:var(--ink)}
+.ar{font-family:Tahoma,"Segoe UI",Arial,sans-serif;direction:rtl;unicode-bidi:isolate}
+.wrap{max-width:860px;margin:0 auto;padding:22px 16px 60px}
+header{color:#fff;text-align:center;margin:8px 0 22px}
+header h1{margin:0;font-size:30px;letter-spacing:.3px}
+header p{margin:6px 0 0;color:#c9d6ea;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.unit{background:var(--card);border-radius:16px;padding:18px;cursor:pointer;border:2px solid transparent;transition:.2s;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.unit:hover{transform:translateY(-3px);border-color:var(--pri)}
+.unit .n{font-size:13px;font-weight:700;color:var(--pri);text-transform:uppercase;letter-spacing:1px}
+.unit h3{margin:4px 0 6px;font-size:20px}
+.unit .g{font-size:13px;color:var(--mute);line-height:1.5}
+.unit .meta{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:var(--mute)}
+.unit .best{color:var(--ok);font-weight:700}
+.unit.final{background:linear-gradient(135deg,#fff8e1,#fff);border-color:var(--gold)}
+.card{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer;background:#eef2f8;color:var(--ink)}
+.btn.pri{background:var(--pri);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.bar{flex:1;height:10px;background:#e8edf5;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6fed,#18a058);width:0;transition:width .3s}
+.count{font-size:14px;color:var(--mute);white-space:nowrap}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.5px;text-transform:uppercase}
+.t-V{background:#e7f0ff;color:#2457c5}.t-G{background:#f1e8ff;color:#6b3fc4}.t-R{background:#fff1dc;color:#b86a00}.t-O{background:#e3f6f4;color:#0d7d70}.t-C{background:#fde8ef;color:#b42357}
+.passage{background:#f6f8fc;border-left:4px solid var(--pri);padding:12px 14px;border-radius:8px;margin:12px 0;line-height:1.7;font-size:15.5px}
+.q{font-size:21px;line-height:1.5;margin:14px 0 16px;font-weight:600}
+.q u{text-decoration:none;border-bottom:3px solid var(--gold)}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;font-size:17px;cursor:pointer;display:flex;gap:12px;align-items:center;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--pri);background:#f5f8ff}
+.opt b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#eef2f8;font-size:14px;flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.ok b{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}.opt.bad b{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default;color:var(--ink)}
+.typed{display:flex;gap:10px}
+.typed input{flex:1;font-size:19px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;outline:none}
+.typed input:focus{border-color:var(--pri)}
+.typed input.ok{border-color:var(--ok);background:var(--okbg)}.typed input.bad{border-color:var(--bad);background:var(--badbg)}
+.exp{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:16px;line-height:1.6;display:none}
+.exp.show{display:block;animation:pop .25s}
+.exp.ok{background:var(--okbg);border:1px solid #bfe6cd}.exp.bad{background:var(--badbg);border:1px solid #f5c2bd}
+.exp .h{font-weight:800;margin-bottom:4px}
+.exp .ar{display:block;margin-top:6px;color:#3b4658;font-size:15.5px}
+.exp .h.ar{margin:0 0 6px;color:var(--ink);font-size:17px}
+.exp .arx{display:block;direction:rtl;unicode-bidi:isolate;text-align:right;font-family:Tahoma,"Segoe UI",Arial,sans-serif;font-size:19px;font-weight:600;color:var(--ink);line-height:1.7}
+.exp .en{display:block;margin-top:10px;padding-top:8px;border-top:1px dashed rgba(0,0,0,.12);font-size:14px;color:var(--mute)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.score{font-size:15px;color:var(--mute)}
+.res h2{margin:0 0 4px;font-size:28px}
+.big{font-size:56px;font-weight:800;color:var(--pri);margin:6px 0}
+.brk{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.brk span{background:#f3f6fb;border-radius:10px;padding:8px 12px;font-size:14px}
+.rev{border-top:1px solid var(--line);padding:12px 0;font-size:15px;line-height:1.55}
+.rev .y{color:var(--bad)}.rev .c{color:var(--ok);font-weight:700}
+.hint{font-size:13px;color:#c9d6ea;text-align:center;margin-top:14px}
+.hidden{display:none}
+@media(max-width:560px){.q{font-size:18px}.opt{font-size:15.5px}header h1{font-size:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Super Goal 3 · Term 1 General Revision</h1>
+  <p>Units 1–6 · Vocabulary · Grammar · Real Talk · Orthography · Reading — for <b>Asim</b></p>
+</header>
+
+<div id="home">
+  <div class="grid" id="units"></div>
+  <p class="hint ar">جاوب على السؤال ← اقرأ الشرح بالعربي ← التالي (Next).</p>
+</div>
+
+<div id="quiz" class="card hidden">
+  <div class="top">
+    <button class="btn" id="back">← Units</button>
+    <div class="bar"><i id="barFill"></i></div>
+    <span class="count" id="count"></span>
+  </div>
+  <div><span class="tag" id="tag"></span> <span class="count" id="uname" style="margin-left:6px"></span></div>
+  <div id="passage" class="passage hidden"></div>
+  <div class="q" id="qtext"></div>
+  <div id="answers"></div>
+  <div class="exp" id="exp"></div>
+  <div class="foot">
+    <span class="score" id="score"></span>
+    <span style="display:flex;gap:8px"><button class="btn" id="prev" disabled>← Previous</button><button class="btn pri" id="next" disabled>Next →</button></span>
+  </div>
+</div>
+
+<div id="result" class="card res hidden"></div>
+</div>
+
+<script>
+/* Data format: [type, question, [correct, wrong, wrong, wrong], explanation, arabic]
+   or typed:   [type, question, "answer", explanation, arabic]
+   types: V vocabulary · G grammar · R real talk / functions · O orthography · C reading */
+const TYPES={V:"Vocabulary",G:"Grammar",R:"Real Talk",O:"Orthography",C:"Reading"};
+
+const UNITS=[
+{id:"u1",n:"Unit 1",t:"Lifestyle",g:"Simple present · adverbs of frequency · How often · both / neither / all / none of",q:[
+["V","Omar spends four hours at the gym every day. He’s an ___.",["exercise freak","Internet addict","vegetarian","devoted employee"],"Someone who exercises a lot = an <b>exercise freak</b>.","يحب الرياضة بشكل مبالغ فيه."],
+["V","Ali never eats meat or chicken. He only eats vegetables. He’s a ___.",["vegetarian","exercise freak","devoted employee","workout"],"A person who doesn’t eat meat = a <b>vegetarian</b>.","نباتي: ما ياكل لحوم."],
+["V","Saeed works late every day and even on the weekend. He’s a ___.",["devoted employee","vegetarian","Internet addict","exercise freak"],"He gives all his time to his job = a <b>devoted employee</b>.","موظف مخلص لشغله."],
+["V","Khaled is online all the time, even in the park! He’s an ___.",["Internet addict","exercise freak","vegetarian","devoted employee"],"Can’t stop using the Internet = an <b>Internet addict</b>.","مدمن إنترنت."],
+["V","I was a video game <u>addict</u>. “addict” means:",["a person who can’t stop doing something","a person who never plays","a teacher of games","a healthy person"],"<b>addict</b> = someone who can’t stop a habit.","مدمن = ما يقدر يوقف العادة."],
+["V","A healthy diet contains fresh produce, protein and ___ like rice and wheat.",["grains","grills","gates","gyms"],"Rice, wheat, oats = <b>grains</b> (حبوب).","حبوب مثل الرز والقمح."],
+["V","On the weekend, I ___ with my friends at the mall.",["hang out","work out","check out","turn off"],"<b>hang out</b> = spend free time with friends. <b>work out</b> = exercise.","hang out = نطلع ونقضي وقت مع الأصدقاء."],
+["V","Mark goes to the gym to ___. He lifts weights three times a week.",["work out","hang out","get a haircut","chat"],"<b>work out</b> = do exercise.","يتمرّن."],
+["V","The long climb tested our <u>fitness</u>. fitness =",["being physically fit and healthy","being tired","being late","being rich"],"<b>fitness</b> = being healthy and strong.","اللياقة البدنية."],
+["R","Loud music really <u>turns me off</u>. This means:",["It doesn’t interest me at all.","I love it.","It switches the light off.","It makes me hungry."],"<b>turn (someone) off</b> = make someone lose interest / not interest at all.","ما يعجبني أبدًا / ينفّرني."],
+["R","“I love football. ___, how was your exam?” Which word changes the topic?",["Anyway","You see","Both","Never"],"<b>Anyway</b> = a word to introduce a change in topic.","Anyway = نغيّر الموضوع."],
+["R","“I can’t come tonight. ___, I have a big exam tomorrow.” Which phrase introduces an explanation?",["You see","Anyway","Turn off","Neither"],"<b>You see</b> = a phrase to introduce an explanation.","You see = نبدأ نشرح السبب."],
+["G","Amal usually ___ a haircut every two months.",["gets","get","got","getting"],"Habit + he/she/it → verb + <b>s</b>: <b>gets</b>.","عادة + مفرد غائب = نضيف s."],
+["G","Nora never ___ TV on the weekend.",["watches","watch","watched","watching"],"she → <b>watches</b> (verbs ending in ch/sh/s/x/o take <b>es</b>). <b>never</b> doesn’t change the verb.","never ما تغيّر الفعل، والفاعل مفرد = watches."],
+["G","___ she drink coffee in the morning?",["Does","Do","Is","Did"],"Present simple question with he/she/it → <b>Does</b> + base verb.","سؤال مع she = Does + فعل مجرد."],
+["G","Reem and Hind are friends. Neither of them ___ a teacher.",["is","are","be","were"],"<b>Neither of them</b> + <b>singular</b> verb in this book: Neither of them <b>is</b>.","Neither of them + فعل مفرد."],
+["G","Dana and Nada are teachers. Both of them ___ English.",["teach","teaches","teaching","is teach"],"<b>Both of them</b> = two people → plural verb: <b>teach</b>.","Both = اثنين → فعل جمع بدون s."],
+["G","There are four teachers in the lab. ___ of them teach science.",["All","Both","Neither","Either"],"More than two people (4) → <b>All</b>. Both/Neither are for <b>two</b> only.","أكثر من اثنين = All."],
+["G","I have many pens in my pencil case, but ___ of them are red.",["none","neither","both","all"],"Many (more than two) + zero = <b>none</b>. (neither = zero of <b>two</b>)","صفر من مجموعة كبيرة = none."],
+["G","Fahad and Majed eat meat every day. ___ of them is a vegetarian.",["Neither","Both","All","None"],"Two people + zero + singular verb <b>is</b> → <b>Neither</b>.","اثنين ولا واحد منهم = Neither."],
+["G","Yara and Layan never eat meat. ___ of them are vegetarians.",["Both","Neither","None","All"],"They never eat meat → they ARE vegetarians. Two people + plural <b>are</b> → <b>Both</b>.","الاثنين نباتيين = Both + are."],
+["G","Hala and Ghala are twins. Both of them ___ 16.",["are","is","be","am"],"<b>Both of them</b> + plural verb → <b>are</b>.","Both + are."],
+["G","A: ___ do you work out at the gym?  B: Twice a week.",["How often","How long","How much","How"],"Answer = frequency (twice a week) → <b>How often</b>.","الجواب كم مرة → How often."],
+["G","A: ___ do you use your cell phone every day?  B: One hour a day.",["How long","How often","How many","When"],"Answer = a period of time (one hour) → <b>How long</b>.","الجواب مدة زمنية → How long."],
+["G","Which sentence is correct?",["Sami always plays tennis.","Sami plays always tennis.","Always Sami play tennis.","Sami always play tennis."],"Adverb of frequency goes <b>before the main verb</b>, and Sami → plays.","الظرف قبل الفعل الأساسي."],
+["G","Which sentence is correct?",["He is never late for school.","He never is late for school.","He is late never for school.","Never he is late for school."],"With <b>be</b> (am/is/are), the adverb comes <b>after</b> it: is never.","مع am/is/are الظرف يجي بعدها."],
+["G","Maha arrives at work on time. (Make it negative)",["Maha doesn’t arrive at work on time.","Maha don’t arrive at work on time.","Maha doesn’t arrives at work on time.","Maha isn’t arrive at work on time."],"Negative with she: <b>doesn’t + base verb</b> (no s).","doesn’t وبعدها فعل بدون s."],
+["G","Ahmed and Ali drive their cars carefully. (Make a Yes/No question)",["Do Ahmed and Ali drive their cars carefully?","Does Ahmed and Ali drive their cars carefully?","Do Ahmed and Ali drives their cars carefully?","Are Ahmed and Ali drive their cars carefully?"],"Two people = they → <b>Do</b> + base verb.","اثنين = Do."],
+["G","“I <u>seldom</u> eat fast food.” seldom means:",["almost never","always","usually","every day"],"<b>seldom = rarely</b> = almost never. Order: always > usually > often > sometimes > seldom/rarely > never.","نادرًا."],
+["O","He works out at the g _ m. (Type the missing letter)","y","<b>gym</b>","صالة رياضية."],
+["O","The synonym of “vacation” is holi _ ay.","d","<b>holiday</b>","إجازة."],
+["O","I s _ ldom finish a puz _ le because it takes a long time.",["e – z","i – m","a – p","u – d"],"<b>seldom</b> · <b>puzzle</b>","نادرًا · لغز."]
+]},
+
+{id:"u2",n:"Unit 2",t:"Life Stories",g:"Simple past · was/were born · used to · in/on/at · ago / last · past passive",q:[
+["V","Riyadh is a <u>metropolis</u>. metropolis =",["a big city","a small village","a desert","a farm"],"<b>metropolis</b> = a very big city.","مدينة كبيرة جدًا."],
+["V","I want to study English ___ in the UK.",["abroad","proud","twin","puzzle"],"<b>abroad</b> = in other countries.","في الخارج / بلد ثاني."],
+["V","Waleed’s parents always ___ him in his studies.",["encourage","donate","gather","litter"],"<b>encourage</b> = support someone to succeed.","يشجّع."],
+["V","The <u>infant</u> needs a lot of care. infant =",["a baby","an old man","a teacher","a doctor"],"<b>infant</b> = a baby / newborn.","رضيع."],
+["V","The family <u>gathered</u> at grandpa’s house on Eid. gathered =",["got together / met","ran away","traveled abroad","got married"],"<b>gather</b> = get together.","اجتمعوا."],
+["V","The medicine gave him <u>relief</u> from the pain. relief =",["taking away stress and pain","a big city","a gift","a problem"],"<b>relief</b> = taking away stress and pain.","راحة / تخفيف الألم."],
+["V","He is a <u>humanitarian</u>. He spends his life helping poor people. humanitarian =",["a person who helps others","a famous actor","a rich businessman","a doctor only"],"<b>humanitarian</b> = a person who helps others.","إنسان يخدم الناس / إنساني."],
+["V","Rich people often ___ money to hospitals and schools.",["donate","encourage","gather","recite"],"<b>donate</b> = give money or things to help. A person who donates = a <b>donor</b>.","يتبرّع."],
+["V","Please don’t drop ___ in the street. Put it in the bin.",["litter","infant","relief","heritage"],"<b>litter</b> = rubbish / trash on the ground.","زبالة / مخلّفات."],
+["V","My sister has ___ sons. They were born on the same day.",["twin","proud","infant","abroad"],"Two children born together = <b>twins</b>.","توأم."],
+["V","I can’t answer that ___; I give up.",["puzzle","litter","relief","donor"],"<b>puzzle</b> = a game / question that is hard to solve.","لغز."],
+["V","The Custodian of the Two Holy Mosques, King Salman, was born in ___.",["Riyadh","Jeddah","Abha","Makkah"],"From the unit: King Salman bin Abdulaziz was <b>born in Riyadh</b>.","ولد في الرياض."],
+["R","The role in that movie was his <u>big break</u>. big break =",["an important opportunity","a long holiday","a broken leg","a big mistake"],"<b>big break</b> = an important opportunity that leads to success.","فرصة العمر / الفرصة الكبيرة."],
+["G","Amal ___ a blue dress last night.",["wore","wear","wears","weared"],"<b>last night</b> = past. wear → <b>wore</b> (irregular).","last night = ماضي. wear → wore."],
+["G","Sahar didn’t ___ early last night.",["sleep","slept","sleeping","sleeps"],"After <b>didn’t</b> → base verb: <b>sleep</b>.","بعد didn’t فعل مجرد."],
+["G","I ___ born in 2013.",["was","were","am","is"],"I/he/she → <b>was born</b>.","I was born."],
+["G","The twins ___ born on June 21st.",["were","was","are","is"],"Plural (twins = they) → <b>were born</b>.","جمع → were."],
+["G","I used to ___ a bike when I was 8.",["ride","rode","rides","riding"],"<b>used to + base verb</b>.","used to + فعل مجرد."],
+["G","When I was a child, I didn’t ___ play video games.",["use to","used to","using to","uses to"],"After <b>didn’t</b>, used → <b>use to</b> (no d).","مع didn’t نشيل d: use to."],
+["G","What did Ahmad ___ do when he was young?",["use to","used to","uses to","using"],"Question with <b>did</b> → <b>use to</b>.","مع did → use to."],
+["G","I am going on vacation ___ August.",["in","on","at","since"],"Months, years, seasons → <b>in</b>.","الشهور والسنين والفصول = in."],
+["G","The movie starts ___ 10 o’clock.",["at","in","on","for"],"Clock times → <b>at</b>.","الساعة = at."],
+["G","We met our cousins ___ Friday morning.",["on","in","at","ago"],"Days (and day + morning) → <b>on</b>.","الأيام = on."],
+["G","There are many flowers ___ spring.",["in","on","at","to"],"Seasons → <b>in</b>.","الفصول = in."],
+["G","I was in grade seven ___ year.",["last","ago","yesterday","since"],"<b>last</b> + year/week/month (before the noun).","last قبل الكلمة."],
+["G","Hanan visited her cousin three months ___.",["ago","last","yesterday","before"],"Period of time + <b>ago</b> (after it).","ago بعد المدة."],
+["G","Fahad ___ a gift to his daughter three days ago.",["sent","send","sends","has sent"],"<b>ago</b> = simple past. send → <b>sent</b>.","ago = ماضي بسيط."],
+["G","___ you hang out with your friends last Friday?",["Did","Do","Does","Were"],"Past question → <b>Did</b> + base verb.","سؤال في الماضي = Did."],
+["G","Deema visited her uncle last weekend. (Make a Yes/No question)",["Did Deema visit her uncle last weekend?","Did Deema visited her uncle last weekend?","Does Deema visit her uncle last weekend?","Was Deema visit her uncle last weekend?"],"<b>Did</b> + subject + <b>base verb</b> (visit, not visited).","Did وبعدها فعل مجرد."],
+["G","Lama bought a skirt. (Change into passive)",["A skirt was bought by Lama.","A skirt is bought by Lama.","A skirt was buy by Lama.","A skirt bought by Lama."],"Past passive = <b>was/were + past participle</b>.","مبني للمجهول ماضي = was + التصريف الثالث."],
+["G","The team was ___ The Lions.",["called","call","calling","calls"],"Passive: was + past participle → <b>called</b>.","was + called."],
+["O","You did an out _ tanding job on the project.",["s","w","a","c"],"<b>outstanding</b> = excellent.","ممتاز."],
+["O","A newborn baby is an inf _ nt. (Type the missing letter)","a","<b>infant</b>","رضيع."]
+]},
+
+{id:"u3",n:"Unit 3",t:"When Are You Traveling?",g:"Future: will / be going to / present progressive · probably / maybe · time clauses · to (purpose) · across / around / through",q:[
+["V","Rana packed a small ___ for the weekend.",["suitcase","gate","climate","accent"],"You put clothes in a <b>suitcase</b>. All your bags = <b>baggage</b>.","شنطة سفر."],
+["V","Passengers wait at ___ 12 before they board the plane.",["gate","bridge","vaccination","container"],"<b>gate</b> = the door at the airport where you get on the plane.","بوابة."],
+["V","You need a ___ before traveling to some countries to protect you from diseases.",["vaccination","boarding pass","suitcase","liquid"],"<b>vaccination</b> = an injection that protects you from disease.","تطعيم."],
+["V","You can’t take more than 100 ml of ___ in your hand baggage.",["liquid","passport","gate","climate"],"Water, juice = <b>liquids</b>. Put them in small <b>containers</b>.","سوائل."],
+["V","Circle the odd word:",["stranger","ticket","passport","boarding pass"],"ticket, passport, boarding pass = travel documents. <b>stranger</b> = a person you don’t know.","stranger مو وثيقة سفر."],
+["V","Circle the odd word:",["very","across","around","through"],"across, around, through = prepositions of movement. <b>very</b> = intensifier.","very مو حرف جر حركة."],
+["V","Sara speaks English with an American ___.",["accent","climate","heritage","dialect"],"<b>accent</b> = the way you pronounce a language.","لكنة."],
+["V","The city has a warm ___. It’s sunny almost all year.",["climate","accent","flight","heritage"],"<b>climate</b> = the usual weather of a place.","مناخ."],
+["V","Al-Ula is a <u>unique</u> place. unique =",["special","strange","boring","crowded"],"<b>unique</b> = special, one of a kind.","مميز / فريد."],
+["V","Saudi Arabia has a rich <u>heritage</u>. heritage =",["traditions","money","buildings","weather"],"<b>heritage</b> = traditions from the past.","تراث."],
+["V","Saudi Arabia has a <u>rich</u> heritage. Here “rich” means:",["has a lot of good things","wealthy","full of sugar","expensive"],"Not money! <b>rich heritage</b> = has a lot of good things.","هنا مو فلوس، يعني فيه أشياء كثيرة حلوة."],
+["V","Students <u>recite</u> the Holy Quran every morning. recite =",["repeat from memory","read silently","write","translate"],"<b>recite</b> = repeat from memory.","يسمّع / يتلو من الحفظ."],
+["V","Arabic has many <u>dialects</u>. dialects =",["local varieties of language","spelling mistakes","different alphabets","accents only"],"<b>dialects</b> = local varieties of a language.","لهجات."],
+["V","The souq is <u>buzzing</u> at night. buzzing =",["busy and lively","quiet and empty","closed","dangerous"],"<b>buzzing</b> = busy and lively.","زحمة وحيوية."],
+["R","“You’ll <u>pick up</u> Arabic quickly.” pick up =",["learn","forget","carry","teach"],"<b>pick up</b> (a language) = learn it.","يتعلّم."],
+["R","“My Arabic is <u>pretty</u> good.” pretty =",["very / quite","beautiful","bad","a little"],"<b>pretty</b> + adjective = very / quite.","pretty هنا = جدًا مو جميل."],
+["R","“Abha is <u>kind of</u> quiet compared to Riyadh.” kind of =",["slightly / in some ways","very","not at all","a type of"],"<b>kind of</b> = slightly.","نوعًا ما / شوي."],
+["R","A: Do I have to take off my glasses?  B: ___",["That won’t be necessary.","Sure, one suitcase.","We’ll miss you.","Have a nice day."],"No need = <b>That won’t be necessary.</b>","ما له داعي."],
+["R","Your mother is worried about your trip. Which sentence reassures her?",["Don’t worry. I’ll be all right.","May I see your ticket?","The flight is delayed.","That won’t be necessary."],"To reassure (يطمّن) = <b>Don’t worry. I’ll be all right.</b>","لا تخافي، بكون بخير."],
+["G","Eman ___ now.",["is cooking","cooks","cooked","will cook"],"<b>now</b> → present progressive: is + verb-ing.","now = مضارع مستمر."],
+["G","Dana and Sara ___ to the mall tomorrow. (They have a plan.)",["are going","went","goes","go"],"Present progressive for a <b>fixed future plan</b>: are going.","المضارع المستمر يستخدم لخطة مستقبلية مرتبة."],
+["G","I am going to ___ to London next week.",["travel","travelling","travelled","travels"],"<b>be going to + base verb</b>.","going to + فعل مجرد."],
+["G","Ahmed probably ___ in a hotel.",["will stay","stay","staying","stays"],"<b>probably</b> (not sure) → <b>will</b> + base verb. Order: will probably / probably won’t.","probably مع will."],
+["G","Maybe I ___ early in the morning.",["will leave","leave","leaving","left"],"<b>Maybe</b> (at the start) + subject + <b>will</b>.","Maybe + will."],
+["G","Bayan probably will go to the park. (Make it negative)",["Bayan probably won’t go to the park.","Bayan won’t probably go to the park.","Bayan probably will not goes to the park.","Bayan probably doesn’t go to the park."],"Negative: <b>probably won’t</b> (probably comes BEFORE won’t).","probably قبل won’t."],
+["G","Hanan is staying up late ___ her homework.",["to do","do","does","doing"],"Purpose (why?) → <b>to + base verb</b>.","السبب / الهدف = to + فعل."],
+["G","I’ll call you when I ___ home.",["get","will get","got","getting"],"In a <b>time clause</b> (when/after/before/until) about the future → <b>present simple</b>, not will.","بعد when للمستقبل نستخدم المضارع البسيط مو will."],
+["G","When I get home, I ___ you.",["will call","call","called","calling"],"Main clause (future) → <b>will</b> + verb.","الجملة الرئيسية = will."],
+["G","He’s going to play football after he ___ his homework.",["does","do","will do","did"],"Time clause (after) + present simple: he <b>does</b>.","after + مضارع بسيط."],
+["G","Muslims walk ___ the Kaaba.",["around","across","through","over"],"In a circle → <b>around</b>.","حول = around."],
+["G","The train passed ___ a tunnel.",["through","around","across","on"],"From one end to the other end of something closed (tunnel) → <b>through</b>.","خلال النفق = through."],
+["G","We walked ___ the street to the other side.",["across","through","around","into"],"From one side to the other side of a flat surface → <b>across</b>.","نعبر الشارع = across."],
+["G","What ___ you doing tonight?",["are","do","will","did"],"Present progressive for future: What <b>are</b> you doing tonight?","What are you doing…"],
+["O","I will call a bagga _ e carrier to help me.",["g","k","q","t"],"<b>baggage</b>","أمتعة."],
+["O","Show your pass _ ort at the gate. (Type the missing letter)","p","<b>passport</b>","جواز سفر."]
+]},
+
+{id:"u4",n:"Unit 4",t:"What Do I Need to Buy?",g:"Count / noncount · a few / a little / many / much · How much / How many · something / anything / nothing · reflexive pronouns · so / because",q:[
+["V","Ketchup and mustard are ___s.",["condiment","dessert","grain","utensil"],"Sauces you add to food = <b>condiments</b>.","صلصات تنضاف للأكل."],
+["V","Circle the odd word (meat):",["avocado","sausage","lamb","beef"],"<b>avocado</b> is a fruit, not meat.","أفوكادو فاكهة."],
+["V","Circle the odd word (dairy products):",["cookie","milk","cheese","butter"],"<b>cookie</b> is not a dairy product.","البسكويت مو من منتجات الألبان."],
+["V","Circle the odd word (cooking verbs):",["rice","grill","fry","steam"],"<b>rice</b> is food, not a cooking verb.","الرز أكل مو طريقة طبخ."],
+["V","Squid, shrimp and crab are ___.",["seafood","dairy products","vegetables","grains"],"From the sea = <b>seafood</b>.","مأكولات بحرية."],
+["V","Papaya, watermelon and pineapple are ___.",["fruit","vegetables","condiments","dairy"],"These are <b>fruit</b>.","فواكه."],
+["V","Add finely chopped ___ to the salad. It’s a green herb.",["parsley","papaya","squid","yogurt"],"<b>parsley</b> = بقدونس (classified with vegetables).","بقدونس."],
+["V","The water is beginning to ___. Put the pasta in.",["boil","steam","grill","fry"],"<b>boil</b> = water gets very hot with bubbles (100°C).","يغلي."],
+["V","This book has 50 delicious ___.",["recipes","ingredients","condiments","teaspoons"],"<b>recipe</b> = instructions to cook a dish.","وصفات."],
+["V","I need a ___ to stir my tea.",["teaspoon","tablespoon","plate","pan"],"Small spoon for tea = <b>teaspoon</b>.","ملعقة صغيرة."],
+["V","___ all the ingredients together in a bowl.",["Mix","Boil","Crack","Grill"],"<b>mix</b> = put things together and stir.","اخلط."],
+["V","Bread is made from ___.",["flour","flower","cereal","garlic"],"<b>flour</b> (طحين) — not <b>flower</b> (وردة)!","طحين."],
+["V","The main ingredient of guacamole is ___.",["avocado","tomato","onion","papaya"],"Guacamole (Mexican) is made from <b>avocado</b>.","الأفوكادو."],
+["R","“Sounds great. <u>I can’t wait!</u>” means:",["I am very eager for something.","I am in a hurry.","I can’t eat any more.","Everything is organized."],"<b>I can’t wait</b> = I’m very excited / eager.","متحمس مرة."],
+["R","A: Do you need any help?  B: No, thanks. ___",["Everything’s under control.","I can’t wait.","You guys.","I’ve had more than enough."],"<b>Everything’s under control</b> = everything is organized.","كل شي تمام ومرتب."],
+["R","A: Would you like some more?  B: No, thank you. ___",["I’ve had more than enough.","Everything’s under control.","I can’t wait.","Sure."],"<b>I’ve had more than enough</b> = I can’t eat any more (I’m full).","شبعت."],
+["R","“I hope <u>you guys</u> like it.” You guys is used to talk to:",["two or more people","one person only","old people only","animals"],"<b>you guys</b> = informal “you” for a group.","أنتم (عامي)."],
+["G","I like my coffee with ___ milk.",["a little","a few","many","few"],"milk = noncount → <b>a little</b>.","غير معدود = a little."],
+["G","There are ___ monkeys at the zoo.",["a few","a little","much","little"],"monkeys = count (plural) → <b>a few</b>.","معدود = a few."],
+["G","Have you traveled to ___ countries?",["many","much","a little","little"],"countries = count → <b>many</b>.","معدود = many."],
+["G","How ___ money has Fahad got?",["much","many","few","lot"],"money = noncount → <b>How much</b>.","المال غير معدود = How much."],
+["G","How ___ eggs do you need for the cake?",["many","much","little","lot"],"eggs = count → <b>How many</b>.","البيض معدود = How many."],
+["G","She doesn’t drink ___ water each day.",["much","many","a few","few"],"water = noncount + negative → <b>much</b>.","الماء غير معدود = much."],
+["G","We stayed ___ days in Egypt.",["a few","a little","much","any"],"days = count → <b>a few</b>.","الأيام معدودة."],
+["G","I don’t want to buy ___.",["anything","nothing","something","everything"],"Negative (don’t) → <b>anything</b>. Never use two negatives (don’t + nothing ✗).","النفي + anything، وممنوع نفي مرتين."],
+["G","The fridge is empty. There is ___ to eat.",["nothing","anything","something","everything"],"Positive verb (is) + zero → <b>nothing</b>.","فعل مثبت + لا شيء = nothing."],
+["G","Is there ___ I can help you with?",["anything","nothing","everything","nobody"],"Questions → <b>any</b>-: anything (book rule).","السؤال = anything."],
+["G","I want to drink ___ cold. I’m thirsty.",["something","anything","nothing","everything"],"Positive sentence → <b>something</b>.","الجملة مثبتة = something."],
+["G","Samar hurt ___ when she climbed a tree yesterday.",["herself","himself","myself","itself"],"Samar (she) → <b>herself</b>.","she → herself."],
+["G","Lama and Leen solved the problem ___.",["themselves","herself","itself","yourself"],"Two girls (they) → <b>themselves</b>.","they → themselves."],
+["G","I bought ___ a new laptop.",["myself","herself","me","mine"],"Subject I → <b>myself</b>.","I → myself."],
+["G","You should be careful when you cook, or you can burn ___.",["yourself","myself","himself","itself"],"you → <b>yourself</b>.","you → yourself."],
+["G","I was thirsty, ___ I drank a glass of water.",["so","because","first","but"],"<b>so</b> + result (the result comes after so).","so = لذلك (النتيجة)."],
+["G","I am studying English ___ I love languages.",["because","so","first","then"],"<b>because</b> + reason.","because = لأن (السبب)."],
+["O","Sara needs some lett _ ce and tomatoes to make a salad. (Type the missing letter)","u","<b>lettuce</b>","خس."],
+["O","He put a table _ poon of p _ pper on the pasta.",["s – e","n – a","v – u","q – i"],"<b>tablespoon</b> · <b>pepper</b>","ملعقة كبيرة · فلفل."]
+]},
+
+{id:"u5",n:"Unit 5",t:"Since When?",g:"Present perfect · for / since · How long · ever / never · present perfect vs simple past · passive (present, past, present perfect)",q:[
+["V","Most food tastes better when it is cooked in a ___ oven.",["conventional","portable","clumsy","available"],"<b>conventional</b> = normal, traditional (not microwave).","تقليدي / عادي."],
+["V","Free tickets are ___ only to students.",["available","portable","clumsy","conventional"],"<b>available</b> = you can get it / use it.","متوفر / متاح."],
+["V","People ___ things to make life easier.",["invent","interrupt","settle","accomplish"],"<b>invent</b> = create something new. Person = inventor; thing = invention.","يخترع."],
+["V","Tala has been ___ at every job she has done.",["successful","portable","clumsy","huge"],"<b>successful</b> = achieving what you want.","ناجح."],
+["V","I always carry a ___ computer with me.",["portable","conventional","huge","available"],"<b>portable</b> = light and easy to carry.","محمول / سهل الحمل."],
+["V","He is so ___. He always drops and breaks things.",["clumsy","successful","portable","available"],"<b>clumsy</b> = moves in an awkward way, often drops things.","أخرق / مو منتبه بحركته."],
+["V","Circle the odd word (inventions):",["people","camera","oven","television"],"camera, oven, television = inventions. <b>people</b> are not.","الناس مو اختراع."],
+["V","The opposite of <u>huge</u> is:",["small","heavy","expensive","fast"],"huge ≠ <b>small</b>.","ضخم ≠ صغير."],
+["V","The opposite of <u>light</u> (weight) is:",["heavy","cheap","fast","dark"],"light ≠ <b>heavy</b>.","خفيف ≠ ثقيل."],
+["V","Put the pictures in the correct <u>sequence</u>. sequence =",["actions or events in a particular order","a small model","a way of doing things","a mistake"],"<b>sequence</b> = order.","ترتيب / تسلسل."],
+["V","Please don’t <u>interrupt</u> me when I’m talking. interrupt =",["stop in the middle","agree","repeat","finish"],"<b>interrupt</b> = stop someone in the middle.","يقاطع."],
+["V","He <u>accomplished</u> his goal. accomplish =",["succeed in doing something","forget something","start something","break something"],"<b>accomplish</b> = succeed in doing something.","يحقق / ينجز."],
+["V","She has a new <u>technique</u> for drawing. technique =",["a way of doing things","a small model","a tool","a mistake"],"<b>technique</b> = a way of doing things.","طريقة / أسلوب."],
+["V","He made a <u>miniature</u> of the Kingdom Tower. miniature =",["a small model","a huge building","a painting","a photo"],"<b>miniature</b> = a small model.","مجسّم صغير."],
+["V","The houses in old Jeddah were built with ___s and coral stone.",["brick","stove","printer","credit card"],"<b>brick</b> = a block used to build walls.","طوب."],
+["R","Adnan: “Hi there. ___” (They haven’t met for five years.)",["Long time no see.","Congratulations!","Settle down.","Er…"],"<b>Long time no see</b> = I haven’t seen you for a long time.","من زمان ما شفتك."],
+["R","Your friend says: “I passed my driving test!” You say:",["Congratulations!","Long time no see.","What have you been up to?","Er…"],"Reply to good news / an achievement = <b>Congratulations!</b>","مبروك."],
+["R","“I want to finish college before I <u>settle down</u>.” settle down =",["get married","sit on a chair","move abroad","stop working"],"<b>settle down</b> = get married and live a stable life.","يتزوج ويستقر."],
+["R","“What have you been up to?” means:",["What are you doing these days?","Where are you going now?","What happened yesterday?","How old are you?"],"Asking about someone’s news / recent life.","وش أخبارك هالأيام؟"],
+["R","“We haven’t seen each other for about… <u>er</u>…” Why does Fadi say “er”?",["He is thinking (hesitation).","He is angry.","He is saying hello.","He is agreeing."],"<b>er</b> = a sound of hesitation — the speaker is thinking.","يفكّر."],
+["G","___ you ever traveled to London?",["Have","Has","Did","Do"],"<b>ever</b> + present perfect: <b>Have</b> you ever + past participle?","ever مع have/has."],
+["G","___ you travel to London last year?",["Did","Have","Has","Do"],"<b>last year</b> = finished time → simple past: <b>Did</b>.","last year = ماضي بسيط."],
+["G","Rama has ___ English for five years.",["studied","study","studies","studying"],"has + <b>past participle</b> (studied).","has + التصريف الثالث."],
+["G","Lana hasn’t received an email ___ Monday.",["since","for","ago","yet"],"<b>since</b> + starting point (Monday, 2020, last year).","since + بداية."],
+["G","Leen has had her new phone ___ two months.",["for","since","ago","from"],"<b>for</b> + period of time (two months, five years).","for + مدة."],
+["G","Lara was in Paris two years ___.",["ago","for","since","before"],"<b>was</b> = simple past → <b>ago</b>.","ماضي بسيط + ago."],
+["G","Waad has worn glasses ___ the age of seven.",["since","for","ago","at"],"“the age of seven” = a starting point → <b>since</b>.","بداية = since."],
+["G","Layan has taught Chinese ___ she was 22.",["since","for","ago","when"],"<b>since</b> + a past clause (she was 22).","since + جملة ماضي."],
+["G","I’ve had my laptop ___ last June.",["since","for","ago","in"],"<b>last June</b> = starting point → <b>since</b>.","last June = بداية."],
+["G","How ___ have you played football?",["long","many","much","often"],"Duration with present perfect → <b>How long</b>.","How long = من متى / كم مدة."],
+["G","Seba ___ tennis since 2022.",["has played","played","plays","is playing"],"<b>since 2022</b> → present perfect: has played.","since = present perfect."],
+["G","Lama ___ lunch at the mall yesterday.",["ate","has eaten","eats","eaten"],"<b>yesterday</b> = finished time → simple past (NOT present perfect).","yesterday = ماضي بسيط فقط."],
+["G","A: Have they met George?  B: Yes, ___.",["they have","they did","they met","they has"],"Short answer repeats the helper: <b>they have</b>.","الجواب القصير = they have."],
+["G","Noura makes a cake. (Change into passive)",["A cake is made by Noura.","A cake was made by Noura.","A cake has been made by Noura.","A cake is make by Noura."],"Present passive = <b>is/are + past participle</b>.","مضارع مجهول = is + p.p."],
+["G","Fatimah has baked a cake. (Change into passive)",["A cake has been baked by Fatimah.","A cake was baked by Fatimah.","A cake is baked by Fatimah.","A cake has baked by Fatimah."],"Present perfect passive = <b>has/have been + past participle</b>.","has been + p.p."],
+["G","A story was written by AlJazi. (Change into active)",["AlJazi wrote a story.","AlJazi writes a story.","AlJazi has written a story.","AlJazi was write a story."],"<b>was written</b> = past → active past: <b>wrote</b>.","was written → wrote."],
+["G","The fish has been ___ by the cat.",["eaten","ate","eat","eating"],"has been + <b>past participle</b>: eat – ate – <b>eaten</b>.","التصريف الثالث eaten."],
+["O","Cell p _ ones are very small today.",["h","k","l","f"],"<b>phones</b> — ph sounds like f.","ph تنطق f."],
+["O","Tele _ ision has been around for a long time. (Type the missing letter)","v","<b>television</b>","تلفزيون."]
+]},
+
+{id:"u6",n:"Unit 6",t:"Do You Know Where It Is?",g:"Comparatives & superlatives · as…as / not as…as · articles a / an / the / Ø · indirect questions",q:[
+["V","___ are people who travel every day between their home and work.",["Commuters","Pilgrims","Suburbs","Fountains"],"<b>commuter</b> = a person who travels to work every day.","المتنقلين يوميًا للعمل."],
+["V","an area on the edge of a large town or city =",["suburb","ocean","downtown","stadium"],"<b>suburb</b> = ضاحية.","ضاحية."],
+["V","One of Jeddah’s major landmarks is King Fahd’s ___.",["Fountain","Stadium","Suburb","Bridge"],"<b>King Fahd’s Fountain</b> in Jeddah.","نافورة الملك فهد."],
+["V","Very tall buildings in a city are called ___.",["skyscrapers","suburbs","stadiums","coasts"],"<b>skyscraper</b> = a very tall building.","ناطحات سحاب."],
+["V","The Haramain high-speed train is a kind of ___.",["bullet train","taxi","bridge","fare"],"Very fast train = <b>bullet train</b>.","قطار سريع."],
+["V","Circle the odd word (vehicles):",["stadium","car","bus","taxi"],"<b>stadium</b> is a place, not a vehicle.","الملعب مو مركبة."],
+["V","Circle the odd word (features of a town):",["mile","green area","cost of housing","clean air"],"<b>mile</b> is a measurement word (like kilometres).","ميل = وحدة قياس."],
+["V","The old apartment was <u>run down</u>. run down =",["in need of fixing / not looked after","very modern","far away","expensive"],"<b>run down</b> = old and in need of fixing.","قديم ويحتاج تصليح."],
+["V","They won the cup for three <u>consecutive</u> years. consecutive =",["an unbroken series","different","short","old"],"<b>consecutive</b> = one after another without a break.","متتالية."],
+["V","Jeddah is a <u>leading</u> city for business. leading =",["popular / most important","small","quiet","new"],"<b>leading</b> = most important / popular.","رائد / من الأهم."],
+["V","Jeddah is a <u>combination</u> of old and new. combination =",["mixture","difference","problem","distance"],"<b>combination</b> = mixture.","مزيج."],
+["V","There is ___ transportation available throughout the city.",["public","efficient","narrow","survey"],"Buses, metro = <b>public transportation</b>.","مواصلات عامة."],
+["V","The homeowners decided to ___ their old kitchen.",["renovate","commute","survey","fare"],"<b>renovate</b> = repair and make like new.","يجدّد / يرمّم."],
+["V","The bus ___ is only 4 riyals.",["fare","survey","suburb","crime"],"<b>fare</b> = the money you pay for a trip by bus/train/taxi.","أجرة."],
+["V","Ali is very ___ at his job. He does a lot of work in little time.",["efficient","narrow","polluted","run down"],"<b>efficient</b> = works well without wasting time.","كفء."],
+["V","The ___ questions were not very clear.",["survey","fare","fountain","gateway"],"<b>survey</b> = a set of questions to collect people’s opinions.","استبيان."],
+["V","The opposite of <u>narrow</u> is:",["wide","high","clean","cheap"],"narrow ≠ <b>wide</b>.","ضيق ≠ واسع."],
+["V","The opposite of <u>polluted</u> is:",["clean","wide","cheap","cozy"],"polluted ≠ <b>clean</b>.","ملوّث ≠ نظيف."],
+["V","The apartment is really nice and <u>cozy</u>. The opposite of cozy is:",["uncomfortable","warm","small","quiet"],"cozy (warm and comfortable) ≠ <b>uncomfortable</b>.","مريح ودافئ ≠ غير مريح."],
+["V","Jeddah is the <u>gateway</u> to Makkah. gateway =",["an entrance","a bridge","a street","a coast"],"<b>gateway</b> = an entrance.","بوابة / مدخل."],
+["V","Millions of <u>pilgrims</u> come to Makkah every year. pilgrim =",["a person who travels to a holy place","a tourist on a safari","a commuter","a pilot"],"<b>pilgrim</b> = حاج / معتمر.","حاج."],
+["V","The ___ of the Red Sea are popular with scuba divers.",["coral reefs","fountains","bridges","suburbs"],"<b>coral reefs</b> = الشعاب المرجانية.","الشعاب المرجانية."],
+["R","“The apartment was <u>a bit</u> run down.” a bit =",["a little","a lot","very","not at all"],"<b>a bit</b> = a little.","شوي."],
+["R","A: Are there a lot of stores in your neighborhood?  B: ___ There are parks and a mall.",["Definitely!","The only thing is that…","A bit.","You can’t have it all."],"Strong agreement = <b>Definitely!</b>","أكيد!"],
+["R","Which expression introduces a problem?",["The only thing is that…","Definitely!","Long time no see.","Congratulations!"],"<b>The only thing is that…</b> = the one problem is…","المشكلة الوحيدة إن…"],
+["R","“It’s quiet and safe, but it’s far from my work. You can’t have it all.” This means:",["Everything has something negative.","Everything is perfect.","You can buy everything.","You can’t eat everything."],"<b>You can’t have it all</b> = no place is perfect.","ما تقدر تاخذ كل شي."],
+["G","Hatem is ___ than Samer.",["taller","tall","tallest","more tall"],"Short adjective + <b>-er</b> + than.","صفة قصيرة + er + than."],
+["G","Rama is the ___ student in the class.",["tallest","taller","tall","most tall"],"<b>the</b> + adjective + <b>-est</b>.","the + est."],
+["G","The bed is the ___ piece of furniture.",["most comfortable","more comfortable","comfortablest","comfortable"],"Long adjective → <b>the most</b> + adjective.","صفة طويلة = the most."],
+["G","Leen’s marks are ___ than her friend’s.",["better","gooder","best","more good"],"Irregular: good → <b>better</b> → the best.","good → better → best."],
+["G","Today is the ___ day of my life! I lost my phone and missed the bus.",["worst","worse","baddest","most bad"],"Irregular: bad → worse → <b>the worst</b>.","bad → worse → worst."],
+["G","Trains are ___ than buses.",["faster","fastest","more fast","fast"],"fast → <b>faster</b> than.","faster than."],
+["G","happy → comparative:",["happier","happyer","more happy","happiest"],"Consonant + y → <b>ier</b>: happier. (big → bigger, hot → hotter: double the last letter.)","y تتحول ier."],
+["G","Your sister is as ___ as you.",["smart","smarter","smartest","more smart"],"<b>as + adjective (base form) + as</b>.","as…as + الصفة بدون تغيير."],
+["G","Your mobile ___ new as mine.",["is not as","is as not","not is as","as not is"],"Negative: <b>is not as</b> … as.","is not as … as."],
+["G","Rome is an amazing city. Paris is an amazing city too. → Paris is ___ Rome.",["as amazing as","more amazing as","as amazing than","amazinger than"],"Equal → <b>as amazing as</b>.","متساويين = as…as."],
+["G","___ sun rises in the east and sets in the west.",["The","A","An","(no article)"],"Only one in the world → <b>the</b> sun, the moon.","الشيء الوحيد في الكون = the."],
+["G","We visited ___ Jeddah last week.",["(no article)","the","a","an"],"Cities and countries → <b>no article</b>.","المدن بدون أداة."],
+["G","She visited ___ Alps last year.",["the","a","an","(no article)"],"Mountain ranges, seas, oceans, rivers → <b>the</b> (the Alps, the Red Sea).","السلاسل الجبلية والبحار = the."],
+["G","I read ___ Holy Quran every day.",["the","a","an","(no article)"],"<b>the Holy Quran</b> — unique.","the Holy Quran."],
+["G","I saw ___ elephant at the zoo.",["an","a","the","(no article)"],"Vowel sound → <b>an</b>.","حرف علة = an."],
+["G","Where is the supermarket? (Make an indirect question)",["Could you tell me where the supermarket is?","Could you tell me where is the supermarket?","Could you tell me where the supermarket?","Could you tell me is where the supermarket?"],"Indirect question: <b>statement order</b> (subject + verb): where the supermarket <b>is</b>.","السؤال غير المباشر: الفاعل قبل الفعل."],
+["G","When does the shop open? (Make an indirect question)",["Do you know when the shop opens?","Do you know when does the shop open?","Do you know when the shop open?","Do you know when does the shop opens?"],"Remove <b>does</b> and add <b>s</b> to the verb: when the shop <b>opens</b>.","نحذف does ونضيف s للفعل."],
+["G","Is the museum open today? (Make an indirect question)",["Do you know if the museum is open today?","Do you know is the museum open today?","Do you know the museum is open today?","Do you know if is the museum open today?"],"Yes/No question → <b>if</b> + statement order.","سؤال Yes/No → if."],
+["O","The apartment is really nice and co _ y.",["z","p","s","x"],"<b>cozy</b> = warm and comfortable.","مريح."],
+["O","They decided to reno _ ate the old house. (Type the missing letter)","v","<b>renovate</b>","يجدّد."],
+["O","The new metro is very effi _ ient. (Type the missing letter)","c","<b>efficient</b>","كفء."]
+]},
+
+{id:"rd",n:"Reading",t:"Exam-style Passages",g:"Main idea · reference words (he / they / it) · meaning from context · True / False",q:[
+["C","What is the best title for the passage?",["A Day in Asim’s Life","A Trip to Malaysia","How to Cook Kabsa","My Favorite Teacher"],"The passage describes Asim’s daily routine.","الموضوع: يوم عاصم.","p1"],
+["C","How often does Asim go to the gym?",["three times a week","every day","once a month","never"],"“He goes to the gym <b>three times a week</b>.”","ثلاث مرات في الأسبوع.","p1"],
+["C","“<u>It</u> is never boring”. It refers to:",["the football club","the gym","his phone","his school"],"“…the school football club. <b>It</b> is never boring.”","It ترجع للنادي.","p1"],
+["C","Asim used to be an Internet addict. (True / False)",["True","False"],"“When he was younger, he used to spend hours online… he was an Internet addict.”","صح.","p1"],
+["C","Asim’s brother Fahad is a vegetarian. (True / False)",["False","True"],"Fahad <b>loves meat</b> — he isn’t a vegetarian.","خطأ — فهد يحب اللحم.","p1"],
+["C","The word “<u>devoted</u>” in the passage means:",["giving a lot of time and love to something","lazy","rich","angry"],"His father is a <b>devoted</b> employee — he gives all his time to his job.","مخلص.","p1"],
+["C","How long has Huda lived in Jeddah?",["for ten years","since last year","for two years","since she was born"],"“Huda <b>has lived</b> in Jeddah <b>for ten years</b>.”","عشر سنوات.","p2"],
+["C","Why does Huda like her neighborhood?",["It is quiet and safe.","It is near the stadium.","It is noisy and lively.","It has a bullet train."],"“She likes it because it is <b>quiet and safe</b>.”","هادئ وآمن.","p2"],
+["C","“The only thing is that it is far from the city center.” This sentence shows:",["a problem","strong agreement","congratulations","a greeting"],"<b>The only thing is that…</b> introduces a problem.","تقدّم مشكلة.","p2"],
+["C","“<u>They</u> are cheaper and faster than taxis”. They refers to:",["the metro trains","taxis","her neighbors","the parks"],"“…she takes the new <b>metro trains</b>. <b>They</b> are cheaper and faster than taxis.”","They = القطارات.","p2"],
+["C","Huda thinks Jeddah is as busy as Riyadh. (True / False)",["True","False"],"“She thinks Jeddah is <b>as busy as</b> Riyadh.”","صح.","p2"],
+["C","The opposite of “<u>expensive</u>” in the passage is:",["cheap","fast","safe","quiet"],"expensive ≠ <b>cheap</b> (cheaper).","غالي ≠ رخيص.","p2"]
+]}
+];
+
+const PASSAGES={
+p1:"Asim is fifteen years old. He lives in Dammam with his family. He usually gets up at six o’clock. He goes to the gym three times a week, and on Thursdays he plays in the school football club. It is never boring. When he was younger, he used to spend hours online every day — he was an Internet addict! Now he seldom plays video games. His father is a devoted employee; he often works late. His brother Fahad loves meat, especially grilled lamb.",
+p2:"Huda has lived in Jeddah for ten years. Her home is in a suburb near the coast. She likes it because it is quiet and safe, and there are parks and a big mall. The only thing is that it is far from the city center. So every morning she takes the new metro trains. They are cheaper and faster than taxis, and the fare is not expensive. She thinks Jeddah is as busy as Riyadh, but its weather is more humid."
+};
+
+/* Longer Arabic explanations — same order as the questions in each unit */
+const EXP={
+u1:[
+"الجملة تقول إن عمر يقضي أربع ساعات يوميًا في النادي، يعني يحب الرياضة بشكل مبالغ فيه، وهذا معنى exercise freak. أما Internet addict فهو مدمن الإنترنت، وvegetarian النباتي، وdevoted employee الموظف المخلص.",
+"علي لا يأكل اللحم ولا الدجاج ويأكل الخضار فقط، والشخص الذي لا يأكل اللحوم اسمه vegetarian (نباتي). باقي الخيارات لا علاقة لها بالأكل، وworkout معناها تمرين وليست شخصًا.",
+"سعيد يعمل لوقت متأخر كل يوم وحتى في الإجازة، يعني يعطي وقته كله لعمله، فهو devoted employee أي موظف مخلص ومتفانٍ في عمله.",
+"خالد متصل بالإنترنت طوال الوقت حتى وهو في الحديقة، يعني لا يستطيع ترك الإنترنت، فهو Internet addict أي مدمن إنترنت.",
+"كلمة addict تعني الشخص الذي لا يستطيع التوقف عن عادة معينة (مدمن). فـ video game addict هو الشخص الذي لا يستطيع التوقف عن ألعاب الفيديو.",
+"الرز والقمح من الحبوب، والحبوب بالإنجليزي grains. أما grills فهي الشوايات، وgates البوابات، وgyms الأندية الرياضية، ولا علاقة لها بالأكل الصحي.",
+"الجملة عن قضاء وقت الفراغ مع الأصدقاء في المول، وهذا معنى hang out. انتبه: work out معناها يتمرن، وcheck out يتفقد أو يغادر الفندق، وturn off يطفئ.",
+"مارك يذهب للنادي ويرفع الأثقال، يعني يتمرن، والفعل المناسب work out. أما hang out فهو الخروج مع الأصدقاء وليس التمرين.",
+"fitness تعني اللياقة البدنية، أي أن يكون الجسم قويًا وصحيًا. الصعود الطويل للجبل اختبر لياقتنا.",
+"التعبير turn (someone) off يعني أن الشيء لا يعجبك أبدًا ويجعلك تنفر منه. هنا الموسيقى العالية لا تعجبه إطلاقًا. انتبه: ليس المقصود إطفاء النور هنا.",
+"المتحدث كان يتكلم عن كرة القدم ثم انتقل لسؤال عن الاختبار، يعني غيّر الموضوع، والكلمة التي نستخدمها لتغيير الموضوع هي Anyway (على كل حال).",
+"المتحدث يقول إنه لن يأتي ثم يشرح السبب (عنده اختبار)، والعبارة التي نبدأ بها شرح السبب هي You see (أصل / تدري).",
+"الجملة عن عادة (usually) فنستخدم المضارع البسيط، والفاعل Amal مفرد غائب (she)، لذلك نضيف s للفعل: gets. أما got فهو ماضٍ، وgetting يحتاج is قبله.",
+"never من ظروف التكرار ولا تغيّر شكل الفعل. الفاعل Nora مفرد غائب، والفعل watch ينتهي بـ ch، لذلك نضيف es: watches.",
+"السؤال في المضارع البسيط والفاعل she، لذلك نبدأ بـ Does والفعل بعده يكون مجردًا (drink). Do تكون مع I/you/we/they، وIs لا تأتي مع فعل مجرد.",
+"حسب قاعدة الكتاب: Neither of them يأتي بعدها فعل مفرد، فنقول Neither of them is. والمعنى: ولا واحدة منهما معلمة.",
+"Both of them تعني الاثنين معًا، فالفاعل جمع والفعل يكون بدون s: teach. أما teaches فهي للمفرد.",
+"عدد المعلمين أربعة، أي أكثر من اثنين، لذلك نستخدم All. أما Both وNeither وEither فتستخدم مع اثنين فقط.",
+"عندي أقلام كثيرة (أكثر من اثنين) ولا واحد منها أحمر، لذلك نستخدم none. أما neither فللصفر من اثنين فقط، وكلمة but تدل على أن الجواب سلبي.",
+"فهد وماجد شخصان ويأكلان اللحم، إذن ولا واحد منهما نباتي. للاثنين مع النفي نستخدم Neither، والفعل is مفرد يناسبها.",
+"يارا وليان لا تأكلان اللحم أبدًا، إذن كلتاهما نباتية. اثنتان مع الإثبات والفعل are جمع، إذن الجواب Both.",
+"Both of them تدل على اثنين، فالفعل يكون جمعًا: are. أما is فللمفرد وam مع I فقط.",
+"الجواب Twice a week (مرتين في الأسبوع) يدل على عدد المرات، والسؤال عن عدد المرات يكون بـ How often. أما How long فيسأل عن المدة.",
+"الجواب One hour a day يدل على مدة زمنية (ساعة)، والسؤال عن المدة يكون بـ How long. أما How often فتسأل عن عدد المرات.",
+"ظرف التكرار (always) يأتي قبل الفعل الأساسي، والفاعل Sami مفرد غائب فنقول plays. لذلك الصحيح: Sami always plays tennis.",
+"مع فعل be (am/is/are) يأتي ظرف التكرار بعده وليس قبله، لذلك نقول He is never late.",
+"لنفي المضارع البسيط مع she نستخدم doesn't والفعل بعدها مجرد بدون s: doesn't arrive. لا نقول don't مع she، ولا نجمع doesn't مع arrives.",
+"أحمد وعلي = they، فالسؤال يبدأ بـ Do والفعل بعده مجرد: drive. لا نستخدم Does لأن الفاعل جمع، ولا Are لأن الفعل ليس مستمرًا.",
+"seldom معناها نادرًا (almost never) مثل rarely. ترتيب ظروف التكرار من الأكثر للأقل: always ثم usually ثم often ثم sometimes ثم seldom ثم never.",
+"الكلمة gym تعني صالة الرياضة (النادي) وتُكتب بحرف y مع أن صوته مثل i.",
+"كلمة holiday تعني الإجازة، وهي مرادف vacation. الحرف الناقص d.",
+"الكلمة الأولى seldom (نادرًا) والثانية puzzle (لغز) وفيها حرفا z. إذن الحرفان الناقصان e ثم z."
+],
+u2:[
+"metropolis تعني مدينة كبيرة جدًا ومزدحمة، والرياض مثال عليها. عكسها village (قرية صغيرة).",
+"abroad تعني في الخارج أي في بلد آخر، والجملة عن الدراسة في بريطانيا. proud تعني فخور، وtwin توأم، وpuzzle لغز.",
+"encourage تعني يشجّع ويدعم شخصًا لينجح، والوالدان يشجعان وليد في دراسته. donate يتبرع، gather يجتمع، litter نفايات.",
+"infant تعني الرضيع أو الطفل حديث الولادة، ولهذا يحتاج رعاية كثيرة.",
+"gather تعني يجتمع، والعائلة اجتمعت في بيت الجد يوم العيد. والفعل في الماضي gathered.",
+"relief تعني الراحة وزوال الألم أو التوتر. الدواء أزال عنه الألم فشعر بالراحة.",
+"humanitarian هو الشخص الذي يساعد الآخرين ويقضي حياته في خدمة الفقراء والمحتاجين.",
+"donate تعني يتبرع بالمال أو الأشياء لمساعدة الآخرين، والأغنياء يتبرعون للمستشفيات والمدارس. والشخص المتبرع اسمه donor.",
+"litter تعني النفايات التي تُرمى في الشارع، والجملة تقول لا ترمها وضعها في سلة المهملات.",
+"الأطفال الذين يولدون في نفس اليوم من نفس الأم هم توأم = twin، والجملة تقول إنهما وُلدا في نفس اليوم.",
+"puzzle تعني لغزًا أو سؤالًا صعب الحل، وقوله I give up (أستسلم) يدل على أنه لم يستطع حله.",
+"حسب درس الوحدة، خادم الحرمين الشريفين الملك سلمان بن عبدالعزيز وُلد في الرياض.",
+"big break تعني الفرصة الكبيرة المهمة التي تقود إلى النجاح، مثل أول دور مشهور لممثل. وليست كسرًا ولا إجازة.",
+"last night تدل على الماضي، والفعل wear شاذ وماضيه wore (وليس weared).",
+"بعد didn't يأتي الفعل دائمًا مجردًا، لأن didn't تحمل معنى الماضي. لذلك sleep وليس slept.",
+"مع I نستخدم was في الماضي، فنقول I was born. أما were فمع you/we/they.",
+"the twins جمع (they)، لذلك نستخدم were born. أما was فللمفرد.",
+"القاعدة: used to + فعل مجرد، وتعني كنت أفعل شيئًا في الماضي ولم أعد أفعله. لذلك used to ride.",
+"في النفي مع didn't نحذف حرف d من used فتصبح use to، لأن didn't تحمل الماضي.",
+"في السؤال مع did أيضًا نحذف d: What did Ahmad use to do? لأن did تحمل الماضي.",
+"مع الشهور مثل August نستخدم in، وكذلك مع السنين والفصول. on للأيام وat للساعات.",
+"مع الوقت بالساعة مثل 10 o'clock نستخدم at.",
+"مع الأيام مثل Friday نستخدم on، حتى لو جاء بعدها morning: on Friday morning.",
+"مع الفصول مثل spring نستخدم in.",
+"كلمة last تأتي قبل year/week/month بمعنى الماضي (السنة الماضية). أما ago فتأتي بعد المدة.",
+"ago تأتي بعد مدة زمنية: three months ago أي قبل ثلاثة أشهر. أما last فتأتي قبل الكلمة وليس بعدها.",
+"ago تدل على الماضي البسيط، والفعل send شاذ وماضيه sent. أما has sent فلا يأتي مع ago.",
+"last Friday تدل على الماضي، فالسؤال يبدأ بـ Did والفعل بعده مجرد (hang out).",
+"في السؤال الماضي: Did + الفاعل + فعل مجرد، فنقول visit وليس visited لأن Did تحمل الماضي.",
+"المبني للمجهول في الماضي = was/were + التصريف الثالث. bought ماضٍ، والمفعول a skirt مفرد فنستخدم was: A skirt was bought by Lama.",
+"الجملة مبنية للمجهول: was + التصريف الثالث، وcall تصريفها الثالث called. يعني الفريق كان اسمه The Lions.",
+"الكلمة outstanding تعني ممتاز أو رائع، والحرف الناقص s.",
+"الطفل حديث الولادة اسمه infant، والحرف الناقص a."
+],
+u3:[
+"suitcase هي شنطة السفر التي نضع فيها الملابس. gate بوابة، climate مناخ، accent لكنة. وكل حقائبك معًا اسمها baggage.",
+"gate هي البوابة في المطار التي ينتظر عندها المسافرون قبل ركوب الطائرة، ولها رقم مثل gate 12.",
+"vaccination هو التطعيم، إبرة تحميك من الأمراض، وتحتاجه قبل السفر لبعض الدول. أما boarding pass فهي بطاقة صعود الطائرة.",
+"liquid تعني السوائل مثل الماء والعصير، ولا يُسمح بأكثر من 100 مل منها في حقيبة اليد.",
+"ticket وpassport وboarding pass كلها وثائق سفر، أما stranger فتعني شخصًا غريبًا لا تعرفه، لذلك هي المختلفة.",
+"across وaround وthrough حروف جر تدل على الحركة، أما very فكلمة تقوية للصفة (جدًا)، لذلك هي المختلفة.",
+"accent هي اللكنة أي طريقة نطق اللغة، مثل لكنة أمريكية. أما dialect فهي لهجة محلية لها كلمات مختلفة.",
+"climate يعني المناخ أي الطقس المعتاد لمكان ما، والجملة تقول إن الجو مشمس طوال السنة.",
+"unique تعني مميز وفريد لا يوجد مثله، والعلا مكان فريد.",
+"heritage يعني التراث، أي العادات والتقاليد والأشياء القادمة من الماضي.",
+"rich هنا لا تعني غني بالمال، بل مليء بأشياء جميلة كثيرة. rich heritage = تراث غني.",
+"recite تعني يقرأ أو يردد من الحفظ (يسمّع)، مثل تلاوة القرآن الكريم من الحفظ.",
+"dialects هي اللهجات، أي الأشكال المحلية للغة. العربية لها لهجات كثيرة مثل النجدية والحجازية.",
+"buzzing تعني مزدحم ومليء بالحياة والحركة، والسوق يكون مزدحمًا في الليل.",
+"pick up مع اللغة تعني يتعلمها بسرعة وبدون دراسة رسمية، ولا تعني هنا يحمل شيئًا.",
+"pretty قبل صفة تعني جدًا أو إلى حد كبير: pretty good = جيد جدًا. ولا تعني جميل هنا.",
+"kind of تعني نوعًا ما أو قليلًا: أبها هادئة نوعًا ما مقارنة بالرياض.",
+"السؤال: هل يجب أن أخلع نظارتي؟ والرد المناسب لقول لا حاجة لذلك هو That won't be necessary.",
+"لطمأنة شخص قلق نقول Don't worry. I'll be all right أي لا تقلقي سأكون بخير. باقي الجمل لا تطمئن أحدًا.",
+"كلمة now تدل على حدث يحصل الآن، فنستخدم المضارع المستمر: is + فعل + ing.",
+"عندهما خطة مرتبة للغد، ونستخدم المضارع المستمر للخطط المستقبلية المؤكدة. والفاعل جمع فنقول are going.",
+"القاعدة: be going to + فعل مجرد، لذلك going to travel.",
+"probably تعني على الأرجح (غير متأكد)، ونستخدم معها will + فعل مجرد: will probably stay أو probably will stay.",
+"Maybe في أول الجملة تعني ربما، ويأتي بعدها الفاعل ثم will + فعل مجرد.",
+"في النفي تأتي probably قبل won't: probably won't go. وفي الإثبات تأتي بعد will.",
+"الجملة تشرح لماذا تسهر حنان، وللتعبير عن الهدف نستخدم to + فعل مجرد: to do her homework.",
+"بعد when (وكذلك after وbefore وuntil) عندما نتكلم عن المستقبل نستخدم المضارع البسيط وليس will: when I get home.",
+"الجملة الرئيسية تتكلم عن المستقبل فنستخدم will، أما جملة when فتبقى مضارعًا بسيطًا.",
+"بعد after في المستقبل نستخدم المضارع البسيط، والفاعل he فنضيف es: does his homework.",
+"الطواف يكون بشكل دائري حول الكعبة، والحركة الدائرية حول شيء = around.",
+"النفق مكان مغلق ندخل من طرفه ونخرج من الطرف الآخر، وهذا معنى through.",
+"عبور الشارع من جهة إلى الجهة الأخرى على سطح مستوٍ = across.",
+"نستخدم المضارع المستمر للخطط المستقبلية، والفاعل you فنقول What are you doing tonight?",
+"الكلمة baggage تعني الأمتعة وفيها حرفا g، والحرف الناقص g.",
+"الكلمة passport تعني جواز السفر، والحرف الناقص p."
+],
+u4:[
+"condiments هي الصلصات والإضافات التي نضيفها للأكل مثل الكاتشب والمسطردة. dessert حلى، grain حبوب، utensil أداة مطبخ.",
+"sausage وlamb وbeef كلها لحوم، أما avocado فهي فاكهة، لذلك هي المختلفة.",
+"milk وcheese وbutter منتجات ألبان، أما cookie فهو بسكويت، لذلك هو المختلف.",
+"grill وfry وsteam طرق طبخ (يشوي، يقلي، يطبخ على البخار)، أما rice فهو أكل (رز)، لذلك هو المختلف.",
+"الحبار والروبيان والسلطعون كلها من البحر، فهي seafood أي مأكولات بحرية.",
+"البابايا والبطيخ والأناناس كلها فواكه = fruit.",
+"parsley هو البقدونس، عشب أخضر يُقطّع ناعمًا ويوضع في السلطة. papaya فاكهة، squid حبار، yogurt زبادي.",
+"boil يعني يغلي، عندما يسخن الماء جدًا وتظهر فقاعات (100 درجة)، وبعدها نضع المكرونة.",
+"recipe هي الوصفة، أي خطوات طبخ طبق معين، والكتاب فيه 50 وصفة. أما ingredients فهي المكونات.",
+"teaspoon هي الملعقة الصغيرة التي نحرك بها الشاي. أما tablespoon فهي الملعقة الكبيرة.",
+"mix تعني يخلط، أي يضع الأشياء معًا ويحركها في وعاء. boil يغلي، crack يكسر (البيض)، grill يشوي.",
+"الخبز مصنوع من الطحين = flour. انتبه: flower نطقها قريب لكنها تعني وردة.",
+"الجواكامولي طبق مكسيكي مكوّنه الأساسي الأفوكادو.",
+"I can't wait تعني أنا متحمس جدًا ومشتاق للشيء ولا أطيق الانتظار، ولا تعني أنني مستعجل.",
+"الشخص رفض المساعدة لأن كل شيء مرتب وتحت السيطرة، وهذا معنى Everything's under control.",
+"عندما يعرض عليك أحد المزيد من الأكل وأنت شبعان تقول I've had more than enough أي أكلت أكثر من كفايتي.",
+"you guys طريقة غير رسمية لمخاطبة مجموعة من الناس (اثنين أو أكثر)، مثل قولنا: يا جماعة.",
+"milk غير معدود، ومع غير المعدود نستخدم a little (قليل من). أما a few وmany فللمعدود.",
+"monkeys معدود وجمع، ومعه نستخدم a few (عدد قليل). أما a little وmuch فلغير المعدود.",
+"countries معدود وجمع، ومع المعدود نستخدم many. أما much فلغير المعدود.",
+"money غير معدود (لا نقول two moneys)، لذلك نسأل How much.",
+"eggs معدود (one egg, two eggs)، لذلك نسأل How many.",
+"water غير معدود والجملة منفية، فنستخدم much. أما many فللمعدود.",
+"days معدود وجمع، فنستخدم a few أي أيامًا قليلة. أما a little فلغير المعدود.",
+"الجملة منفية بـ don't، ومع النفي نستخدم anything. لا نقول don't ... nothing لأن ذلك نفي مرتين وهو خطأ.",
+"الفعل is مثبت ومعنى الجملة لا يوجد شيء، فنستخدم nothing (لا شيء).",
+"في الأسئلة نستخدم anything حسب قاعدة الكتاب.",
+"الجملة مثبتة (I want)، ومع الإثبات نستخدم something.",
+"سمر بنت (she)، والضمير الانعكاسي لها herself. أما himself فللولد.",
+"لمى ولين اثنتان (they)، والضمير الانعكاسي لهم themselves.",
+"الفاعل I، والضمير الانعكاسي له myself.",
+"الفاعل you، والضمير الانعكاسي له yourself.",
+"كنت عطشان (سبب) فشربت ماء (نتيجة). قبل النتيجة نستخدم so (لذلك).",
+"حب اللغات هو سبب دراستي للإنجليزي، وقبل السبب نستخدم because (لأن).",
+"الكلمة lettuce تعني الخس، والحرف الناقص u.",
+"الكلمة الأولى tablespoon (ملعقة كبيرة) والثانية pepper (فلفل)، فالحرفان s ثم e."
+],
+u5:[
+"conventional تعني عادي أو تقليدي، والمقصود الفرن العادي وليس المايكرويف. portable محمول، clumsy أخرق، available متوفر.",
+"available تعني متوفر أو متاح يمكن الحصول عليه، والتذاكر المجانية متاحة للطلاب فقط.",
+"invent تعني يخترع شيئًا جديدًا، والناس يخترعون الأشياء لتسهيل الحياة. المخترع inventor والاختراع invention.",
+"successful تعني ناجح، أي يحقق ما يريد. تالا نجحت في كل عمل قامت به.",
+"portable تعني محمول، خفيف وسهل الحمل، مثل الكمبيوتر المحمول.",
+"clumsy تعني أخرق، أي شخص حركته غير متقنة فيُسقط الأشياء ويكسرها دائمًا.",
+"camera وoven وtelevision كلها اختراعات، أما people فهم الناس وليسوا اختراعًا.",
+"huge تعني ضخم جدًا، وعكسها small (صغير).",
+"light هنا تعني خفيف الوزن، وعكسها heavy (ثقيل). وليس dark لأن المقصود الوزن وليس الضوء.",
+"sequence تعني الترتيب أو التسلسل، أي أحداث بترتيب معين.",
+"interrupt تعني يقاطع، أي يوقف شخصًا في منتصف كلامه.",
+"accomplish تعني ينجز أو يحقق، أي ينجح في فعل شيء. هو حقق هدفه.",
+"technique تعني طريقة أو أسلوب لفعل شيء، مثل طريقة جديدة في الرسم.",
+"miniature يعني مجسمًا صغيرًا لشيء كبير، مثل نموذج صغير لبرج المملكة.",
+"brick هو الطوب الذي تُبنى به الجدران، وبيوت جدة القديمة بُنيت بالطوب والحجر المرجاني.",
+"لم يتقابلا منذ خمس سنوات، والتحية المناسبة Long time no see أي من زمان ما شفتك.",
+"صديقك نجح في اختبار القيادة، والرد على خبر سعيد أو إنجاز هو Congratulations! أي مبروك.",
+"settle down تعني يتزوج ويستقر في حياته. يريد أن يكمل الجامعة قبل الزواج والاستقرار.",
+"What have you been up to? سؤال عن أخبار الشخص وماذا يفعل في الفترة الأخيرة، مثل: وش أخبارك هالأيام؟",
+"er صوت يصدره المتكلم عندما يتردد أو يفكر قبل أن يكمل كلامه، مثل قولنا: اممم.",
+"كلمة ever (هل سبق) تأتي مع المضارع التام، والفاعل you فنبدأ بـ Have ثم التصريف الثالث traveled.",
+"last year وقت انتهى في الماضي، فنستخدم الماضي البسيط والسؤال يبدأ بـ Did. لا نستخدم المضارع التام مع last year.",
+"المضارع التام = has/have + التصريف الثالث، وstudy تصريفها الثالث studied.",
+"Monday نقطة بداية (من يوم الاثنين)، ومع نقطة البداية نستخدم since. أما for فللمدة.",
+"two months مدة زمنية (لمدة شهرين)، ومع المدة نستخدم for. أما since فلنقطة البداية.",
+"الفعل was ماضٍ بسيط، ومعه نستخدم ago بعد المدة: two years ago. أما for وsince فمع المضارع التام.",
+"the age of seven نقطة بداية (من عمر سبع سنوات)، فنستخدم since.",
+"she was 22 جملة في الماضي تدل على نقطة بداية، وبعد since يمكن أن تأتي جملة ماضية.",
+"last June نقطة بداية (من يونيو الماضي)، فنستخدم since.",
+"السؤال عن المدة مع المضارع التام يكون بـ How long، والجواب يكون بـ for أو since.",
+"since 2022 تدل على شيء بدأ في الماضي ومستمر حتى الآن، فنستخدم المضارع التام has played.",
+"yesterday وقت منتهٍ في الماضي، فنستخدم الماضي البسيط فقط (ate). لا نستخدم has eaten مع yesterday.",
+"السؤال بـ Have، والجواب القصير يكرر نفس الفعل المساعد: Yes, they have.",
+"makes مضارع بسيط، فالمبني للمجهول = is/are + التصريف الثالث: A cake is made by Noura.",
+"has baked مضارع تام، فالمبني للمجهول = has/have been + التصريف الثالث: has been baked.",
+"was written مبني للمجهول في الماضي، فنحوّله للمعلوم في الماضي البسيط: AlJazi wrote a story.",
+"بعد has been يأتي التصريف الثالث، وتصريفات eat هي eat – ate – eaten، إذن eaten.",
+"كلمة phones تُكتب بـ ph وتُنطق مثل f، والحرف الناقص h.",
+"كلمة television تعني التلفزيون، والحرف الناقص v."
+],
+u6:[
+"commuters هم الناس الذين يتنقلون يوميًا بين البيت والعمل. pilgrims حجاج، suburbs ضواحٍ، fountains نوافير.",
+"suburb هي الضاحية، أي منطقة على أطراف المدينة الكبيرة.",
+"من أشهر معالم جدة نافورة الملك فهد = King Fahd's Fountain.",
+"skyscraper هي ناطحة السحاب، أي مبنى طويل جدًا.",
+"قطار الحرمين سريع جدًا، والقطار السريع جدًا اسمه bullet train.",
+"car وbus وtaxi كلها وسائل نقل، أما stadium فهو ملعب (مكان)، لذلك هو المختلف.",
+"green area وcost of housing وclean air كلها صفات للمدينة، أما mile فهي وحدة قياس للمسافة، لذلك هي المختلفة.",
+"run down تعني قديم ومهمل ويحتاج إلى تصليح.",
+"consecutive تعني متتالية، أي واحدة بعد الأخرى بدون انقطاع. فازوا بالكأس ثلاث سنوات متتالية.",
+"leading تعني رائدة أو من أهم المدن وأشهرها.",
+"combination تعني مزيج أو خليط، وجدة مزيج من القديم والجديد.",
+"public transportation هي المواصلات العامة مثل الباص والمترو.",
+"renovate تعني يجدد أو يرمم، أي يصلح الشيء القديم ويجعله مثل الجديد.",
+"fare هي الأجرة، المبلغ الذي تدفعه لركوب الباص أو القطار أو التاكسي.",
+"efficient تعني كفء، أي ينجز عملًا كثيرًا في وقت قليل بدون إضاعة للوقت.",
+"survey هو الاستبيان، مجموعة أسئلة لمعرفة آراء الناس.",
+"narrow تعني ضيق، وعكسها wide (واسع).",
+"polluted تعني ملوث، وعكسها clean (نظيف).",
+"cozy تعني مريح ودافئ، وعكسها uncomfortable (غير مريح).",
+"gateway تعني البوابة أو المدخل، وجدة هي بوابة مكة لأن الحجاج يصلون إليها أولًا.",
+"pilgrim هو الحاج أو المعتمر، أي الشخص الذي يسافر إلى مكان مقدس.",
+"coral reefs هي الشعاب المرجانية في البحر الأحمر، ويحبها الغواصون.",
+"a bit تعني قليلًا: الشقة كانت قديمة قليلًا.",
+"الكلام بعدها يؤكد وجود محلات كثيرة، فالرد المناسب للموافقة القوية Definitely! أي أكيد.",
+"The only thing is that... نستخدمها لنذكر مشكلة واحدة، بمعنى: المشكلة الوحيدة هي...",
+"You can't have it all تعني لا يوجد شيء كامل، كل شيء فيه ميزات وعيوب. المكان هادئ وآمن لكنه بعيد.",
+"المقارنة بين شخصين (than)، وtall صفة قصيرة فنضيف er: taller than.",
+"the + الصفة + est للتفضيل على الجميع: أطول طالبة في الفصل.",
+"comfortable صفة طويلة، وفي التفضيل نقول the most comfortable وليس comfortablest.",
+"good صفة شاذة: good – better – the best. ومعنا than فنستخدم المقارنة better.",
+"bad صفة شاذة: bad – worse – the worst. ومعنا the والتفضيل على كل الأيام فنستخدم worst.",
+"المقارنة بين القطارات والباصات (than)، وfast صفة قصيرة فنقول faster.",
+"الصفة التي تنتهي بحرف ساكن + y تتحول y إلى i ثم نضيف er: happier.",
+"بين as و as تأتي الصفة على حالها بدون er أو est: as smart as.",
+"النفي: is not as + صفة + as، يعني ليس بنفس الدرجة.",
+"روما وباريس مذهلتان بنفس الدرجة، فنستخدم as amazing as للتساوي.",
+"الشمس شيء واحد فقط في الكون، فنستخدم معها the.",
+"أسماء المدن والدول لا نضع قبلها أداة، فنقول Jeddah بدون the.",
+"سلاسل الجبال والبحار والمحيطات والأنهار نضع قبلها the، مثل the Alps.",
+"القرآن الكريم كتاب واحد فريد، فنقول the Holy Quran.",
+"elephant تبدأ بصوت حرف علة (e)، فنستخدم an.",
+"في السؤال غير المباشر يأتي الفاعل قبل الفعل مثل الجملة العادية: where the supermarket is، وليس where is.",
+"في السؤال غير المباشر نحذف does، ولأن الفاعل مفرد نضيف s للفعل: when the shop opens.",
+"السؤال من نوع Yes/No (يبدأ بـ Is)، فعند تحويله لسؤال غير مباشر نضع if ثم ترتيب الجملة العادية: if the museum is open.",
+"الكلمة cozy تعني مريح ودافئ، والحرف الناقص z.",
+"الكلمة renovate تعني يجدد، والحرف الناقص v.",
+"الكلمة efficient تعني كفء، والحرف الناقص c."
+],
+rd:[
+"القطعة تتكلم عن الروتين اليومي لعاصم (متى يصحو، النادي، الكرة)، لذلك أفضل عنوان A Day in Asim's Life.",
+"في القطعة: He goes to the gym three times a week، أي ثلاث مرات في الأسبوع.",
+"الجملة السابقة تتكلم عن نادي كرة القدم في المدرسة، فالضمير It يرجع إلى the football club.",
+"القطعة تقول إنه عندما كان أصغر كان يقضي ساعات على الإنترنت وكان مدمن إنترنت، إذن العبارة صحيحة.",
+"القطعة تقول إن فهد يحب اللحم وخاصة لحم الضأن المشوي، فهو ليس نباتيًا، إذن العبارة خاطئة.",
+"devoted تعني مخلص ويعطي وقتًا وحبًا كبيرًا لشيء، والأب يعمل لوقت متأخر لأنه مخلص لعمله.",
+"القطعة تقول Huda has lived in Jeddah for ten years، أي منذ عشر سنوات.",
+"القطعة تقول إنها تحب الحي لأنه هادئ وآمن: quiet and safe.",
+"The only thing is that... تُستخدم لذكر مشكلة، والمشكلة هنا أن الحي بعيد عن وسط المدينة.",
+"الجملة السابقة تتكلم عن قطارات المترو الجديدة، فالضمير They يرجع إلى the metro trains.",
+"القطعة تقول She thinks Jeddah is as busy as Riyadh، إذن العبارة صحيحة.",
+"عكس expensive (غالٍ) هو cheap (رخيص)، وفي القطعة جاءت cheaper."
+]};
+UNITS.forEach(u=>{const e=EXP[u.id];if(e&&e.length===u.q.length)u.q.forEach((q,i)=>q[4]=e[i]);else console.warn("EXP count mismatch",u.id,e&&e.length,u.q.length)});
+
+/* ---------- engine ---------- */
+const $=id=>document.getElementById(id);
+const LETTERS=["A","B","C","D"];
+let cur=null, list=[], idx=0, right=0, answered=false, wrong=[], stats={}, log=[], curOrder=null;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const best=id=>+(localStorage.getItem("sg3asim_"+id)||0);
+
+function home(){
+  $("quiz").classList.add("hidden");$("result").classList.add("hidden");$("home").classList.remove("hidden");
+  const all=UNITS.reduce((s,u)=>s+u.q.length,0);
+  $("units").innerHTML=UNITS.map((u,i)=>`<div class="unit" data-i="${i}"><div class="n">${u.n}</div><h3>${u.t}</h3><div class="g">${u.g}</div><div class="meta"><span>${u.q.length} questions</span>${best(u.id)?`<span class="best">Best ${best(u.id)}%</span>`:""}</div></div>`).join("")+
+  `<div class="unit final" data-i="final"><div class="n">★ Final Exam Mix</div><h3>All Units — 50 random</h3><div class="g">Mixed questions from Units 1–6 + reading, like the real exam. New mix every time.</div><div class="meta"><span>50 of ${all}</span>${best("final")?`<span class="best">Best ${best("final")}%</span>`:""}</div></div>`;
+  document.querySelectorAll(".unit").forEach(el=>el.onclick=()=>start(el.dataset.i));
+}
+
+function start(i,custom){
+  if(custom){list=custom.list;cur=custom.cur}
+  else if(i==="final"){cur={id:"final",n:"Final Mix",t:"All Units"};list=shuffle(UNITS.flatMap(u=>u.q.map(q=>({q,u})))).slice(0,50)}
+  else{cur=UNITS[+i];list=cur.q.map(q=>({q,u:cur}))}
+  idx=0;right=0;wrong=[];stats={};log=[];
+  $("home").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");
+  show();
+}
+
+function show(){
+  const L=log[idx];answered=!!L;
+  const {q,u}=list[idx];const [t,text,opts,e,a,p]=q;
+  $("prev").disabled=idx===0;
+  $("barFill").style.width=(idx/list.length*100)+"%";
+  $("count").textContent=`${idx+1} / ${list.length}`;
+  $("tag").className="tag t-"+t;$("tag").textContent=TYPES[t];
+  $("uname").textContent=`${u.n} · ${u.t}`;
+  $("qtext").innerHTML=text;
+  if(p){$("passage").classList.remove("hidden");$("passage").textContent=PASSAGES[p]}else $("passage").classList.add("hidden");
+  $("exp").className="exp";$("next").disabled=true;
+  $("next").textContent=idx===list.length-1?"Finish ✓":"Next →";
+  $("score").textContent=`Score: ${right} / ${log.filter(Boolean).length}`;
+  if(typeof opts==="string"){
+    $("answers").innerHTML=`<div class="typed"><input id="inp" autocomplete="off" placeholder="Type the missing letter(s)…"><button class="btn pri" id="chk">Check</button></div>`;
+    const inp=$("inp");
+    if(L){inp.value=L.typed;inp.classList.add(L.ok?"ok":"bad");inp.disabled=true;$("chk").disabled=true}else inp.focus();
+    const go=()=>{if(answered||!inp.value.trim())return;const ok=inp.value.trim().toLowerCase()===opts.toLowerCase();inp.classList.add(ok?"ok":"bad");inp.disabled=true;log[idx]={ok,typed:inp.value.trim()};finish(ok,opts)};
+    $("chk").onclick=go;inp.onkeydown=ev=>{if(ev.key==="Enter"){ev.stopPropagation();go()}};
+  }else{
+    const order=L?L.order:opts.length===2?[0,1].sort((x,y)=>opts[x]==="True"?-1:1):shuffle(opts.map((o,k)=>k));
+    curOrder=order;
+    $("answers").innerHTML=`<div class="opts">`+order.map((k,n)=>`<button class="opt" data-k="${k}"><b>${LETTERS[n]}</b><span>${opts[k]}</span></button>`).join("")+`</div>`;
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b));
+    if(L)document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok");else if(x.dataset.k===L.k)x.classList.add("bad")});
+  }
+  if(L){showExp(L.ok,typeof opts==="string"?opts:opts[0]);$("next").disabled=false}
+}
+
+function pick(b){
+  if(answered)return;
+  const ok=b.dataset.k==="0";
+  document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.k==="0")x.classList.add("ok")});
+  if(!ok)b.classList.add("bad");
+  log[idx]={ok,k:b.dataset.k,order:curOrder};
+  finish(ok,list[idx].q[2][0]);
+}
+
+function finish(ok,correct){
+  answered=true;
+  const {q}=list[idx];const t=q[0];
+  stats[t]=stats[t]||[0,0];stats[t][1]++;
+  if(ok){right++;stats[t][0]++}else wrong.push(list[idx]);
+  showExp(ok,correct);
+  $("score").textContent=`Score: ${right} / ${log.filter(Boolean).length}`;
+  $("next").disabled=false;$("next").focus();
+}
+
+function showExp(ok,correct){
+  const {q}=list[idx];
+  $("exp").className="exp show "+(ok?"ok":"bad");
+  $("exp").innerHTML=`<div class="h ar">${ok?"✅ إجابة صحيحة! أحسنت":"❌ إجابة خاطئة — الصح: <bdi>"+correct+"</bdi>"}</div><span class="arx">📝 الشرح: ${q[4]}</span><span class="en">${q[3]}</span>`;
+}
+
+function prev(){if(idx>0){idx--;show()}}
+
+function next(){
+  if(!answered)return;
+  if(idx<list.length-1){idx++;show()}else result();
+}
+
+function result(){
+  $("quiz").classList.add("hidden");
+  const pct=Math.round(right/list.length*100);
+  if(!cur.retry && pct>best(cur.id))localStorage.setItem("sg3asim_"+cur.id,pct);
+  const msg=pct>=95?"Outstanding, Asim! 🏆":pct>=85?"Excellent work! 🌟":pct>=70?"Good — review the mistakes below. 👍":"Let’s review and try again. 💪";
+  const r=$("result");r.classList.remove("hidden");
+  r.innerHTML=`<h2>${cur.n} · ${cur.t}${cur.retry?" (mistakes)":""}</h2><div class="big">${pct}%</div><div>${right} / ${list.length} correct — ${msg}</div>
+  <div class="brk">${Object.entries(stats).map(([t,[a,b]])=>`<span><b>${TYPES[t]}</b>: ${a}/${b}</span>`).join("")}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">${wrong.length?`<button class="btn pri" id="retry">Retry my ${wrong.length} mistake${wrong.length>1?"s":""}</button>`:""}<button class="btn" id="again">Restart</button><button class="btn" id="toHome">← Units</button></div>
+  ${wrong.length?`<h3 style="margin:20px 0 4px">Review your mistakes</h3>`+wrong.map(({q,u})=>`<div class="rev"><span class="tag t-${q[0]}">${TYPES[q[0]]}</span> <small style="color:#6b7689">${u.n}</small><div>${q[1]}</div><div class="c">✓ ${typeof q[2]==="string"?q[2]:q[2][0]}</div><div class="ar" style="display:block;font-weight:600">📝 ${q[4]}</div><div style="color:#6b7689;font-size:14px">${q[3]}</div></div>`).join(""):""}`;
+  if(wrong.length)$("retry").onclick=()=>start(null,{list:shuffle(wrong),cur:{...cur,retry:true}});
+  $("again").onclick=()=>cur.id==="final"?start("final"):cur.retry?start(null,{list:shuffle(list),cur}):start(UNITS.indexOf(cur));
+  $("toHome").onclick=home;
+  window.scrollTo(0,0);
+}
+
+$("next").onclick=next;$("prev").onclick=prev;$("back").onclick=home;
+document.addEventListener("keydown",e=>{
+  if($("quiz").classList.contains("hidden"))return;
+  if(e.target.tagName==="INPUT")return;
+  if(e.key==="Enter"){e.preventDefault();next();return}
+  const n="1234".indexOf(e.key);
+  if(n>=0&&!answered){const b=document.querySelectorAll(".opt")[n];if(b)pick(b)}
+});
+home();
+</script>
+</body>
+</html>
