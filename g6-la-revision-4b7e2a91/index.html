@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 6 Language Arts – Final Exam Revision (Term 1)</title>
+<style>
+:root{--navy:#1e3a8a;--teal:#0d9488;--bg:#f4f7fb;--card:#fff;--line:#dbe3ee;--ok:#16a34a;--okbg:#dcfce7;--bad:#dc2626;--badbg:#fee2e2;--ink:#1f2937;--mut:#64748b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",Verdana,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.5}
+header{background:linear-gradient(120deg,var(--navy),#2b4fb8 60%,var(--teal));color:#fff;padding:26px 20px 70px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px}
+header p{margin:0;opacity:.9}
+.bar{position:sticky;top:0;z-index:10;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.08);margin:-50px auto 0;max-width:980px;border-radius:14px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.tab{border:0;background:#eef2f9;color:var(--navy);padding:8px 14px;border-radius:999px;font-weight:600;cursor:pointer;font-size:14px}
+.tab.on{background:var(--navy);color:#fff}
+.score{font-weight:700;color:var(--navy);white-space:nowrap}
+.prog{height:8px;background:#e5eaf2;border-radius:9px;flex-basis:100%;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#22c55e);transition:width .4s}
+.btn{border:0;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;font-size:14px}
+.btn.ghost{background:#eef2f9;color:var(--navy)}
+.btn.main{background:var(--teal);color:#fff}
+main{max-width:980px;margin:22px auto 60px;padding:0 14px}
+section{display:none}
+section.on{display:block;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+h2{color:var(--navy);margin:8px 0 4px;font-size:23px}
+h3{color:var(--teal);margin:24px 0 10px;font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.q{font-weight:600;margin-bottom:10px}
+.q b.n{display:inline-block;min-width:34px;height:30px;line-height:30px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;margin-right:8px;font-size:15px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:10px;padding:9px 12px;text-align:left;cursor:pointer;font-size:16px;color:var(--ink);transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--navy);background:#f5f8ff}
+.opt .l{font-weight:700;color:var(--navy);margin-right:6px}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-weight:600;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.passage{background:#fffdf5;border:1px solid #f1e3b5;border-left:6px solid #f59e0b;border-radius:12px;padding:16px 20px}
+.passage h4{margin:0 0 8px;text-align:center;color:#92400e;font-size:19px}
+.passage p{margin:8px 0}
+.wordbox{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.chip{background:#e0f2fe;color:#075985;padding:6px 14px;border-radius:999px;font-weight:600}
+.chip.used{background:#e5e7eb;color:#9ca3af;text-decoration:line-through}
+select,input[type=text],textarea{font:inherit;border:2px solid var(--line);border-radius:10px;padding:7px 10px;background:#fff}
+select:focus,input:focus,textarea:focus{outline:none;border-color:var(--navy)}
+select.ok,input.ok{border-color:var(--ok);background:var(--okbg)}
+select.bad,input.bad{border-color:var(--bad);background:var(--badbg)}
+table.match{width:100%;border-collapse:collapse}
+table.match td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.defs{margin:0;padding-left:20px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row input[type=text]{flex:1;min-width:220px}
+.model{display:none;margin-top:8px;background:#f0fdfa;border:1px dashed var(--teal);border-radius:10px;padding:8px 12px;color:#115e59}
+.model.show{display:block}
+textarea{width:100%;min-height:220px;resize:vertical}
+.counter{font-weight:700;margin-top:6px}
+.rubric{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.rubric div{background:#ecfdf5;border-radius:10px;padding:10px;font-weight:600;color:#065f46}
+.pattern td,.pattern th{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}
+.pattern{border-collapse:collapse;width:100%;background:#fff}
+.pattern th{background:var(--navy);color:#fff}
+.done{text-align:center;padding:30px}
+.done .big{font-size:52px;font-weight:800;color:var(--navy)}
+.hintb{background:#fef3c7;color:#92400e;margin-top:10px}
+.ar{display:none;direction:rtl;text-align:right;margin-top:8px;background:#fffbeb;border:1px dashed #f59e0b;border-radius:10px;padding:8px 14px;font-family:"Segoe UI",Tahoma,sans-serif;line-height:1.9}
+.ar.show{display:block}
+.ar b{color:var(--navy);margin-left:4px}
+.chip small{display:block;font-size:12px;font-weight:500;text-align:center;direction:rtl;color:#0369a1}
+.wb{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.wbi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer}
+.wbi:hover{border-color:var(--teal)}
+.wbi b{display:block;color:var(--navy)}
+.wbi span{display:block;direction:rtl;text-align:right;color:#475569}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media(max-width:600px){header h1{font-size:22px}.rubric{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Grade 6 Language Arts – Final Exam Revision</h1>
+  <p>1st Semester · Academic Year 2026–2027 · Jawatha Private School</p>
+</header>
+
+<div class="bar">
+  <div class="tabs" id="tabs"></div>
+  <span class="score" id="score">0 / 0</span>
+  <button class="btn ghost" id="reset">Reset</button>
+  <div class="prog"><i id="progbar"></i></div>
+</div>
+
+<main>
+  <section id="s0">
+    <h2>Exam Pattern</h2>
+    <div class="card">
+      <div class="row" style="justify-content:space-around;font-weight:700;color:var(--navy)">
+        <span>Total Questions: 35</span><span>Total Marks: 40</span><span>Duration: 2 hrs 30 mins</span>
+      </div>
+    </div>
+    <table class="pattern">
+      <tr><th>Question &amp; Section</th><th>Format</th><th>Marks</th></tr>
+      <tr><td><b>Q1</b> Vocabulary Skill &amp; Strategy</td><td>4 MCQ (context clues, word relationships, Greek roots) · 3 Matching · 2 Fill-in from the word box</td><td><b>9</b></td></tr>
+      <tr><td><b>Q2</b> Reading Comprehension</td><td>Literary (8): 6 MCQ + 2 short answers · Informational (7): 6 MCQ + 1 short answer</td><td><b>15</b></td></tr>
+      <tr><td><b>Q3</b> Language Skill</td><td>7 MCQ (pronouns, antecedents, sentence structures, prepositional phrases) · 3 Complete / Answer (transitions, prepositional phrase function)</td><td><b>10</b></td></tr>
+      <tr><td><b>Q4</b> Writing</td><td>1 narrative paragraph (choose ONE of four topics) – at least 10 sentences</td><td><b>6</b></td></tr>
+      <tr><td colspan="2"><b>Total</b></td><td><b>40</b></td></tr>
+    </table>
+    <h3>Writing Grading Criteria (6 marks)</h3>
+    <div class="rubric"><div>Task &amp; Content<br>2 marks</div><div>Organization<br>2 marks</div><div>Language &amp; Conventions<br>2 marks</div></div>
+    <h3>Exam Reminders</h3>
+    <div class="card"><ul style="margin:0">
+      <li>Read every question and passage carefully before you answer.</li>
+      <li>Write clearly and neatly, and keep your paper clean.</li>
+      <li>Do not leave any question unanswered; review your answers before handing in your paper.</li>
+    </ul></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn main" onclick="go(1)">Start the revision →</button></div>
+  </section>
+
+  <section id="s1"><h2>Section 1: Vocabulary Skill and Strategy</h2>
+    <h3>Part 1: Read and choose the correct answer</h3><div id="vocab"></div>
+    <h3>Part 2: Match each word with its definition</h3>
+    <div class="card"><ol class="defs" type="a" id="defs"></ol><table class="match" id="match"></table></div>
+    <h3>Part 3: Fill in the blanks with the correct word from the box</h3>
+    <div class="card"><div class="wordbox" id="wordbox"></div></div><div id="fill"></div>
+  </section>
+
+  <section id="s2"><h2>Section 2: Reading Comprehension</h2>
+    <h3>Part 1: Informational Comprehension</h3>
+    <div class="passage"><h4>Bees</h4>
+      <p><b>1.</b> Bees are tiny flying insects with six legs that are mainly known for pollinating plants. They are important pollinators—insects that help plants grow by carrying pollen from one flower to another. There are more than 20,000 known kinds of bees around the world. Bees are found on every continent except Antarctica.</p>
+      <p><b>2.</b> Bees live in colonies, hives, or alone in different places. Worker bees collect nectar and pollen from flowers to feed the hive and make honey. Bees are very helpful to humans because they help plants grow and help produce much of the food we eat. Even though many people worry about getting stung, bees sting mostly to protect themselves or their hive.</p>
+    </div>
+    <div id="info"></div>
+    <h3>Part 2: Literary Comprehension</h3>
+    <div class="passage"><h4>A Quiet Afternoon in the Courtyard</h4>
+      <p>Last Thursday afternoon, Tariq sat in the sunny courtyard studying for his math test. Suddenly, he noticed a small notebook lying near the fountain. Its blue cover looked familiar, so he picked it up and opened the first page. It belonged to his classmate Khalid, who had practiced soccer there during lunch.</p>
+      <p>Tariq thought about keeping his seat and finishing his review, because Khalid lived two blocks away. However, he remembered how worried he felt last week when he misplaced his own homework folder. Tariq packed his books, walked to Khalid's house, and handed him the notebook at the door. Khalid smiled with relief and thanked him warmly. As Tariq walked back home, he felt proud that he had chosen kindness over convenience.</p>
+    </div>
+    <div id="lit"></div>
+  </section>
+
+  <section id="s3"><h2>Section 3: Language Skill</h2>
+    <h3>Part 1: Choose the correct answer</h3><div id="lang"></div>
+    <h3>Part 2: Complete or answer each question</h3><div id="lang2"></div>
+  </section>
+
+  <section id="s4"><h2>Section 4: Writing — Narrative</h2>
+    <div class="card"><div class="q"><b class="n">69</b>Write a narrative paragraph about ONE of the following topics (at least 10 sentences):</div>
+      <div class="row" style="margin-bottom:10px">
+        <select id="topic"><option value="">— Choose a topic —</option><option>My first day at school.</option><option>A time I discovered something unexpected.</option></select>
+      </div>
+      <textarea id="essay" placeholder="Start writing here…"></textarea>
+      <div class="counter" id="cnt">Sentences: 0 / 10</div>
+      <div class="card" style="background:#f8fafc;margin-top:12px"><b>Checklist</b>
+        <ul style="margin:6px 0 0">
+          <li>Beginning: when and where it happened.</li>
+          <li>Middle: what happened, step by step (use <i>First, Then, Next, Finally</i>).</li>
+          <li>End: how you felt and what you learned.</li>
+          <li>Capital letters, full stops, and correct pronouns.</li>
+        </ul></div>
+      <button class="btn ghost" onclick="document.getElementById('sample').classList.toggle('show')">Show / hide sample paragraphs</button>
+      <div class="model" id="sample">
+        <b>Topic 1: My first day at school.</b><br>My first day at school was exciting. I wore my new uniform. I felt a little scared. My mother took me to school. I met my teacher. She was very kind. I sat at my desk. I made a new friend. We played at recess. I was happy at the end of the day.<br><br>
+        <b>Topic 2: A time I discovered something unexpected.</b><br>One day, I was walking in the garden. I saw something shiny under a tree. I went closer to look. It was a small box. I opened the box carefully. Inside, there was a tiny bird. The bird looked hurt. I took it home gently. I gave it water and food. I was happy to help the bird.
+      </div>
+    </div>
+  </section>
+
+  <section id="s5"><h2>Word Bank – بنك الكلمات</h2>
+    <p style="color:var(--mut)">All the important words of the revision with their Arabic meanings.</p>
+    <input type="text" id="wbq" placeholder="Search… ابحث" style="width:100%;margin-bottom:10px">
+    <div class="wb" id="wb"></div></section>
+
+  <section id="s6"><div class="card done"><div>Your score</div><div class="big" id="final">0</div><p id="msg"></p>
+    <button class="btn main" id="retry">Try again</button></div></section>
+</main>
+<footer>Prepared by Mr. Mahmoud Abuhend</footer>
+
+<script>
+const MCQ = {
+vocab:[
+[1,"The old sofa looked torn and ______ after years of use.",["expect","raggedy","bunch","pretends"],1],
+[2,"Adding too much water caused the ______ of the bright paint.",["stamina","dilution","ratio","tumult"],1],
+[3,"We heard a loud ______ noise coming from the loose window.",["rattling","frugal","domestic","voluble"],0],
+[4,"A guard must show constant ______ to keep the building safe.",["vigilance","misfortune","famine","dilution"],0],
+[5,"In math class, we compared the number of boys to girls using a ______.",["vigilance","dilution","ratio","descendants"],2],
+[6,"The crayfish ______ by hiding deep in the river mud.",["volunteered","survived","pretended","erupted"],1],
+[7,"A scientist studied strange ______ in the experiment's results.",["anomalies","commotion","banquet","stamina"],0],
+[8,"A group of people walking together in a ceremony is called a/an ______.",["demeanor","procession","taint","ancestry"],1],
+[9,"The thief escaped with his ______, who helped him open the door.",["delectable","accomplice","survivor","torrents"],1],
+[10,"Our grandparents told stories about their ______ from long ago.",["tumult","descendants","famine","ratio"],1],
+[11,"After months without rain, the country suffered a severe ______.",["procession","banquet","famine","vigilance"],2],
+[12,"What does it mean to \"volunteer\"?",["to help by choice","to leave quickly","to hide away","to make a noise"],0],
+[13,"After the storm knocked down power lines, a loud ______ broke out in the town square.",["plumage","tumult","etiquette","consumption"],1],
+[14,"A ______ shopper avoids wasteful spending of electricity and money.",["frugal","glinting","prosperity","indifference"],0],
+[15,"Losing his keys before the trip was an unfortunate bit of ______.",["vigilance","misfortune","ratio","procession"],1],
+[16,"Which word names a physical structure where a person lives?",["stamina","dwelling","tumult","dilution"],1],
+[17,"Which word has a more negative connotation?",["thin","skinny","slim","fit"],1],
+[18,"Which word is the strongest shade of meaning?",["happy","angry","furious","irritated"],2],
+[19,"What is the relationship between the words \"wheel\" and \"car\"?",["Cause/Effect","Part/Whole","Synonym","Item/Category"],1],
+[20,"What is the relationship between the words \"cat\" and \"animal\"?",["Cause/Effect","Synonym","Part/Whole","Item/Category"],3],
+[21,"Which word is an antonym for \"near\"?",["close","beside","far","next"],2],
+[22,"The Greek root \"port\" in \"transport\" means ______.",["to see","to carry","to write","to push"],1],
+[23,"Which revision replaces the weak verb \"walked\" with the most precise verb to show anger?",["He moved across the hallway.","He stomped across the hallway.","He went across the hallway.","He slept across the hallway."],1]],
+info:[
+[34,"What are bees mainly known for?",["chasing birds","pollinating plants","swimming in rivers","building stone walls"],1],
+[35,"The word \"pollinators\" in Paragraph 1 means insects that ______.",["eat wooden branches","help plants grow","sleep during winter","hide under rocks"],1],
+[36,"There are more than ______ known kinds of bees.",["200","2,000","20,000","200,000"],2],
+[37,"Bees sting mostly to ______.",["find new flowers","protect themselves","make loud noises","build bigger nests"],1],
+[38,"Bees are NOT found in ______.",["Africa","Asia","Antarctica","Europe"],2],
+[39,"What does the word \"important\" most nearly mean in the passage?",["tiny","dangerous","useful","noisy"],2],
+[40,"Bees have ______ legs.",["four","six","eight","ten"],1]],
+lit:[
+[44,"What is the central theme of the story?",["Soccer is more fun than math.","Showing kindness to others brings pride and relief.","Blue notebooks are easy to lose.","Fountains should be cleaned every Thursday."],1],
+[45,"Where did Tariq find Khalid's notebook?",["Inside the classroom","Near the fountain in the courtyard","Behind the soccer goal","On the bus seat"],1],
+[46,"Why did Tariq decide to return the notebook right away?",["He remembered how worried he felt when he lost his own folder.","He wanted to play soccer at Khalid's house.","He did not want to study for his math test.","His mother told him to visit a friend."],0],
+[47,"What does the word \"relief\" mean in Paragraph 2?",["Great anger","Comfort after worry","Loud laughter","Deep sleep"],1],
+[48,"What can the reader infer about Tariq?",["He is thoughtful and helpful.","He forgets his homework every day.","He dislikes walking outside.","He rarely talks to classmates."],0]],
+lang:[
+[51,"______ will meet us after school.",["Her","Them","They","Him"],2],
+[52,"Give the notebook to ______.",["she","hers","him","I"],2],
+[53,"Please tell ______ about the field trip.",["I","we","me","they"],2],
+[54,"The students finished ______ project before Friday.",["his","they","their","its"],2],
+[55,"In the sentence \"She plays tennis,\" the pronoun \"she\" is a ______ pronoun.",["object","subjective","possessive","reflexive"],1],
+[56,"Identify the antecedent of the pronoun \"they\": \"When the boys saw the crayfish, they cheered loudly.\"",["boys","crayfish","loudly","saw"],0],
+[57,"Which of the following is a simple sentence?",["While he talked, I left.","We ate dinner.","We went home, and we slept.","Because it rained, we stayed."],1],
+[58,"Choose the compound sentence:",["She smiled and waved.","When she smiled, everyone clapped.","She smiled, and she waved.","Smiling and waving at the crowd."],2],
+[59,"Which of the following is a complex sentence?",["He ran quickly and won.","After he fell, he stood up again.","He ran, but he fell.","He fell and stood up."],1],
+[60,"Choose the simple sentence from the list below:",["The bell rang, so we left.","When it snowed, we smiled.","The children ran home.","Because she studied, she passed."],2],
+[61,"We stayed indoors ______ it was raining heavily.",["because","but","or","first"],0],
+[62,"It was getting late, ______ we went straight home.",["Because","So","First","Unless"],1],
+[63,"Identify the prepositional phrase: \"The cat slept on the black sofa.\"",["The cat","slept on","on the black sofa","black sofa"],2]]};
+
+// short answers: [no, question, model answer, keyword groups (each group: any word matches)]
+const SHORT = {
+info:[[41,"What do bees collect from flowers?","They collect nectar and pollen.",[["nectar"],["pollen"]]],
+[42,"Why are bees helpful to humans?","They help plants grow and help produce food.",[["plant","grow","food","pollinat"]]],
+[43,"Where do bees live?","They live in colonies, hives, or alone in different places.",[["colon","hive","alone"]]]],
+lit:[[49,"What did Khalid do when Tariq handed him the notebook?","Khalid smiled with relief and thanked him warmly.",[["smil","thank"]]],
+[50,"How did Tariq feel as he walked back home?","He felt proud that he had chosen kindness over convenience.",[["proud","pride"]]]],
+lang2:[[64,"What is the purpose of the transition word \"first\"?","To show order.",[["order","sequence"]]],
+[65,"Choose the best transition word to show order (First / However / Because): \"______, open your notebook to page 10.\"","First",[["first"]]],
+[66,"Complete with a cause-and-effect transition: \"The water was polluted; ______, the crops failed to grow.\"","as a result",[["as a result","therefore","so","consequently","as a consequence"]]],
+[67,"What question (Where? / When? / What kind?) does \"after the ceremony\" answer in: \"They arrived after the ceremony.\"?","When?",[["when"]]],
+[68,"Rewrite the sentence correctly using an object pronoun: \"The teacher praised we after the quiz.\"","The teacher praised us after the quiz.",[["praised us"]]]]};
+
+const MATCH = {words:[[24,"fuming",1],[25,"domestic",2],[26,"counterfeit",3],[27,"tumult",0]],
+defs:["a loud, confused noise or uproar","feeling or showing great anger","tame and kept at home as a pet","made in imitation of something real to deceive","a large formal meal for many people"]};
+const FILL = {box:["expect","pretends","stamina","counterfeit","domestic","fuming"],
+items:[[28,"I ______ to finish the science project before Friday.","expect"],
+[29,"During the game, my little sister ______ to be a superhero.","pretends"],
+[30,"Running every day builds energy and gives me more ______.","stamina"],
+[31,"The store clerk noticed the ______ bill and called the police.","counterfeit"],
+[32,"We have a gentle ______ cat that sleeps near the sofa.","domestic"],
+[33,"Dad was ______ when he saw the broken window in the garage.","fuming"]]};
+
+const GLOSS={
+expect:"يتوقّع",raggedy:"مُهترئ / مُمزّق",bunch:"مجموعة / حُزمة",pretends:"يتظاهر",pretended:"تظاهَر",stamina:"قدرة على التحمّل",
+dilution:"تخفيف (بإضافة الماء)",ratio:"نسبة (مقارنة بين عددين)",tumult:"ضجّة وفوضى",rattling:"صوت خشخشة / قعقعة",frugal:"مُقتصِد / موفِّر",
+domestic:"أليف / منزلي",voluble:"كثير الكلام",vigilance:"يقظة وانتباه",misfortune:"سوء حظ",famine:"مجاعة",descendants:"الأحفاد / الذرّية",
+volunteered:"تطوّع",volunteer:"يتطوّع",survived:"نجا / بقي على قيد الحياة",erupted:"ثار / انفجر",anomalies:"أشياء غريبة غير طبيعية",
+commotion:"هَرْج وضجّة",banquet:"وليمة / مأدُبة",demeanor:"السلوك والمظهر",procession:"موكب",taint:"شائبة / تلوّث",ancestry:"الأصل والأجداد",
+delectable:"لذيذ جدًا",accomplice:"شريك في الجريمة",survivor:"ناجٍ",torrents:"سيول",plumage:"ريش الطائر",etiquette:"آداب السلوك",
+consumption:"استهلاك",glinting:"يلمع",prosperity:"ازدهار / رخاء",indifference:"لا مبالاة",dwelling:"مسكن / بيت",
+thin:"نحيف",skinny:"نحيف جدًا (معنى سلبي)",slim:"رشيق (معنى إيجابي)",fit:"لائق بدنيًا",happy:"سعيد",angry:"غاضب",
+furious:"غاضب جدًا / هائج (أقوى درجة)",irritated:"منزعج (غضب خفيف)","cause/effect":"سبب ونتيجة","part/whole":"جزء من كُل",
+synonym:"مرادف (نفس المعنى)","item/category":"عنصر من فئة",antonym:"ضد / عكس",close:"قريب",beside:"بجانب",far:"بعيد",next:"بجوار / التالي",
+stomped:"داس بقوة (يدل على الغضب)",moved:"تحرّك",went:"ذهب",slept:"نام",fuming:"يغلي من الغضب",counterfeit:"مُزيّف / مُقلَّد",
+connotation:"الإيحاء / الشعور الذي تعطيه الكلمة","shades of meaning":"درجات المعنى",root:"جذر الكلمة",transport:"ينقل",
+pollinating:"تلقيح النباتات",pollinators:"المُلقِّحات (حشرات تنقل حبوب اللقاح)",pollen:"حبوب اللقاح",nectar:"رحيق الأزهار",
+colonies:"مستعمرات (مجموعات تعيش معًا)",hives:"خلايا النحل",hive:"خلية النحل",continent:"قارّة",antarctica:"القارة القطبية الجنوبية",
+stung:"لُدِغ",protect:"يحمي",important:"مهم",insects:"حشرات",courtyard:"فِناء / ساحة",fountain:"نافورة",familiar:"مألوف",
+misplaced:"أضاع / وضعه في غير مكانه",relief:"ارتياح بعد القلق",convenience:"الراحة والسهولة",kindness:"اللطف",proud:"فخور",
+theme:"الفكرة الرئيسية / الدرس",infer:"يستنتج",thoughtful:"مُراعٍ لمشاعر الآخرين",
+pronoun:"ضمير",antecedent:"الاسم الذي يعود عليه الضمير",subjective:"ضمير فاعل (I, he, she, we, they)",object:"ضمير مفعول (me, him, her, us, them)",
+possessive:"ضمير ملكية (my, his, their)",reflexive:"ضمير انعكاسي (myself)",simple:"جملة بسيطة (فعل واحد رئيسي)",
+compound:"جملة مركّبة: جملتان كاملتان + and / but / so",complex:"جملة مُعقّدة: جملة + جملة تابعة (because, when, after)",
+sentence:"جملة",transition:"كلمة ربط / انتقال",order:"ترتيب",ceremony:"حفل / مراسم",prepositional:"جار ومجرور (شبه جملة)",
+"prepositional phrase":"شبه جملة جار ومجرور (on the sofa)",polluted:"ملوّث",crops:"المحاصيل",praised:"مدح",
+because:"لأن (سبب)",but:"لكن",or:"أو",first:"أولًا",so:"لذلك (نتيجة)",unless:"إلا إذا",however:"ومع ذلك"};
+
+const L="abcde", TABS=["Exam Pattern","Vocabulary","Reading","Language","Writing","Word Bank 🔤","Result"];
+const state={}; let total=0;
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const blank=s=>esc(s).replace("______",'<span style="letter-spacing:2px;color:#94a3b8">________</span>');
+
+function mark(key,ok){state[key]=ok;update()}
+function update(){
+  const v=Object.values(state),right=v.filter(Boolean).length;
+  $("score").textContent=`✔ ${right} / ${total}`;
+  $("progbar").style.width=(v.length/total*100)+"%";
+}
+
+const shuffle=a=>a.slice(); // keep the exact paper order (no shuffling)
+const arOf=w=>GLOSS[w.toLowerCase().replace(/[.?"]/g,"").trim()];
+function hintBox(words){
+  const seen=new Set(),rows=[];
+  words.forEach(w=>{const k=w.toLowerCase().replace(/[.?"]/g,"").trim();if(GLOSS[k]&&!seen.has(k)){seen.add(k);rows.push(`<div><b dir="ltr">${esc(w.replace(/[.?"]/g,""))}</b> = ${GLOSS[k]}</div>`)}});
+  return rows.length?`<button class="btn hintb" type="button">🔤 المعاني بالعربي</button><div class="ar">${rows.join("")}</div>`:"";
+}
+function stemWords(q){return (q.match(/[A-Za-z][A-Za-z\/\-]+/g)||[])}
+
+function buildMCQ(el,list){
+  list.forEach(([n,q,opts0,ans0])=>{total++;
+    const order=shuffle([0,1,2,3]),opts=order.map(i=>opts0[i]),ans=order.indexOf(ans0);
+    const c=document.createElement("div");c.className="card";
+    c.innerHTML=`<div class="q"><b class="n">${n}</b>${blank(q)}</div><div class="opts"></div><div class="fb"></div>${hintBox([...opts,...stemWords(q)])}`;
+    const box=c.querySelector(".opts"),fb=c.querySelector(".fb");
+    opts.forEach((o,i)=>{const b=document.createElement("button");b.className="opt";
+      b.innerHTML=`<span class="l">${L[i]})</span>${esc(o)}`;
+      b.onclick=()=>{const all=box.querySelectorAll(".opt");all.forEach(x=>x.disabled=true);
+        all[ans].classList.add("ok");
+        if(i===ans){fb.className="fb ok";fb.textContent="✔ Correct!"}
+        else{b.classList.add("bad");fb.className="fb bad";fb.textContent=`✘ The correct answer is ${L[ans]}) ${opts[ans]}`}
+        mark("m"+n,i===ans)};
+      box.appendChild(b)});
+    el.appendChild(c)});
+}
+
+function buildShort(el,list){
+  list.forEach(([n,q,model,groups])=>{total++;
+    const c=document.createElement("div");c.className="card";
+    c.innerHTML=`<div class="q"><b class="n">${n}</b>${blank(q)}</div>
+      <div class="row"><input type="text" placeholder="Type your answer…"><button class="btn main">Check</button><button class="btn ghost">Model answer</button></div>
+      <div class="fb"></div><div class="model"><b>Model answer:</b> ${esc(model)}</div>${hintBox(stemWords(q))}`;
+    const inp=c.querySelector("input"),[chk,show]=c.querySelectorAll("button"),fb=c.querySelector(".fb"),md=c.querySelector(".model");
+    const check=()=>{const a=inp.value.toLowerCase().replace(/\s+/g," ").trim();if(!a)return;
+      const ok=groups.every(g=>g.some(k=>a.includes(k)));
+      inp.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");
+      fb.textContent=ok?"✔ Good answer!":"✘ Not quite — compare with the model answer.";
+      md.classList.add("show");mark("s"+n,ok)};
+    chk.onclick=check;inp.onkeydown=e=>{if(e.key==="Enter")check()};
+    show.onclick=()=>md.classList.toggle("show");
+    el.appendChild(c)});
+}
+
+function buildMatch(){
+  const dOrder=shuffle([0,1,2,3,4]),defs=dOrder.map(i=>MATCH.defs[i]);
+  $("defs").innerHTML=defs.map(d=>`<li>${d}</li>`).join("");
+  shuffle(MATCH.words).forEach(([n,w,ans0])=>{total++;const ans=dOrder.indexOf(ans0);
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td style="width:50px"><b class="n" style="display:inline-block;min-width:34px;text-align:center;background:var(--navy);color:#fff;border-radius:8px;padding:3px 0">${n}</b></td><td style="font-weight:700">${w}</td>
+      <td><select><option value="">—</option>${defs.map((d,i)=>`<option value="${i}">${L[i]}) ${d}</option>`).join("")}</select></td><td class="fb" style="width:40px"></td>`;
+    const s=tr.querySelector("select"),fb=tr.querySelector(".fb");
+    s.onchange=()=>{if(s.value===""){delete state["x"+n];s.className="";fb.textContent="";update();return}
+      const ok=+s.value===ans;s.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");fb.textContent=ok?"✔":"✘";mark("x"+n,ok)};
+    $("match").appendChild(tr)});
+  $("match").insertAdjacentHTML("afterend",hintBox(MATCH.words.map(x=>x[1])));
+}
+
+function buildFill(){
+  const box=shuffle(FILL.box);
+  $("wordbox").innerHTML=box.map(w=>`<span class="chip" data-w="${w}" title="${GLOSS[w]}">${w}<small>${GLOSS[w]}</small></span>`).join("");
+  shuffle(FILL.items).forEach(([n,q,ans])=>{total++;
+    const c=document.createElement("div");c.className="card";
+    const sel=`<select><option value="">— choose —</option>${shuffle(box).map(w=>`<option>${w}</option>`).join("")}</select>`;
+    c.innerHTML=`<div class="q" style="margin:0"><b class="n">${n}</b>${esc(q).replace("______",sel)} <span class="fb"></span></div>`;
+    const s=c.querySelector("select"),fb=c.querySelector(".fb");
+    s.onchange=()=>{const ok=s.value===ans;
+      if(!s.value){delete state["f"+n];s.className="";fb.textContent="";update();chips();return}
+      s.className=ok?"ok":"bad";fb.className="fb "+(ok?"ok":"bad");fb.textContent=ok?"✔":"✘ try again";mark("f"+n,ok);chips()};
+    $("fill").appendChild(c)});
+}
+function chips(){const used=[...$("fill").querySelectorAll("select.ok")].map(s=>s.value);
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("used",used.includes(c.dataset.w)))}
+
+function go(i){
+  document.querySelectorAll("section").forEach((s,k)=>s.classList.toggle("on",k===i));
+  document.querySelectorAll(".tab").forEach((t,k)=>t.classList.toggle("on",k===i));
+  if(i===6){const right=Object.values(state).filter(Boolean).length,p=Math.round(right/total*100);
+    $("final").textContent=`${right} / ${total}`;
+    $("msg").textContent=(Object.keys(state).length<total?`You answered ${Object.keys(state).length} of ${total} questions. `:"")+
+      (p>=90?"Excellent! You are ready for the exam 🌟":p>=70?"Very good! Review the questions you missed 👍":"Keep practising — go back and review each section 💪")}
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+TABS.forEach((t,i)=>{const b=document.createElement("button");b.className="tab";b.textContent=t;b.onclick=()=>go(i);$("tabs").appendChild(b)});
+buildMCQ($("vocab"),MCQ.vocab);buildMatch();buildFill();
+buildMCQ($("info"),MCQ.info);buildShort($("info"),SHORT.info);
+buildMCQ($("lit"),MCQ.lit);buildShort($("lit"),SHORT.lit);
+buildMCQ($("lang"),MCQ.lang);buildShort($("lang2"),SHORT.lang2);
+$("essay").oninput=()=>{const n=($("essay").value.match(/[^.!?]+[.!?]+/g)||[]).filter(s=>s.trim().length>2).length;
+  $("cnt").textContent=`Sentences: ${n} / 10`+(n>=10?" ✔":"");$("cnt").style.color=n>=10?"var(--ok)":"var(--ink)"};
+document.addEventListener("click",e=>{const b=e.target.closest(".hintb");if(b)b.nextElementSibling.classList.toggle("show")});
+// passage glossaries
+document.querySelectorAll(".passage").forEach((p,k)=>p.insertAdjacentHTML("beforeend",hintBox(k===0?
+  ["insects","pollinating","pollinators","pollen","continent","Antarctica","colonies","hives","nectar","stung","protect"]:
+  ["courtyard","fountain","familiar","misplaced","relief","kindness","convenience","proud"])));
+// word bank
+const VOC=["raggedy","dilution","ratio","rattling","vigilance","survived","anomalies","procession","accomplice","descendants","famine","volunteer","tumult","frugal","misfortune","dwelling","stamina","expect","pretends","counterfeit","domestic","fuming","skinny","furious","irritated","stomped","connotation","shades of meaning","synonym","antonym","part/whole","item/category","cause/effect","pollinators","pollen","nectar","colonies","relief","convenience","theme","infer","pronoun","antecedent","subjective","object","possessive","simple","compound","complex","transition","prepositional phrase","commotion","banquet","demeanor","ancestry","delectable","torrents","frugal","prosperity","indifference","etiquette"];
+$("wb").innerHTML=[...new Set(VOC)].map(w=>`<div class="wbi" data-w="${w}"><b>${w}</b><span>${GLOSS[w]}</span></div>`).join("");
+$("wbq").oninput=()=>{const q=$("wbq").value.trim().toLowerCase();document.querySelectorAll(".wbi").forEach(d=>d.style.display=!q||d.textContent.toLowerCase().includes(q)?"":"none")};
+$("reset").onclick=$("retry").onclick=()=>location.reload();
+update();go(0);
+</script>
+</body>
+</html>
