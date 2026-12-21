@@ -1,541 +1,550 @@
 {
-    "com.steprecurring.app": [
-        {
-            "id": "step-new-1220",
-            "title": "جديد ستيب – قطع 20 ديسمبر 2026",
-            "subtitle": "99 سؤال قراءة على 29 قطعة من الاختبارات الأخيرة (20 قطعة جديدة)، كل سؤال بالحل والشرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1220.pdf?v=2",
-            "pages": 30,
-            "mb": 1,
-            "free": true
-        },
-        {
-            "id": "step-new-1215",
-            "title": "جديد ستيب – أسئلة 15 ديسمبر 2026",
-            "subtitle": "29 سؤال قواعد و19 سؤال قراءة على 6 قطع جديدة من الاختبارات الأخيرة، كل سؤال بالحل والشرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1215.pdf?v=1",
-            "pages": 16,
-            "mb": 0.6,
-            "free": true
-        },
-        {
-            "id": "step-foundation-6",
-            "title": "كتاب التأسيس – ستيب (الإصدار السادس)",
-            "subtitle": "19 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + اختر الجملة الصحيحة، استراتيجية القراءة، الاستماع، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-foundation-6.pdf?v=1",
-            "pages": 187,
-            "mb": 11,
-            "free": true
-        },
-        {
-            "id": "step-grammar",
-            "title": "أسئلة القرامر المتكررة",
-            "subtitle": "25 قاعدة بشرح مبسط، و218 سؤالًا من تجميعات المختبرين مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-grammar.pdf?v=4",
-            "pages": 107,
-            "mb": 5.8,
-            "free": true
-        },
-        {
-            "id": "step-grammar-2",
-            "title": "أسئلة القرامر المتكررة - الجزء الثاني",
-            "subtitle": "23 قاعدة بشرح مبسط، و179 سؤالًا جديدًا من تجميعات المختبرين مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-grammar-2.pdf?v=1",
-            "pages": 92,
-            "mb": 5,
-            "free": true
-        },
-        {
-            "id": "step-passages",
-            "title": "القطع الأكثر تكرارًا",
-            "subtitle": "أكثر 40 قطعة تكرارًا و128 سؤالًا من تجميعات المختبرين، مع الحل والسبب من القطعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages.pdf?v=3",
-            "pages": 102,
-            "mb": 3.7,
-            "free": true
-        },
-        {
-            "id": "step-passages-2",
-            "title": "القطع الأكثر تكرارًا - الجزء الثاني",
-            "subtitle": "30 قطعة جديدة و91 سؤالًا من تجميعات المختبرين، الإجابة والشرح بعد كل قطعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages-2.pdf?v=1",
-            "pages": 66,
-            "mb": 2.7,
-            "free": true
-        },
-        {
-            "id": "step-passages-3",
-            "title": "القطع الأكثر تكرارًا - الجزء الثالث",
-            "subtitle": "30 قطعة (من 71 إلى 100 في الترتيب) و86 سؤالًا من تجميعات المختبرين، مع الإجابة وسببها من القطعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages-3.pdf?v=1",
-            "pages": 67,
-            "mb": 2.7,
-            "free": true
-        }
-    ],
-    "com.qudratrecurring.app": [
-        {
-            "id": "qudrat-new-1220",
-            "title": "جديد قدرات – تغييرات ديسمبر 2026",
-            "subtitle": "80 سؤال جاءت للمختبرين بعد تغيير النماذج: 67 كمي من الأقسام الجديدة + 13 لفظي، كل سؤال بالحل والشرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1220.pdf?v=1",
-            "pages": 18,
-            "mb": 0.8,
-            "free": true
-        },
-        {
-            "id": "qudrat-new-1215",
-            "title": "جديد قدرات – أسئلة 12 – 15 ديسمبر 2026",
-            "subtitle": "21 سؤال لفظي جاء للمختبرين (تناظر، خطأ سياقي، مفردة شاذة)، كل سؤال بالحل والشرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1215.pdf?v=1",
-            "pages": 6,
-            "mb": 0.3,
-            "free": true
-        },
-        {
-            "id": "qudrat-week-1212",
-            "title": "🆕 أسئلة جاءت هذا الأسبوع (5 – 12 ديسمبر)",
-            "subtitle": "153 سؤالًا ذكرها المختبرون هذا الأسبوع بالإجابات، 39 منها كانت في التطبيق قبل نشرها",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-week-1212.pdf?v=1",
-            "pages": 35,
-            "mb": 3.5,
-            "free": true
-        },
-        {
-            "id": "qudrat-red-1",
-            "title": "🔴 الأقسام الحمراء – الجزء الأول (1–32)",
-            "subtitle": "238 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-1.pdf?v=1",
-            "pages": 103,
-            "mb": 5.7,
-            "free": true
-        },
-        {
-            "id": "qudrat-red-2",
-            "title": "🔴 الأقسام الحمراء – الجزء الثاني (33–64)",
-            "subtitle": "247 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-2.pdf?v=1",
-            "pages": 104,
-            "mb": 5.7,
-            "free": true
-        },
-        {
-            "id": "qudrat-red-3",
-            "title": "🔴 الأقسام الحمراء – الجزء الثالث (65–96)",
-            "subtitle": "246 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-3.pdf?v=1",
-            "pages": 105,
-            "mb": 5.6,
-            "free": true
-        },
-        {
-            "id": "qudrat-red-4",
-            "title": "🔴 الأقسام الحمراء – الجزء الرابع (97–128)",
-            "subtitle": "319 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-4.pdf?v=1",
-            "pages": 137,
-            "mb": 7.1,
-            "free": true
-        },
-        {
-            "id": "qudrat-foundation-6",
-            "title": "كتاب التأسيس – الكمي (الإصدار السادس)",
-            "subtitle": "28 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + السعر الأصلي ونسبة من نسبة، الأجور والخزانات، المضاعف المشترك والأنماط ونسبة الثلاث كميات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-6.pdf?v=1",
-            "pages": 232,
-            "mb": 16,
-            "free": true
-        },
-        {
-            "id": "qudrat-foundation-verbal-4",
-            "title": "كتاب التأسيس – اللفظي (الإصدار الرابع)",
-            "subtitle": "16 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الاختبار التجريبي الأول، الاختبار التجريبي الثاني، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-verbal-4.pdf?v=1",
-            "pages": 121,
-            "mb": 9,
-            "free": true
-        },
-        {
-            "id": "qudrat-new-2026-11-19",
-            "title": "أسئلة جديدة من التسريبات – 19 نوفمبر",
-            "subtitle": "239 سؤالًا جديدًا (كمي ولفظي) جاءت للمختبرين 8 – 18 نوفمبر، بالحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-2026-11-19.pdf?v=1",
-            "pages": 68,
-            "mb": 4,
-            "free": true
-        },
-        {
-            "id": "qudrat-figures-2026-11-19",
-            "title": "أسئلة الرسومات والجداول – 19 نوفمبر",
-            "subtitle": "170 سؤالًا كميًا فيها شكل أو جدول أو رسم بياني، بالحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-figures-2026-11-19.pdf?v=1",
-            "pages": 83,
-            "mb": 4,
-            "free": true
-        },
-        {
-            "id": "qudrat-verbal",
-            "title": "أسئلة اللفظي المتكررة",
-            "subtitle": "221 سؤالًا من تجميعات المختبرين: التناظر، إكمال الجمل، الخطأ السياقي، المفردة الشاذة، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal.pdf?v=2",
-            "pages": 72,
-            "mb": 3.8,
-            "free": true
-        },
-        {
-            "id": "qudrat-verbal-2",
-            "title": "أسئلة اللفظي المتكررة - الجزء الثاني",
-            "subtitle": "206 أسئلة جديدة من تجميعات المختبرين في 10 موضوعات، مع الملخص والحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal-2.pdf?v=1",
-            "pages": 70,
-            "mb": 3.7,
-            "free": true
-        },
-        {
-            "id": "qudrat-verbal-review",
-            "title": "مراجعة آخر يومين - قدرات لفظي",
-            "subtitle": "174 سؤالًا من الأكثر تكرارًا وأحدث ما نقله المختبرون، مع قاعدة الحل لكل نوع والإجابة وسببها في سطر",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal-review.pdf?v=1",
-            "pages": 36,
-            "mb": 2.3,
-            "free": true
-        },
-        {
-            "id": "qudrat-quant",
-            "title": "أسئلة الكمي المتكررة بالحل",
-            "subtitle": "244 سؤالًا من تجميعات المختبرين في 13 موضوعًا، مع طريقة الحل بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-quant.pdf?v=2",
-            "pages": 97,
-            "mb": 5.8,
-            "free": true
-        },
-        {
-            "id": "qudrat-quant-2",
-            "title": "أسئلة الكمي المتكررة بالحل - الجزء الثاني",
-            "subtitle": "233 سؤالًا جديدًا من تجميعات المختبرين في 13 موضوعًا، مع الملخص والحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-quant-2.pdf?v=1",
-            "pages": 89,
-            "mb": 4.7,
-            "free": true
-        },
-        {
-            "id": "qudrat-reading",
-            "title": "الاستيعاب المقروء المتكرر",
-            "subtitle": "188 قطعة و255 سؤالًا من تجميعات المختبرين، الحل والسبب بعد كل قطعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-reading.pdf?v=1",
-            "pages": 108,
-            "mb": 7,
-            "free": true
-        }
-    ],
-    "com.rukhsarecurring.app": [
-        {
-            "id": "rukhsa-general-nov26",
-            "title": "أسئلة التربوي العام – اختبار نوفمبر 2026",
-            "subtitle": "101 سؤال تذكّرها المختبرون من اختبار 6–7 نوفمبر، كل سؤال بالحل والشرح، استعدادًا لاختبار فبراير",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general-nov26.pdf?v=1",
-            "pages": 21,
-            "mb": 1,
-            "free": true
-        },
-        {
-            "id": "rukhsa-new-1215",
-            "title": "جديد الرخصة – أسئلة تجميعات ديسمبر 2026",
-            "subtitle": "39 سؤال تخصص جديد (الإنجليزي، العربي، الإسلامية، الإدارية) من تجميعات المختبرين، كل سؤال بالحل والشرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-new-1215.pdf?v=1",
-            "pages": 10,
-            "mb": 0.5,
-            "free": true
-        },
-        {
-            "id": "rukhsa-foundation-general-4",
-            "title": "كتاب التأسيس – التربوي العام (الإصدار الرابع)",
-            "subtitle": "11 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + أنواع التقويم وأدواته، الإحصاء والصدق والثبات، أخلاقيات مهنة التعليم، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-general-4.pdf?v=1",
-            "pages": 146,
-            "mb": 9,
-            "free": true
-        },
-        {
-            "id": "rukhsa-foundation-english-4",
-            "title": "كتاب التأسيس – الإنجليزي (الإصدار الرابع)",
-            "subtitle": "11 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + اللغة والمجتمع، الكتابة والمصطلحات الأدبية، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-english-4.pdf?v=1",
-            "pages": 175,
-            "mb": 10,
-            "free": true
-        },
-        {
-            "id": "rukhsa-new-2026-11-19",
-            "title": "أسئلة جديدة من التجميعات – 19 نوفمبر",
-            "subtitle": "60 سؤالًا جديدًا في العربي والإسلامية والإنجليزي، بالحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-new-2026-11-19.pdf?v=1",
-            "pages": 23,
-            "mb": 1,
-            "free": true
-        },
-        {
-            "id": "rukhsa-english",
-            "title": "أسئلة الإنجليزي التخصصي المتكررة",
-            "subtitle": "249 سؤالًا من تجميعات المختبرين في 17 موضوعًا، مع جدول المصطلحات بالعربي والحل بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-english.pdf?v=2",
-            "pages": 95,
-            "mb": 5,
-            "free": true
-        },
-        {
-            "id": "rukhsa-english-2",
-            "title": "أسئلة الإنجليزي التخصصي المتكررة - الجزء الثاني",
-            "subtitle": "193 سؤالًا جديدًا من تجميعات المختبرين في 17 موضوعًا، مع ملخص لكل موضوع وشرح لكل إجابة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-english-2.pdf?v=1",
-            "pages": 70,
-            "mb": 3.5,
-            "free": true
-        },
-        {
-            "id": "rukhsa-general",
-            "title": "أسئلة التربوي العام المتكررة",
-            "subtitle": "195 سؤالًا من تجميعات المختبرين في 12 موضوعًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general.pdf?v=2",
-            "pages": 78,
-            "mb": 3.9,
-            "free": true
-        },
-        {
-            "id": "rukhsa-general-2",
-            "title": "أسئلة التربوي العام المتكررة - الجزء الثاني",
-            "subtitle": "135 سؤالًا جديدًا من تجميعات المختبرين في 10 مواضيع، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general-2.pdf?v=1",
-            "pages": 55,
-            "mb": 2.8,
-            "free": true
-        },
-        {
-            "id": "rukhsa-arabic",
-            "title": "أسئلة اللغة العربية المتكررة",
-            "subtitle": "270 سؤالًا من تجميعات المختبرين في 15 موضوعًا: النحو والصرف والبلاغة والأدب، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-arabic.pdf?v=1",
-            "pages": 88,
-            "mb": 4.7,
-            "free": true
-        },
-        {
-            "id": "rukhsa-chemistry",
-            "title": "أسئلة الكيمياء المتكررة",
-            "subtitle": "260 سؤالًا من تجميعات المختبرين في 12 موضوعًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-chemistry.pdf?v=1",
-            "pages": 88,
-            "mb": 4.8,
-            "free": true
-        },
-        {
-            "id": "rukhsa-islamic",
-            "title": "أسئلة الدراسات الإسلامية المتكررة",
-            "subtitle": "260 سؤالًا من تجميعات المختبرين في 14 موضوعًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-islamic.pdf?v=1",
-            "pages": 87,
-            "mb": 4.5,
-            "free": true
-        },
-        {
-            "id": "rukhsa-math",
-            "title": "أسئلة الرياضيات المتكررة",
-            "subtitle": "210 أسئلة من تجميعات المختبرين في 13 موضوعًا، مع طريقة الحل بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-math.pdf?v=1",
-            "pages": 72,
-            "mb": 4.3,
-            "free": true
-        },
-        {
-            "id": "rukhsa-art",
-            "title": "أسئلة التربية الفنية المتكررة",
-            "subtitle": "230 سؤالًا من تجميعات المختبرين في 10 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-art.pdf?v=1",
-            "pages": 82,
-            "mb": 4.1,
-            "free": true
-        },
-        {
-            "id": "rukhsa-biology",
-            "title": "أسئلة الأحياء المتكررة",
-            "subtitle": "67 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-biology.pdf?v=1",
-            "pages": 27,
-            "mb": 1.5,
-            "free": true
-        },
-        {
-            "id": "rukhsa-computer",
-            "title": "أسئلة الحاسب الآلي المتكررة",
-            "subtitle": "240 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-computer.pdf?v=1",
-            "pages": 79,
-            "mb": 4.1,
-            "free": true
-        },
-        {
-            "id": "rukhsa-kindergarten",
-            "title": "أسئلة رياض الأطفال المتكررة",
-            "subtitle": "260 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-kindergarten.pdf?v=1",
-            "pages": 94,
-            "mb": 4.4,
-            "free": true
-        },
-        {
-            "id": "rukhsa-admin",
-            "title": "أسئلة العلوم الإدارية المتكررة",
-            "subtitle": "260 سؤالًا من تجميعات المختبرين في 5 موضوعات: الإدارة والمحاسبة والاقتصاد والتسويق، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-admin.pdf?v=1",
-            "pages": 84,
-            "mb": 4.2,
-            "free": true
-        },
-        {
-            "id": "rukhsa-history",
-            "title": "أسئلة التاريخ المتكررة",
-            "subtitle": "240 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-history.pdf?v=1",
-            "pages": 74,
-            "mb": 3.9,
-            "free": true
-        },
-        {
-            "id": "rukhsa-geography",
-            "title": "أسئلة الجغرافيا المتكررة",
-            "subtitle": "189 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-geography.pdf?v=1",
-            "pages": 59,
-            "mb": 3.1,
-            "free": true
-        },
-        {
-            "id": "rukhsa-physics",
-            "title": "أسئلة الفيزياء المتكررة",
-            "subtitle": "151 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-physics.pdf?v=1",
-            "pages": 52,
-            "mb": 2.8,
-            "free": true
-        }
-    ],
-    "com.tahsilirecurring.app": [
-        {
-            "id": "tahsili-foundation-math-4",
-            "title": "كتاب التأسيس – الرياضيات (الإصدار الرابع)",
-            "subtitle": "15 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المنطق والزوايا، المثلثات والمضلعات، الدائرة والإحداثيات، الزوايا والمتطابقات المثلثية، الإحداثيات القطبية، القطع المكافئ والمتجهات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-math-4.pdf?v=1",
-            "pages": 139,
-            "mb": 10,
-            "free": true
-        },
-        {
-            "id": "tahsili-foundation-physics-4",
-            "title": "كتاب التأسيس – الفيزياء (الإصدار الرابع)",
-            "subtitle": "13 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + العلم والقياس، الموجات والضوء، الذرة والليزر وأشباه الموصلات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-physics-4.pdf?v=1",
-            "pages": 161,
-            "mb": 13,
-            "free": true
-        },
-        {
-            "id": "tahsili-foundation-chemistry-4",
-            "title": "كتاب التأسيس – الكيمياء (الإصدار الرابع)",
-            "subtitle": "13 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الهيدروكربونات ومشتقاتها، السكريات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-chemistry-4.pdf?v=1",
-            "pages": 157,
-            "mb": 12,
-            "free": true
-        },
-        {
-            "id": "tahsili-foundation-biology-4",
-            "title": "كتاب التأسيس – الأحياء (الإصدار الرابع)",
-            "subtitle": "12 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الجماعات والمعالجة الحيوية، سلوك الحيوان، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-biology-4.pdf?v=1",
-            "pages": 160,
-            "mb": 12,
-            "free": true
-        },
-        {
-            "id": "tahsili-early-2027",
-            "title": "أسئلة الاختبار التحصيلي المبكر 2027 بالحل",
-            "subtitle": "86 سؤالًا من الاختبار المبكر (الفترة الأولى، نوفمبر 2026) في الفيزياء والرياضيات والكيمياء والأحياء، كما ذكرها المختبرون، مع الحل والسبب",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-early-2027.pdf?v=1",
-            "pages": 35,
-            "mb": 2.7,
-            "free": true
-        },
-        {
-            "id": "tahsili-math",
-            "title": "أسئلة الرياضيات المتكررة بالحل",
-            "subtitle": "198 سؤالًا من تجميعات المختبرين في 17 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-math.pdf?v=2",
-            "pages": 73,
-            "mb": 4.1,
-            "free": true
-        },
-        {
-            "id": "tahsili-math-2",
-            "title": "أسئلة الرياضيات بالحل من التجميعات - الجزء الثاني",
-            "subtitle": "198 سؤالًا إضافيًا من تجميعات المختبرين في 16 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-math-2.pdf?v=1",
-            "pages": 72,
-            "mb": 4,
-            "free": true
-        },
-        {
-            "id": "tahsili-physics",
-            "title": "أسئلة الفيزياء المتكررة بالحل",
-            "subtitle": "238 سؤالًا من تجميعات المختبرين في 10 فصول، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-physics.pdf?v=2",
-            "pages": 90,
-            "mb": 7.3,
-            "free": true
-        },
-        {
-            "id": "tahsili-physics-2",
-            "title": "أسئلة الفيزياء بالحل من التجميعات - الجزء الثاني",
-            "subtitle": "196 سؤالًا إضافيًا من تجميعات المختبرين في 10 فصول، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-physics-2.pdf?v=1",
-            "pages": 79,
-            "mb": 6.2,
-            "free": true
-        },
-        {
-            "id": "tahsili-chemistry",
-            "title": "أسئلة الكيمياء المتكررة بالحل",
-            "subtitle": "235 سؤالًا من تجميعات المختبرين في 11 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-chemistry.pdf?v=2",
-            "pages": 77,
-            "mb": 4.9,
-            "free": true
-        },
-        {
-            "id": "tahsili-chemistry-2",
-            "title": "أسئلة الكيمياء بالحل من التجميعات - الجزء الثاني",
-            "subtitle": "200 سؤال إضافي من تجميعات المختبرين في 11 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-chemistry-2.pdf?v=1",
-            "pages": 68,
-            "mb": 4.3,
-            "free": true
-        },
-        {
-            "id": "tahsili-biology",
-            "title": "أسئلة الأحياء المتكررة بالحل",
-            "subtitle": "240 سؤالًا من تجميعات المختبرين في 11 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-biology.pdf?v=2",
-            "pages": 77,
-            "mb": 7.5,
-            "free": true
-        },
-        {
-            "id": "tahsili-biology-2",
-            "title": "أسئلة الأحياء بالحل من التجميعات - الجزء الثاني",
-            "subtitle": "181 سؤالًا إضافيًا من تجميعات المختبرين في 11 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
-            "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-biology-2.pdf?v=1",
-            "pages": 58,
-            "mb": 5.9,
-            "free": true
-        }
-    ]
+  "com.steprecurring.app": [
+    {
+      "id": "step-new-1220",
+      "title": "جديد ستيب – قطع 20 ديسمبر 2026",
+      "subtitle": "99 سؤال قراءة على 29 قطعة من الاختبارات الأخيرة (20 قطعة جديدة)، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1220.pdf?v=2",
+      "pages": 30,
+      "mb": 1,
+      "free": true
+    },
+    {
+      "id": "step-new-1215",
+      "title": "جديد ستيب – أسئلة 15 ديسمبر 2026",
+      "subtitle": "29 سؤال قواعد و19 سؤال قراءة على 6 قطع جديدة من الاختبارات الأخيرة، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1215.pdf?v=1",
+      "pages": 16,
+      "mb": 0.6,
+      "free": true
+    },
+    {
+      "id": "step-foundation-6",
+      "title": "كتاب التأسيس – ستيب (الإصدار السادس)",
+      "subtitle": "19 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + اختر الجملة الصحيحة، استراتيجية القراءة، الاستماع، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-foundation-6.pdf?v=1",
+      "pages": 187,
+      "mb": 11,
+      "free": true
+    },
+    {
+      "id": "step-grammar",
+      "title": "أسئلة القرامر المتكررة",
+      "subtitle": "25 قاعدة بشرح مبسط، و218 سؤالًا من تجميعات المختبرين مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-grammar.pdf?v=4",
+      "pages": 107,
+      "mb": 5.8,
+      "free": true
+    },
+    {
+      "id": "step-grammar-2",
+      "title": "أسئلة القرامر المتكررة - الجزء الثاني",
+      "subtitle": "23 قاعدة بشرح مبسط، و179 سؤالًا جديدًا من تجميعات المختبرين مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-grammar-2.pdf?v=1",
+      "pages": 92,
+      "mb": 5,
+      "free": true
+    },
+    {
+      "id": "step-passages",
+      "title": "القطع الأكثر تكرارًا",
+      "subtitle": "أكثر 40 قطعة تكرارًا و128 سؤالًا من تجميعات المختبرين، مع الحل والسبب من القطعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages.pdf?v=3",
+      "pages": 102,
+      "mb": 3.7,
+      "free": true
+    },
+    {
+      "id": "step-passages-2",
+      "title": "القطع الأكثر تكرارًا - الجزء الثاني",
+      "subtitle": "30 قطعة جديدة و91 سؤالًا من تجميعات المختبرين، الإجابة والشرح بعد كل قطعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages-2.pdf?v=1",
+      "pages": 66,
+      "mb": 2.7,
+      "free": true
+    },
+    {
+      "id": "step-passages-3",
+      "title": "القطع الأكثر تكرارًا - الجزء الثالث",
+      "subtitle": "30 قطعة (من 71 إلى 100 في الترتيب) و86 سؤالًا من تجميعات المختبرين، مع الإجابة وسببها من القطعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-passages-3.pdf?v=1",
+      "pages": 67,
+      "mb": 2.7,
+      "free": true
+    }
+  ],
+  "com.qudratrecurring.app": [
+    {
+      "id": "qudrat-new-1221",
+      "title": "جديد قدرات – نماذج ديسمبر الجزء الثاني",
+      "subtitle": "57 سؤال جديد من تجميعات المختبرين في ديسمبر (منها 11 بالرسم)، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1221.pdf?v=1",
+      "pages": 16,
+      "mb": 1.1,
+      "free": true
+    },
+    {
+      "id": "qudrat-new-1220",
+      "title": "جديد قدرات – تغييرات ديسمبر 2026",
+      "subtitle": "80 سؤال جاءت للمختبرين بعد تغيير النماذج: 67 كمي من الأقسام الجديدة + 13 لفظي، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1220.pdf?v=1",
+      "pages": 18,
+      "mb": 0.8,
+      "free": true
+    },
+    {
+      "id": "qudrat-new-1215",
+      "title": "جديد قدرات – أسئلة 12 – 15 ديسمبر 2026",
+      "subtitle": "21 سؤال لفظي جاء للمختبرين (تناظر، خطأ سياقي، مفردة شاذة)، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1215.pdf?v=1",
+      "pages": 6,
+      "mb": 0.3,
+      "free": true
+    },
+    {
+      "id": "qudrat-week-1212",
+      "title": "🆕 أسئلة جاءت هذا الأسبوع (5 – 12 ديسمبر)",
+      "subtitle": "153 سؤالًا ذكرها المختبرون هذا الأسبوع بالإجابات، 39 منها كانت في التطبيق قبل نشرها",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-week-1212.pdf?v=1",
+      "pages": 35,
+      "mb": 3.5,
+      "free": true
+    },
+    {
+      "id": "qudrat-red-1",
+      "title": "🔴 الأقسام الحمراء – الجزء الأول (1–32)",
+      "subtitle": "238 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-1.pdf?v=1",
+      "pages": 103,
+      "mb": 5.7,
+      "free": true
+    },
+    {
+      "id": "qudrat-red-2",
+      "title": "🔴 الأقسام الحمراء – الجزء الثاني (33–64)",
+      "subtitle": "247 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-2.pdf?v=1",
+      "pages": 104,
+      "mb": 5.7,
+      "free": true
+    },
+    {
+      "id": "qudrat-red-3",
+      "title": "🔴 الأقسام الحمراء – الجزء الثالث (65–96)",
+      "subtitle": "246 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-3.pdf?v=1",
+      "pages": 105,
+      "mb": 5.6,
+      "free": true
+    },
+    {
+      "id": "qudrat-red-4",
+      "title": "🔴 الأقسام الحمراء – الجزء الرابع (97–128)",
+      "subtitle": "319 سؤالًا كميًا بنصها كما جاءت في الاختبار، مرتبة بأرقام الأقسام الحمراء، وبعد كل قسم الحل خطوة بخطوة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-red-4.pdf?v=1",
+      "pages": 137,
+      "mb": 7.1,
+      "free": true
+    },
+    {
+      "id": "qudrat-foundation-6",
+      "title": "كتاب التأسيس – الكمي (الإصدار السادس)",
+      "subtitle": "28 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + السعر الأصلي ونسبة من نسبة، الأجور والخزانات، المضاعف المشترك والأنماط ونسبة الثلاث كميات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-6.pdf?v=1",
+      "pages": 232,
+      "mb": 16,
+      "free": true
+    },
+    {
+      "id": "qudrat-foundation-verbal-4",
+      "title": "كتاب التأسيس – اللفظي (الإصدار الرابع)",
+      "subtitle": "16 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الاختبار التجريبي الأول، الاختبار التجريبي الثاني، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-foundation-verbal-4.pdf?v=1",
+      "pages": 121,
+      "mb": 9,
+      "free": true
+    },
+    {
+      "id": "qudrat-new-2026-11-19",
+      "title": "أسئلة جديدة من التسريبات – 19 نوفمبر",
+      "subtitle": "239 سؤالًا جديدًا (كمي ولفظي) جاءت للمختبرين 8 – 18 نوفمبر، بالحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-2026-11-19.pdf?v=1",
+      "pages": 68,
+      "mb": 4,
+      "free": true
+    },
+    {
+      "id": "qudrat-figures-2026-11-19",
+      "title": "أسئلة الرسومات والجداول – 19 نوفمبر",
+      "subtitle": "170 سؤالًا كميًا فيها شكل أو جدول أو رسم بياني، بالحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-figures-2026-11-19.pdf?v=1",
+      "pages": 83,
+      "mb": 4,
+      "free": true
+    },
+    {
+      "id": "qudrat-verbal",
+      "title": "أسئلة اللفظي المتكررة",
+      "subtitle": "221 سؤالًا من تجميعات المختبرين: التناظر، إكمال الجمل، الخطأ السياقي، المفردة الشاذة، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal.pdf?v=2",
+      "pages": 72,
+      "mb": 3.8,
+      "free": true
+    },
+    {
+      "id": "qudrat-verbal-2",
+      "title": "أسئلة اللفظي المتكررة - الجزء الثاني",
+      "subtitle": "206 أسئلة جديدة من تجميعات المختبرين في 10 موضوعات، مع الملخص والحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal-2.pdf?v=1",
+      "pages": 70,
+      "mb": 3.7,
+      "free": true
+    },
+    {
+      "id": "qudrat-verbal-review",
+      "title": "مراجعة آخر يومين - قدرات لفظي",
+      "subtitle": "174 سؤالًا من الأكثر تكرارًا وأحدث ما نقله المختبرون، مع قاعدة الحل لكل نوع والإجابة وسببها في سطر",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-verbal-review.pdf?v=1",
+      "pages": 36,
+      "mb": 2.3,
+      "free": true
+    },
+    {
+      "id": "qudrat-quant",
+      "title": "أسئلة الكمي المتكررة بالحل",
+      "subtitle": "244 سؤالًا من تجميعات المختبرين في 13 موضوعًا، مع طريقة الحل بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-quant.pdf?v=2",
+      "pages": 97,
+      "mb": 5.8,
+      "free": true
+    },
+    {
+      "id": "qudrat-quant-2",
+      "title": "أسئلة الكمي المتكررة بالحل - الجزء الثاني",
+      "subtitle": "233 سؤالًا جديدًا من تجميعات المختبرين في 13 موضوعًا، مع الملخص والحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-quant-2.pdf?v=1",
+      "pages": 89,
+      "mb": 4.7,
+      "free": true
+    },
+    {
+      "id": "qudrat-reading",
+      "title": "الاستيعاب المقروء المتكرر",
+      "subtitle": "188 قطعة و255 سؤالًا من تجميعات المختبرين، الحل والسبب بعد كل قطعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-reading.pdf?v=1",
+      "pages": 108,
+      "mb": 7,
+      "free": true
+    }
+  ],
+  "com.rukhsarecurring.app": [
+    {
+      "id": "rukhsa-general-nov26",
+      "title": "أسئلة التربوي العام – اختبار نوفمبر 2026",
+      "subtitle": "101 سؤال تذكّرها المختبرون من اختبار 6–7 نوفمبر، كل سؤال بالحل والشرح، استعدادًا لاختبار فبراير",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general-nov26.pdf?v=1",
+      "pages": 21,
+      "mb": 1,
+      "free": true
+    },
+    {
+      "id": "rukhsa-new-1215",
+      "title": "جديد الرخصة – أسئلة تجميعات ديسمبر 2026",
+      "subtitle": "39 سؤال تخصص جديد (الإنجليزي، العربي، الإسلامية، الإدارية) من تجميعات المختبرين، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-new-1215.pdf?v=1",
+      "pages": 10,
+      "mb": 0.5,
+      "free": true
+    },
+    {
+      "id": "rukhsa-foundation-general-4",
+      "title": "كتاب التأسيس – التربوي العام (الإصدار الرابع)",
+      "subtitle": "11 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + أنواع التقويم وأدواته، الإحصاء والصدق والثبات، أخلاقيات مهنة التعليم، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-general-4.pdf?v=1",
+      "pages": 146,
+      "mb": 9,
+      "free": true
+    },
+    {
+      "id": "rukhsa-foundation-english-4",
+      "title": "كتاب التأسيس – الإنجليزي (الإصدار الرابع)",
+      "subtitle": "11 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + اللغة والمجتمع، الكتابة والمصطلحات الأدبية، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-foundation-english-4.pdf?v=1",
+      "pages": 175,
+      "mb": 10,
+      "free": true
+    },
+    {
+      "id": "rukhsa-new-2026-11-19",
+      "title": "أسئلة جديدة من التجميعات – 19 نوفمبر",
+      "subtitle": "60 سؤالًا جديدًا في العربي والإسلامية والإنجليزي، بالحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-new-2026-11-19.pdf?v=1",
+      "pages": 23,
+      "mb": 1,
+      "free": true
+    },
+    {
+      "id": "rukhsa-english",
+      "title": "أسئلة الإنجليزي التخصصي المتكررة",
+      "subtitle": "249 سؤالًا من تجميعات المختبرين في 17 موضوعًا، مع جدول المصطلحات بالعربي والحل بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-english.pdf?v=2",
+      "pages": 95,
+      "mb": 5,
+      "free": true
+    },
+    {
+      "id": "rukhsa-english-2",
+      "title": "أسئلة الإنجليزي التخصصي المتكررة - الجزء الثاني",
+      "subtitle": "193 سؤالًا جديدًا من تجميعات المختبرين في 17 موضوعًا، مع ملخص لكل موضوع وشرح لكل إجابة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-english-2.pdf?v=1",
+      "pages": 70,
+      "mb": 3.5,
+      "free": true
+    },
+    {
+      "id": "rukhsa-general",
+      "title": "أسئلة التربوي العام المتكررة",
+      "subtitle": "195 سؤالًا من تجميعات المختبرين في 12 موضوعًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general.pdf?v=2",
+      "pages": 78,
+      "mb": 3.9,
+      "free": true
+    },
+    {
+      "id": "rukhsa-general-2",
+      "title": "أسئلة التربوي العام المتكررة - الجزء الثاني",
+      "subtitle": "135 سؤالًا جديدًا من تجميعات المختبرين في 10 مواضيع، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-general-2.pdf?v=1",
+      "pages": 55,
+      "mb": 2.8,
+      "free": true
+    },
+    {
+      "id": "rukhsa-arabic",
+      "title": "أسئلة اللغة العربية المتكررة",
+      "subtitle": "270 سؤالًا من تجميعات المختبرين في 15 موضوعًا: النحو والصرف والبلاغة والأدب، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-arabic.pdf?v=1",
+      "pages": 88,
+      "mb": 4.7,
+      "free": true
+    },
+    {
+      "id": "rukhsa-chemistry",
+      "title": "أسئلة الكيمياء المتكررة",
+      "subtitle": "260 سؤالًا من تجميعات المختبرين في 12 موضوعًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-chemistry.pdf?v=1",
+      "pages": 88,
+      "mb": 4.8,
+      "free": true
+    },
+    {
+      "id": "rukhsa-islamic",
+      "title": "أسئلة الدراسات الإسلامية المتكررة",
+      "subtitle": "260 سؤالًا من تجميعات المختبرين في 14 موضوعًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-islamic.pdf?v=1",
+      "pages": 87,
+      "mb": 4.5,
+      "free": true
+    },
+    {
+      "id": "rukhsa-math",
+      "title": "أسئلة الرياضيات المتكررة",
+      "subtitle": "210 أسئلة من تجميعات المختبرين في 13 موضوعًا، مع طريقة الحل بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-math.pdf?v=1",
+      "pages": 72,
+      "mb": 4.3,
+      "free": true
+    },
+    {
+      "id": "rukhsa-art",
+      "title": "أسئلة التربية الفنية المتكررة",
+      "subtitle": "230 سؤالًا من تجميعات المختبرين في 10 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-art.pdf?v=1",
+      "pages": 82,
+      "mb": 4.1,
+      "free": true
+    },
+    {
+      "id": "rukhsa-biology",
+      "title": "أسئلة الأحياء المتكررة",
+      "subtitle": "67 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-biology.pdf?v=1",
+      "pages": 27,
+      "mb": 1.5,
+      "free": true
+    },
+    {
+      "id": "rukhsa-computer",
+      "title": "أسئلة الحاسب الآلي المتكررة",
+      "subtitle": "240 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-computer.pdf?v=1",
+      "pages": 79,
+      "mb": 4.1,
+      "free": true
+    },
+    {
+      "id": "rukhsa-kindergarten",
+      "title": "أسئلة رياض الأطفال المتكررة",
+      "subtitle": "260 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-kindergarten.pdf?v=1",
+      "pages": 94,
+      "mb": 4.4,
+      "free": true
+    },
+    {
+      "id": "rukhsa-admin",
+      "title": "أسئلة العلوم الإدارية المتكررة",
+      "subtitle": "260 سؤالًا من تجميعات المختبرين في 5 موضوعات: الإدارة والمحاسبة والاقتصاد والتسويق، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-admin.pdf?v=1",
+      "pages": 84,
+      "mb": 4.2,
+      "free": true
+    },
+    {
+      "id": "rukhsa-history",
+      "title": "أسئلة التاريخ المتكررة",
+      "subtitle": "240 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-history.pdf?v=1",
+      "pages": 74,
+      "mb": 3.9,
+      "free": true
+    },
+    {
+      "id": "rukhsa-geography",
+      "title": "أسئلة الجغرافيا المتكررة",
+      "subtitle": "189 سؤالًا من تجميعات المختبرين في 5 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-geography.pdf?v=1",
+      "pages": 59,
+      "mb": 3.1,
+      "free": true
+    },
+    {
+      "id": "rukhsa-physics",
+      "title": "أسئلة الفيزياء المتكررة",
+      "subtitle": "151 سؤالًا من تجميعات المختبرين في 6 موضوعات، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-physics.pdf?v=1",
+      "pages": 52,
+      "mb": 2.8,
+      "free": true
+    }
+  ],
+  "com.tahsilirecurring.app": [
+    {
+      "id": "tahsili-foundation-math-4",
+      "title": "كتاب التأسيس – الرياضيات (الإصدار الرابع)",
+      "subtitle": "15 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + المنطق والزوايا، المثلثات والمضلعات، الدائرة والإحداثيات، الزوايا والمتطابقات المثلثية، الإحداثيات القطبية، القطع المكافئ والمتجهات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-math-4.pdf?v=1",
+      "pages": 139,
+      "mb": 10,
+      "free": true
+    },
+    {
+      "id": "tahsili-foundation-physics-4",
+      "title": "كتاب التأسيس – الفيزياء (الإصدار الرابع)",
+      "subtitle": "13 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + العلم والقياس، الموجات والضوء، الذرة والليزر وأشباه الموصلات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-physics-4.pdf?v=1",
+      "pages": 161,
+      "mb": 13,
+      "free": true
+    },
+    {
+      "id": "tahsili-foundation-chemistry-4",
+      "title": "كتاب التأسيس – الكيمياء (الإصدار الرابع)",
+      "subtitle": "13 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الهيدروكربونات ومشتقاتها، السكريات، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-chemistry-4.pdf?v=1",
+      "pages": 157,
+      "mb": 12,
+      "free": true
+    },
+    {
+      "id": "tahsili-foundation-biology-4",
+      "title": "كتاب التأسيس – الأحياء (الإصدار الرابع)",
+      "subtitle": "12 درسًا من الصفر بشرح مفصّل: كل دروس الإصدارات السابقة + الجماعات والمعالجة الحيوية، سلوك الحيوان، وأمثلة محلولة من التجميعات وتدريب، ولكل جزء فيديو شرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-foundation-biology-4.pdf?v=1",
+      "pages": 160,
+      "mb": 12,
+      "free": true
+    },
+    {
+      "id": "tahsili-early-2027",
+      "title": "أسئلة الاختبار التحصيلي المبكر 2027 بالحل",
+      "subtitle": "86 سؤالًا من الاختبار المبكر (الفترة الأولى، نوفمبر 2026) في الفيزياء والرياضيات والكيمياء والأحياء، كما ذكرها المختبرون، مع الحل والسبب",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-early-2027.pdf?v=1",
+      "pages": 35,
+      "mb": 2.7,
+      "free": true
+    },
+    {
+      "id": "tahsili-math",
+      "title": "أسئلة الرياضيات المتكررة بالحل",
+      "subtitle": "198 سؤالًا من تجميعات المختبرين في 17 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-math.pdf?v=2",
+      "pages": 73,
+      "mb": 4.1,
+      "free": true
+    },
+    {
+      "id": "tahsili-math-2",
+      "title": "أسئلة الرياضيات بالحل من التجميعات - الجزء الثاني",
+      "subtitle": "198 سؤالًا إضافيًا من تجميعات المختبرين في 16 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-math-2.pdf?v=1",
+      "pages": 72,
+      "mb": 4,
+      "free": true
+    },
+    {
+      "id": "tahsili-physics",
+      "title": "أسئلة الفيزياء المتكررة بالحل",
+      "subtitle": "238 سؤالًا من تجميعات المختبرين في 10 فصول، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-physics.pdf?v=2",
+      "pages": 90,
+      "mb": 7.3,
+      "free": true
+    },
+    {
+      "id": "tahsili-physics-2",
+      "title": "أسئلة الفيزياء بالحل من التجميعات - الجزء الثاني",
+      "subtitle": "196 سؤالًا إضافيًا من تجميعات المختبرين في 10 فصول، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-physics-2.pdf?v=1",
+      "pages": 79,
+      "mb": 6.2,
+      "free": true
+    },
+    {
+      "id": "tahsili-chemistry",
+      "title": "أسئلة الكيمياء المتكررة بالحل",
+      "subtitle": "235 سؤالًا من تجميعات المختبرين في 11 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-chemistry.pdf?v=2",
+      "pages": 77,
+      "mb": 4.9,
+      "free": true
+    },
+    {
+      "id": "tahsili-chemistry-2",
+      "title": "أسئلة الكيمياء بالحل من التجميعات - الجزء الثاني",
+      "subtitle": "200 سؤال إضافي من تجميعات المختبرين في 11 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-chemistry-2.pdf?v=1",
+      "pages": 68,
+      "mb": 4.3,
+      "free": true
+    },
+    {
+      "id": "tahsili-biology",
+      "title": "أسئلة الأحياء المتكررة بالحل",
+      "subtitle": "240 سؤالًا من تجميعات المختبرين في 11 فصلًا، مرتبة من الأكثر تكرارًا، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-biology.pdf?v=2",
+      "pages": 77,
+      "mb": 7.5,
+      "free": true
+    },
+    {
+      "id": "tahsili-biology-2",
+      "title": "أسئلة الأحياء بالحل من التجميعات - الجزء الثاني",
+      "subtitle": "181 سؤالًا إضافيًا من تجميعات المختبرين في 11 فصلًا، غير أسئلة الجزء الأول، مع الحل والسبب بعد كل مجموعة",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-biology-2.pdf?v=1",
+      "pages": 58,
+      "mb": 5.9,
+      "free": true
+    }
+  ]
 }
