@@ -1,6 +1,15 @@
 {
   "com.steprecurring.app": [
     {
+      "id": "step-new-1224",
+      "title": "جديد ستيب – قواعد 24 ديسمبر 2026",
+      "subtitle": "13 سؤال قواعد وتحليل كتابي من تجميعات المختبرين في ديسمبر، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/step-new-1224.pdf?v=1",
+      "pages": 5,
+      "mb": 0.3,
+      "free": true
+    },
+    {
       "id": "step-new-1220",
       "title": "جديد ستيب – قطع 20 ديسمبر 2026",
       "subtitle": "99 سؤال قراءة على 29 قطعة من الاختبارات الأخيرة (20 قطعة جديدة)، كل سؤال بالحل والشرح",
@@ -74,6 +83,15 @@
     }
   ],
   "com.qudratrecurring.app": [
+    {
+      "id": "qudrat-new-1224",
+      "title": "جديد قدرات – نماذج ديسمبر الجزء الثالث",
+      "subtitle": "56 سؤالًا جديدًا من تجميعات المختبرين في ديسمبر (51 كمي و5 لفظي)، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-new-1224.pdf?v=1",
+      "pages": 17,
+      "mb": 0.7,
+      "free": true
+    },
     {
       "id": "qudrat-new-1221",
       "title": "جديد قدرات – نماذج ديسمبر الجزء الثاني",
@@ -238,6 +256,15 @@
     }
   ],
   "com.rukhsarecurring.app": [
+    {
+      "id": "rukhsa-new-1224",
+      "title": "جديد الرخصة – 24 ديسمبر 2026",
+      "subtitle": "46 سؤالًا جديدًا: 16 تربوي عام و30 تخصص (الإنجليزي، العربي، الإسلامية، الإدارية)، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-new-1224.pdf?v=1",
+      "pages": 12,
+      "mb": 0.5,
+      "free": true
+    },
     {
       "id": "rukhsa-general-nov26",
       "title": "أسئلة التربوي العام – اختبار نوفمبر 2026",
@@ -429,6 +456,15 @@
     }
   ],
   "com.tahsilirecurring.app": [
+    {
+      "id": "tahsili-new-1224",
+      "title": "جديد التحصيلي – المبكر الفترة الثانية",
+      "subtitle": "65 سؤالًا جديدًا من تجميعات الاختبار المبكر في ديسمبر: رياضيات 23، فيزياء 17، كيمياء 15، أحياء 10، كل سؤال بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/tahsili-new-1224.pdf?v=1",
+      "pages": 18,
+      "mb": 0.9,
+      "free": true
+    },
     {
       "id": "tahsili-foundation-math-4",
       "title": "كتاب التأسيس – الرياضيات (الإصدار الرابع)",
