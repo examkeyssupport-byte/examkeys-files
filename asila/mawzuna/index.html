@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة النسبة الموزونة: احسبها واعرف كم تحتاج في القدرات والتحصيلي</title><meta name="description" content="احسب نسبتك الموزونة من الثانوية والقدرات والتحصيلي، واعرف الدرجة التي تحتاجها في القدرات أو التحصيلي لتصل إلى النسبة التي تريدها. مجانًا وبدون تسجيل."><link rel="canonical" href="https://examkeyssupport-byte.github.io/examkeys-files/asila/mawzuna/">
+<meta property="og:title" content="حاسبة النسبة الموزونة: احسبها واعرف كم تحتاج في القدرات والتحصيلي"><meta property="og:description" content="احسب نسبتك الموزونة من الثانوية والقدرات والتحصيلي، واعرف الدرجة التي تحتاجها في القدرات أو التحصيلي لتصل إلى النسبة التي تريدها. مجانًا وبدون تسجيل."><meta property="og:url" content="https://examkeyssupport-byte.github.io/examkeys-files/asila/mawzuna/">
+<link rel="stylesheet" href="../p.css"><style>:root{--p:#123B6B;--s:#E3EAF4}</style></head>
+<body><main><h1>حاسبة النسبة الموزونة</h1><style>
+.f{display:grid;gap:4px;font-weight:700}.f input{font:inherit;font-weight:700;font-size:22px;width:100%;min-height:52px;border:1.5px solid #c3ccd4;border-radius:12px;padding:6px 14px;background:#fff;color:inherit;direction:ltr;text-align:center}.f input::placeholder{color:#6b7680;font-weight:500;font-size:17px}.f input:focus-visible{outline:3px solid #E8A317;outline-offset:1px}.f small{color:#b42318;font-weight:500}.f small:empty{display:none}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end}.three .f span{font-size:15px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid #c3ccd4;background:#fff;color:inherit;cursor:pointer}.pick [aria-pressed=true]{background:var(--p);border-color:var(--p);color:#fff}
+.big{font-size:52px;line-height:1.2;font-weight:700;color:var(--p);direction:ltr;text-align:center}.res{text-align:center}.need p{padding:10px 14px;background:var(--s);border-radius:12px}.need p[hidden]{display:none}.need strong{font-size:20px}
+.act{font:inherit;font-weight:700;min-height:52px;border:0;border-radius:14px;background:var(--p);color:#fff;cursor:pointer}[hidden]{display:none!important}</style>
+<p class="crumb"><a href="../">كل الاختبارات</a></p>
+<p>اكتب درجاتك وتظهر نسبتك مباشرة. ما اختبرت بعد؟ اترك الخانة فارغة ونقول لك كم تحتاج فيها.</p>
+<section class="card"><label class="f" for="school"><span>نسبة الثانوية</span><input id="school" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="مثال 95"><small id="school-e" role="alert"></small></label><label class="f" for="gat"><span>درجة القدرات</span><input id="gat" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="مثال 80"><small id="gat-e" role="alert"></small></label><div id="tah-box"><label class="f" for="tah"><span>درجة التحصيلي</span><input id="tah" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="مثال 75"><small id="tah-e" role="alert"></small></label></div></section>
+<section class="card"><h2>الأوزان</h2><div class="pick" id="w"><button type="button" data-w="0" aria-pressed="true">ثانوية 30، قدرات 30، تحصيلي 40</button><button type="button" data-w="1" aria-pressed="false">ثانوية 50، قدرات 50</button><button type="button" data-w="2" aria-pressed="false">أوزان أخرى</button></div>
+<div class="three" id="own" hidden><label class="f" for="ws"><span>الثانوية %</span><input id="ws" inputmode="decimal" autocomplete="off" maxlength="6" ><small id="ws-e" role="alert"></small></label><label class="f" for="wg"><span>القدرات %</span><input id="wg" inputmode="decimal" autocomplete="off" maxlength="6" ><small id="wg-e" role="alert"></small></label><label class="f" for="wt"><span>التحصيلي %</span><input id="wt" inputmode="decimal" autocomplete="off" maxlength="6" ><small id="wt-e" role="alert"></small></label></div><p class="n" id="wn">تختلف الأوزان حسب الجامعة والمسار، فراجع دليل القبول.</p></section>
+<section class="card res" aria-live="polite"><h2>نسبتك الموزونة</h2><div class="big" id="out">—</div><p id="msg">اكتب درجاتك أولًا.</p></section>
+<section class="card need"><h2>كم أحتاج لأصل إلى هدفي؟</h2><div class="pick" id="g"><button type="button" data-g="75" aria-pressed="false">75</button><button type="button" data-g="80" aria-pressed="false">80</button><button type="button" data-g="85" aria-pressed="true">85</button><button type="button" data-g="90" aria-pressed="false">90</button><button type="button" data-g="95" aria-pressed="false">95</button></div><p id="ng" hidden></p><p id="nt" hidden></p><p id="nn">اكتب نسبة الثانوية ودرجة واحدة على الأقل، ونحسب لك المطلوب في الاختبار الثاني.</p></section>
+<button class="act" id="send" type="button">أرسل الحاسبة لأصحابك</button>
+<section class="card cta"><h2>ارفع درجتك في القدرات</h2><p>آلاف الأسئلة المتكررة مع شرح كل سؤال وتدريب على نقاط ضعفك. مجاني الآن.</p><a class="btn" href="../../c/q/">جرّب 5 أسئلة بدون تحميل</a><a class="btn" href="https://apps.apple.com/sa/app/id6821437493">حمّله من App Store</a><a class="btn" href="https://play.google.com/store/apps/details?id=com.qudratrecurring.app&amp;referrer=utm_source%3Dasila%26utm_medium%3Dweb">حمّله من Google Play</a></section>
+<section class="card"><h2>وارفع درجتك في التحصيلي</h2><p>أسئلة الرياضيات والفيزياء والكيمياء والأحياء المتكررة مع الشرح.</p><nav class="links"><a href="../../c/t/">جرّب 5 أسئلة</a><a href="../tahsili/">تجميعات تحصيلي مع الحل</a></nav><a class="btn" href="https://apps.apple.com/sa/app/id6826789126">حمّله من App Store</a></section>
+<section class="card"><h2>كيف تُحسب النسبة الموزونة؟</h2><p>تضرب كل درجة في وزنها ثم تجمع الناتج. مثال بأوزان 30% و30% و40%: ثانوية 95 وقدرات 80 وتحصيلي 75 تعطي 28.5 + 24 + 30 = 82.5.</p></section>
+<section class="card"><h2>هل الأوزان واحدة في كل الجامعات؟</h2><p>لا. تختلف حسب الجامعة والمسار، وقد تتغير من سنة إلى أخرى. راجع دليل القبول في جامعتك، ثم غيّر الأوزان هنا لتطابقه.</p></section>
+<section class="card"><h2>كم ترتفع نسبتي إذا زادت درجتي في القدرات؟</h2><p>إذا كان وزن القدرات 30% فكل 10 درجات ترفع نسبتك 3 درجات. وإذا كان وزن التحصيلي 40% فكل 10 درجات فيه ترفعها 4 درجات.</p></section>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"حاسبة النسبة الموزونة","url":"https://examkeyssupport-byte.github.io/examkeys-files/asila/mawzuna/","applicationCategory":"EducationalApplication","operatingSystem":"Any","inLanguage":"ar","offers":{"@type":"Offer","price":"0","priceCurrency":"SAR"}}</script>
+<script type="module">
+const PARTS = ['school', 'gat', 'tah'];
+const PRESETS = [
+    { school: 30, gat: 30, tah: 40 },
+    { school: 50, gat: 50, tah: 0 },
+];
+function readGrade(text) {
+    const t = text
+        .trim()
+        .replace(/[٠-٩]/g, (d) => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)))
+        .replace(/[٫,،]/g, '.')
+        .replace(/[%٪]$/, '');
+    if (!/^\d+(\.\d*)?$/.test(t))
+        return null;
+    const n = Number(t);
+    return n <= 100 ? n : null;
+}
+const weightSum = (w) => PARTS.reduce((s, p) => s + w[p], 0);
+const round = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+function weighted(g, w) {
+    if (weightSum(w) !== 100)
+        return null;
+    let sum = 0;
+    for (const p of PARTS) {
+        if (!w[p])
+            continue;
+        const v = g[p];
+        if (v === null)
+            return null;
+        sum += v * w[p];
+    }
+    return round(sum / 100);
+}
+function needed(goal, part, g, w) {
+    if (!w[part] || weightSum(w) !== 100)
+        return null;
+    let rest = 0;
+    for (const p of PARTS) {
+        if (p === part || !w[p])
+            continue;
+        const v = g[p];
+        if (v === null)
+            return null;
+        rest += v * w[p];
+    }
+    return Math.max(0, Math.ceil(round((goal * 100 - rest) / w[part])));
+}
+
+const $=(i)=>document.getElementById(i),ids={school:'school',gat:'gat',tah:'tah'},names={gat:'القدرات',tah:'التحصيلي'};let mode=0,goal=85,told=false;
+let anon;try{anon=localStorage.c_id||(localStorage.c_id='web-'+Math.random().toString(36).slice(2))}catch{anon='web-'+Math.random().toString(36).slice(2)}
+// only that the page was used: the grades never leave the page
+const track=(event)=>{if(location.hostname!=='examkeyssupport-byte.github.io')return;fetch('https://eu.i.posthog.com/i/v0/e/',{method:'POST',keepalive:true,headers:{'content-type':'application/json'},body:JSON.stringify({api_key:'phc_uvxUN8dLBXbeyTyvKxU72u2mpD8HQhkTnbo4ZBLkJJJD',event,distinct_id:anon,properties:{app:'web-mawzuna',$process_person_profile:false}})}).catch(()=>{})};
+const read=(id)=>{const t=$(id).value,v=readGrade(t);$(id+'-e').textContent=t.trim()&&v===null?'اكتب رقمًا من 0 إلى 100':'';return v};
+function draw(){
+  const g={school:read('school'),gat:read('gat'),tah:read('tah')};
+  const own={school:read('ws')??0,gat:read('wg')??0,tah:read('wt')??0},w=mode<2?PRESETS[mode]:own,sum=weightSum(w);
+  $('own').hidden=mode<2;$('tah-box').hidden=!w.tah;
+  $('wn').textContent=mode===2&&sum!==100?'مجموع الأوزان الآن '+sum+'%، ولازم يكون 100%.':'تختلف الأوزان حسب الجامعة والمسار، فراجع دليل القبول.';
+  const total=weighted(g,w),left=PARTS.filter((p)=>w[p]&&g[p]===null);
+  $('out').textContent=total===null?'—':total+'%';
+  $('msg').textContent=sum!==100?'عدّل الأوزان حتى يصير مجموعها 100%.':total!==null?'محسوبة بأوزان '+PARTS.filter((p)=>w[p]).map((p)=>(p==='school'?'الثانوية':names[p])+' '+w[p]+'%').join('، ')+'.':left.length===3||(left.length===2&&!w.tah)?'اكتب درجاتك أولًا.':'باقي: '+left.map((p)=>p==='school'?'نسبة الثانوية':'درجة '+names[p]).join(' و')+'.';
+  let any=false;
+  for(const [p,el] of [['gat','ng'],['tah','nt']]){const n=needed(goal,p,g,w);$(el).hidden=n===null;if(n===null)continue;any=true;
+    $(el).innerHTML=n>100?'في '+names[p]+': حتى الدرجة الكاملة ما توصّلك إلى '+goal+'% وحدها، ارفع الدرجات الثانية معها.':total!==null&&total>=goal?'في '+names[p]+': يكفيك <strong>'+n+'</strong> وتبقى نسبتك '+goal+'%.':'تحتاج في '+names[p]+' <strong>'+n+'</strong> لتصل إلى '+goal+'%.'}
+  $('nn').hidden=any;if((total!==null||any)&&!told){told=true;track('web_calc')}
+}
+document.addEventListener('input',draw);
+const press=(box,b)=>{for(const x of $(box).children)x.setAttribute('aria-pressed',x===b)};
+$('w').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;mode=+b.dataset.w;press('w',b);draw()};
+$('g').onclick=(e)=>{const b=e.target.closest('button');if(!b)return;goal=+b.dataset.g;press('g',b);draw()};
+$('send').onclick=async()=>{track('web_share');const text='احسب نسبتك الموزونة، واعرف كم تحتاج في القدرات والتحصيلي 👇\nhttps://examkeyssupport-byte.github.io/examkeys-files/asila/mawzuna/';if(navigator.share){try{await navigator.share({text})}catch{}}else location.href='https://wa.me/?text='+encodeURIComponent(text)};
+document.addEventListener('click',(e)=>{if(e.target.closest('a[href*="apps.apple.com"],a[href*="play.google.com"]'))track('web_store')});
+draw();track('web_open');
+</script><p class="foot">تدريب مستقل غير تابع لهيئة تقويم التعليم والتدريب أو أي جهة حكومية. الأسئلة تدريبية مبنية على ما يتداوله المختبرون.</p></main>
+<script>document.addEventListener('click',function(e){var b=e.target.closest('.opts button');if(!b)return;var l=b.closest('.opts');if(l.dataset.d)return;l.dataset.d=1;var a=+l.dataset.a,k=[].slice.call(l.querySelectorAll('button'));k[a].classList.add('y');if(k.indexOf(b)!==a)b.classList.add('x');l.parentNode.querySelector('details').open=true})</script></body></html>
