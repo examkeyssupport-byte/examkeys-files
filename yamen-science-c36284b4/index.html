@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yamen - Science Exercises</title>
+<style>
+:root{--bg:#e6edf2;--card:#fff;--ink:#1c2a35;--soft:#526472;--line:#c6d3dc;--lava:#c8420a;--sea:#0f6a8b;--ok:#17734a;--okbg:#def3e8;--no:#b3261e;--nobg:#fce6e4;--dark:#1c2a35}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #f2a541;outline-offset:2px}
+.top{background:var(--dark);color:#fff;padding:14px 16px 0}
+.in{max-width:760px;margin:0 auto}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:24px;line-height:1.2;margin:0}
+.top button{background:none;border:1px solid #6f8494;color:#fff;border-radius:8px;padding:6px 14px;min-height:44px}
+.count{font-variant-numeric:tabular-nums;white-space:nowrap}
+#trace{display:block;width:100%;height:56px}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.intro{margin:4px 0 16px}
+.list{display:grid;gap:10px}
+.sec{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.sec:hover{border-color:var(--sea)}
+.sec .l{font-size:30px;font-weight:700;color:var(--lava);text-align:center}
+.sec b{display:block}
+.sec small{color:var(--soft);font-size:15px}
+.best{font-weight:700;color:var(--ok);font-variant-numeric:tabular-nums}
+.sec.exam{background:var(--sea);color:#fff;border-color:var(--sea)}
+.sec.exam .l,.sec.exam small,.sec.exam .best{color:#fff}
+.card{background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.scene svg{display:block;width:100%;height:auto;max-height:170px}
+.body{padding:18px}
+.kind{color:var(--soft);font-size:15px}
+.q{font-size:22px;font-weight:600;line-height:1.55;margin:4px 0 14px}
+.gap{display:inline-block;min-width:110px;border-bottom:3px solid var(--lava);text-align:center;color:var(--lava);line-height:1.2}
+.ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.help{background:none;border:0;color:var(--sea);text-decoration:underline;padding:8px 0;min-height:44px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opts button{background:#f4f8fa;border:2px solid var(--line);border-radius:10px;padding:12px;min-height:54px;font-weight:600;overflow-wrap:anywhere}
+.opts button:enabled:hover{border-color:var(--sea)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+.opts .right{background:var(--okbg);border-color:var(--ok)}
+.opts .wrong{background:var(--nobg);border-color:var(--no)}
+.opts .picked{border-color:var(--sea);background:#dceef5}
+form{display:flex;gap:10px;flex-wrap:wrap}
+form input{flex:1 1 220px;min-width:0;border:2px solid var(--line);border-radius:10px;padding:12px}
+.main{background:var(--lava);color:#fff;border:0;border-radius:10px;padding:12px 24px;font-weight:700;min-height:50px}
+.plain{background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px 20px;font-weight:600;min-height:50px}
+.fb{margin-top:16px;border-radius:10px;padding:14px 16px;background:var(--nobg)}
+.fb.good{background:var(--okbg)}
+.fb p{margin:4px 0}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.big{font-size:52px;font-weight:700;line-height:1.1;margin:0;font-variant-numeric:tabular-nums}
+.rev{border-top:1px solid var(--line);padding:12px 0}
+.rev p{margin:2px 0}
+.bad{color:var(--no)}.good-t{color:var(--ok)}
+@media(max-width:480px){h1{font-size:20px}.q{font-size:20px}.body{padding:14px}.sec{grid-template-columns:36px 1fr auto;padding:12px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="row"><h1 id="title">Yamen's Science Exercises</h1><span class="count" id="count"></span><button id="home" hidden>Home</button></div>
+  <svg id="trace" viewBox="0 0 700 56" preserveAspectRatio="none" aria-hidden="true"></svg>
+</div></header>
+<main id="app"></main>
+
+<script>
+/* s: section, t: picture topic, q: question (___ = gap), o: options (first = correct), e: why, ar: Arabic meaning */
+const BOX_C=['Snowmelt','Floods','Shield','Hypocenter','Lithosphere'], BOX_D=['Dams','Ocean','Magma','Epicenter','Mantle'];
+const mc=(t,q,o,e,ar)=>({s:'A',t,q,o,a:o[0],e,ar});
+const tf=(t,q,a,e,ar)=>({s:'B',t,q,o:['True','False'],a:a?'True':'False',e,ar});
+const fc=(t,q,a,e,ar)=>({s:'C',t,q,o:BOX_C,a,e,ar});
+const fd=(t,q,a,e,ar)=>({s:'D',t,q,o:BOX_D,a,e,ar});
+const wr=(t,q,a,k,e,ar)=>({s:'E',t,q,a,k,e,ar});
+const Q=[
+mc('quake','A/An ___ is the shaking and movement of the ground.',['earthquake','flood','volcano','hurricane'],'An earthquake shakes the ground when tectonic plates move.','الزلزال هو اهتزاز الأرض وحركتها.'),
+mc('volcano','The sudden explosion or release of lava, ash, and gases is called ___.',['eruption','mantle','magma','lava'],'Eruption is the event. Lava is only the hot rock that comes out.','الانفجار المفاجئ أو خروج الحمم والرماد والغازات يسمى ثورانًا.'),
+mc('volcano','A/An ___ is an opening in the Earth’s crust that allows magma, ash, and gases to escape.',['volcano','earthquake','flood','hurricane'],'A volcano is the opening. Magma, ash and gases escape through it.','البركان فتحة في القشرة الأرضية تخرج منها الصهارة والرماد والغازات.'),
+mc('flood','A ___ happens when water covers land.',['flood','crust','lava','volcano'],'Water on land that is usually dry is a flood.','يحدث الفيضان عندما يغطي الماء اليابسة.'),
+mc('storm','A/An ___ is a huge and powerful storm.',['hurricane','volcano','earthquake','lava'],'A hurricane is a huge spinning storm. The other words are about the ground.','الإعصار عاصفة ضخمة وقوية.'),
+mc('storm','The calm center of the storm is called the ___.',['eye','arm','leg','hand'],'The middle of a hurricane is the eye. It is calm there.','مركز العاصفة الهادئ يسمى العين.'),
+mc('storm','___ only form over warm ocean water.',['Hurricanes','Earthquakes','Floods','Volcanoes'],'Hurricanes get their energy from warm ocean water.','الأعاصير تتكون فقط فوق مياه المحيط الدافئة.'),
+mc('flood','___: Flash floods happen very fast without warning.',['Thunderstorms','Lava','Volcanoes','Rainfall'],'Slow thunderstorms drop a lot of rain in one place, so they cause flash floods.','العواصف الرعدية تسبب فيضانات مفاجئة سريعة بلا إنذار.'),
+mc('earth','___: The outer layer of the Earth that we live on.',['Crust','Mantle','Magma','Fort'],'The crust is the thin outside layer. The mantle is under it.','القشرة هي الطبقة الخارجية التي نعيش عليها.'),
+mc('volcano','A/An ___ volcano is currently erupting or has erupted recently.',['active','dead','lazy','calm'],'Active means it is erupting now or erupted recently.','البركان النشط يثور الآن أو ثار حديثًا.'),
+
+tf('earth','Tectonic plates move fast.',false,'They move very slowly, only a few centimeters each year.','الصفائح التكتونية تتحرك بسرعة.'),
+tf('volcano','An active volcano has erupted recently.',true,'An active volcano is erupting now or has erupted recently.','البركان النشط ثار حديثًا.'),
+tf('volcano','Strato volcanoes are gentle and have non-explosive eruptions.',false,'Strato volcanoes are steep and explosive. Shield volcanoes are the gentle ones.','البراكين الطبقية هادئة وثورانها غير انفجاري.'),
+tf('volcano','Cinder cones are the largest volcanoes in the world.',false,'Cinder cones are the smallest type. Shield volcanoes are the largest.','المخاريط البركانية هي أكبر البراكين في العالم.'),
+tf('volcano','About half of the world’s volcanoes are located in the “Pacific Ring of Fire”.',true,'The Ring of Fire goes around the Pacific Ocean. At least half of the world’s volcanoes are there.','نحو نصف براكين العالم في «حلقة النار» حول المحيط الهادئ.'),
+tf('flood','A volcano happens when water covers land that is usually dry.',false,'That is a flood, not a volcano.','البركان يحدث عندما يغطي الماء أرضًا جافة عادةً.'),
+tf('flood','Doppler Radar measures the amount, speed, and direction of rain or snow.',true,'Weather forecasters use Doppler Radar to see rain and snow coming.','رادار دوبلر يقيس كمية المطر أو الثلج وسرعته واتجاهه.'),
+tf('flood','Flash floods rise very slowly and give people plenty of time to prepare.',false,'Flash floods come very fast and without warning.','الفيضانات المفاجئة ترتفع ببطء وتعطي الناس وقتًا للاستعداد.'),
+tf('flood','If you receive a Flash Flood Warning, you should immediately move to higher ground.',true,'A warning means the flood is happening now, so go up to a high place.','عند وصول تحذير من فيضان مفاجئ يجب الانتقال فورًا إلى مكان مرتفع.'),
+tf('storm','Hurricanes usually start near the equator.',true,'The ocean water is warm near the equator, so hurricanes can start there.','الأعاصير تبدأ عادةً قرب خط الاستواء.'),
+
+fc('earth','___: The crust and the upper part of the mantle combined.','Lithosphere','Lithosphere = crust + upper part of the mantle.','الغلاف الصخري: القشرة مع الجزء العلوي من الوشاح.'),
+fc('quake','___: The exact place deep underground where the earthquake starts.','Hypocenter','The hypocenter is deep underground. The epicenter is above it, on the surface.','بؤرة الزلزال: المكان في عمق الأرض الذي يبدأ منه الزلزال.'),
+fc('volcano','___ volcanoes are broad and have gentle slopes.','Shield','A shield volcano is wide and low, like a shield lying on the ground.','البراكين الدرعية عريضة ومنحدراتها خفيفة.'),
+fc('flood','___ are the most common natural disasters.','Floods','Floods happen more often than any other natural disaster.','الفيضانات هي أكثر الكوارث الطبيعية شيوعًا.'),
+fc('flood','Snow on mountains melting too fast is called Rapid ___.','Snowmelt','Snow + melt = snowmelt. Rapid means very fast.','ذوبان ثلوج الجبال بسرعة كبيرة يسمى ذوبان الثلج السريع.'),
+
+fd('earth','___ is the thick layer under the crust made of hot rock.','Mantle','The mantle is the thick layer. Magma is melted rock, not a layer.','الوشاح: الطبقة السميكة تحت القشرة، من صخور ساخنة.'),
+fd('quake','___: The point on the Earth’s surface directly above the hypocenter.','Epicenter','Epicenter = on the surface. Hypocenter = deep underground.','المركز السطحي: النقطة على سطح الأرض فوق البؤرة مباشرة.'),
+fd('volcano','___: Melted hot rock inside the Earth.','Magma','Inside the Earth it is magma. Outside it is lava.','الصهارة: صخور ساخنة منصهرة داخل الأرض.'),
+fd('storm','___ Waves: Huge storm waves hitting the land during hurricanes.','Ocean','Hurricanes push huge ocean waves onto the land.','أمواج المحيط: أمواج ضخمة تضرب اليابسة أثناء الأعاصير.'),
+fd('flood','___: Man-made walls holding back water.','Dams','People build dams to hold water back. If a dam breaks, it causes a flood.','السدود: جدران يبنيها الإنسان لحجز الماء.'),
+
+wr('quake','What scale is used to measure the size of an earthquake?','The Richter scale.',/\bri[ck]*h?t[ea]r|magnitude/i,'Remember: Richter scale = earthquake size.','ما المقياس المستخدم لقياس قوة الزلزال؟'),
+wr('flood','What happens when water covers land that is usually dry?','A flood happens.',/\bflood/i,'Water covers dry land = flood.','ماذا يحدث عندما يغطي الماء أرضًا جافة عادةً؟'),
+wr('storm','What is the most dangerous part of a hurricane?','The storm surge.',/surge|eye ?wall/i,'A storm surge is ocean water pushed onto the land. The strongest winds are in the eyewall.','ما أخطر جزء في الإعصار؟'),
+wr('storm','What computer model do scientists use to predict storm surges?','The SLOSH model.',/\bslosh/i,'SLOSH predicts how high the storm surge will be.','ما النموذج الحاسوبي الذي يستخدمه العلماء للتنبؤ بارتفاع مياه العاصفة؟'),
+wr('volcano','Which volcanoes have broad and gentle slopes?','Shield volcanoes.',/\bsh[ie]{2}ld/i,'Shield volcanoes are wide with gentle slopes.','أي البراكين عريضة ومنحدراتها خفيفة؟')
+];
+Q.forEach((q,i)=>q.id=i);
+const S={A:['Choose the correct answer','10 questions'],B:['True or False','10 questions'],C:['Fill in the gaps, box 1','5 words'],D:['Fill in the gaps, box 2','5 words'],E:['Answer the questions','5 questions, you write']};
+
+const PIC={
+earth:'<rect width="640" height="170" fill="#bfe0ee"/><rect y="44" width="640" height="22" fill="#7a5a3c"/><rect y="38" width="640" height="8" fill="#5f9a4a"/><rect y="66" width="640" height="104" fill="#d8672a"/><path d="M0 100q80-22 160 0t160 0 160 0 160 0v70H0z" fill="#b9430f"/><path d="M318 38l10 14-8 14" stroke="#1c2a35" stroke-width="4" fill="none"/>',
+volcano:'<rect width="640" height="170" fill="#f6d3b3"/><circle cx="296" cy="30" r="22" fill="#7d8790"/><circle cx="326" cy="20" r="26" fill="#96a0a8"/><circle cx="356" cy="32" r="20" fill="#7d8790"/><path d="M130 170L290 52h64l160 118z" fill="#5a4a46"/><path d="M290 52h64l14 12-14 30-10-14-12 52-14-46-14 22-12-38z" fill="#e2521a"/><rect y="156" width="640" height="14" fill="#3f3532"/>',
+quake:'<rect width="640" height="170" fill="#d5dfe6"/><path d="M0 100h300l-14 22 22 18-12 30H0z" fill="#8a6a4a"/><path d="M640 112H316l-12 20 20 16-10 22h326z" fill="#77583b"/><g transform="rotate(-7 170 80)"><rect x="135" y="48" width="70" height="54" fill="#f4e7cf"/><path d="M125 50l45-32 45 32z" fill="#b3411c"/><rect x="158" y="72" width="20" height="30" fill="#5b7384"/></g><g transform="rotate(8 470 90)"><rect x="430" y="46" width="80" height="68" fill="#fff"/><path d="M420 48l50-34 50 34z" fill="#0f6a8b"/><rect x="460" y="82" width="22" height="32" fill="#8a6a4a"/></g>',
+storm:'<rect width="640" height="170" fill="#0f6a8b"/><g fill="none" stroke="#fff" stroke-linecap="round"><ellipse cx="320" cy="85" rx="66" ry="30" stroke-width="22"/><path d="M200 92c10-60 110-80 190-62" stroke-width="16" opacity=".85"/><path d="M440 78c-10 60-110 80-190 62" stroke-width="16" opacity=".85"/><path d="M140 118c-10-60 60-104 140-108M500 52c10 60-60 104-140 108" stroke-width="9" opacity=".55"/></g><ellipse cx="320" cy="85" rx="30" ry="12" fill="#0a4a62"/>',
+flood:'<rect width="640" height="170" fill="#aebfcb"/><g stroke="#dfeaf1" stroke-width="3"><path d="M60 10l-8 24M150 24l-8 24M250 6l-8 24M390 14l-8 24M500 4l-8 24M590 26l-8 24M330 34l-8 24"/></g><rect x="170" y="66" width="90" height="80" fill="#f4e7cf"/><path d="M158 68l57-40 57 40z" fill="#b3411c"/><rect x="390" y="76" width="80" height="70" fill="#fff"/><path d="M380 78l50-36 50 36z" fill="#5a4a46"/><rect x="190" y="82" width="20" height="18" fill="#5b7384"/><rect x="420" y="90" width="20" height="18" fill="#5b7384"/><path d="M0 122q40-14 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0v48H0z" fill="#0f6a8b"/><path d="M0 144q40-12 80 0t80 0 80 0 80 0 80 0 80 0 80 0 80 0v26H0z" fill="#0a4f69"/>'};
+
+const $=id=>document.getElementById(id), app=$('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let best={};try{best=JSON.parse(localStorage.getItem('yamen-hazards'))||{}}catch(e){}
+const saveBest=(k,n)=>{if(!(best[k]>=n)){best[k]=n;try{localStorage.setItem('yamen-hazards',JSON.stringify(best))}catch(e){}}};
+
+let run=null;
+/* Seismograph: each correct answer is a strong wave */
+function trace(){
+  const n=run?run.list.length:35,w=700/n;let p='M0 28';
+  for(let i=0;i<n;i++){const x=i*w,r=run&&!(run.exam&&!run.done)?run.res[i]:null,h=r?(r.ok?24:3):0;
+    p+=h?`L${x+w*.2} 28L${x+w*.35} ${28-h}L${x+w*.55} ${28+h}L${x+w*.7} ${28-h*.5}L${x+w*.85} 28`:'';p+=`L${x+w} 28`}
+  $('trace').innerHTML=`<path d="${p}" fill="none" stroke="#ff9a5c" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+}
+function home(){
+  run=null;$('home').hidden=true;$('count').textContent='';$('title').textContent="Yamen's Science Exercises";trace();
+  const card=(k,l,n,d,t,c='')=>`<button class="sec ${c}" data-k="${k}"><span class="l">${l}</span><span><b>${n}</b><small>${d}</small></span><span class="best">${best[k]!=null?best[k]+'/'+t:''}</span></button>`;
+  app.innerHTML=`<p class="intro">Earthquakes, volcanoes, hurricanes and floods. Pick a part and start. Every right answer makes a big wave on the line above.</p><div class="list">${
+    Object.keys(S).map(k=>card(k,k,S[k][0],S[k][1],Q.filter(q=>q.s==k).length)).join('')}${card('X','★','Full test','All 35 questions, answers at the end',35,'exam')}</div>`;
+  app.querySelectorAll('.sec').forEach(b=>b.onclick=()=>b.dataset.k=='X'?start(Q,'Full test','X',true):start(Q.filter(q=>q.s==b.dataset.k),S[b.dataset.k][0],b.dataset.k));
+  scrollTo(0,0);
+}
+function start(list,name,key,exam=false){run={list:exam?list:shuffle(list),name,key,exam,i:0,res:[]};$('home').hidden=false;$('title').textContent=name;show()}
+const text=(q,fill)=>esc(q.q).replace('___',`<span class="gap">${fill?esc(fill):'&nbsp;'}</span>`);
+
+function show(){
+  const q=run.list[run.i];trace();$('count').textContent=`${run.i+1} / ${run.list.length}`;
+  const kind={A:'Choose the correct answer',B:'True or False?',C:'Choose a word from the box',D:'Choose a word from the box',E:'Write your answer'}[q.s];
+  app.innerHTML=`<div class="card"><div class="scene"><svg viewBox="0 0 640 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PIC[q.t]}</svg></div><div class="body">
+  <div class="kind">${kind}</div><p class="q" id="q">${text(q)}</p><div id="ans"></div>
+  ${run.exam?'':`<button class="help" id="help" aria-expanded="false">Arabic meaning</button><p class="ar" id="ar" lang="ar" hidden>${q.ar}</p>`}<div id="fb" aria-live="polite"></div></div></div>`;
+  if(!run.exam)$('help').onclick=()=>{const h=$('ar').hidden;$('ar').hidden=!h;$('help').setAttribute('aria-expanded',h)};
+  if(q.o){
+    const o=q.s=='B'?q.o:shuffle(q.o);
+    $('ans').innerHTML=`<div class="opts">${o.map(x=>`<button>${x}</button>`).join('')}</div>`;
+    $('ans').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+      $('ans').querySelectorAll('button').forEach(x=>{x.disabled=true;if(!run.exam&&x.textContent==q.a)x.classList.add('right')});
+      b.classList.add(run.exam?'picked':b.textContent==q.a?'right':'wrong');
+      if(q.s!='B')$('q').innerHTML=text(q,run.exam?b.textContent:q.a);
+      answer(q,b.textContent,b.textContent==q.a)});
+  }else{
+    $('ans').innerHTML='<form><input id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your answer" placeholder="Write here"><button class="main">Check</button></form>';
+    if(run.exam)$('ans').querySelector('button').textContent='Save answer';
+    $('ans').firstChild.onsubmit=e=>{e.preventDefault();const v=$('inp').value.trim();if(!v){$('inp').focus();return}
+      $('inp').disabled=true;$('ans').querySelector('button').hidden=true;answer(q,v,q.k.test(v))};
+  }
+  scrollTo(0,0);
+}
+function answer(q,given,ok){
+  run.res[run.i]={q,given,ok};trace();
+  const last=run.i==run.list.length-1;
+  $('fb').innerHTML=run.exam?`<div class="act"><button class="main" id="next">${last?'See my score':'Next'}</button></div>`:
+   `<div class="fb ${ok?'good':''}"><p><b>${ok?'Correct!':'Not yet.'}</b> ${ok&&q.o?'':'Answer: <b>'+q.a+'</b>'}</p><p>${q.e}</p></div><div class="act"><button class="main" id="next">${last?'See my score':'Next'}</button>${!ok&&!q.o?'<button class="plain" id="mine">My answer means the same</button>':''}</div>`;
+  $('next').onclick=()=>{if(last)finish();else{run.i++;show()}};
+  if($('mine'))$('mine').onclick=()=>{run.res[run.i].ok=true;$('mine').remove();$('fb').firstChild.classList.add('good');$('fb').querySelector('b').textContent='OK, counted.';trace();$('next').focus()};
+  $('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'});
+}
+function finish(){
+  run.done=true;trace();const n=run.list.length,g=run.res.filter(r=>r.ok).length,miss=run.res.filter(r=>!r.ok);
+  if(run.key)saveBest(run.key,g);$('count').textContent='';
+  app.innerHTML=`<div class="card"><div class="body"><p class="big">${g} / ${n}</p><p>${g==n?'Everything is right. Well done, Yamen!':g>=n*.7?'Good work, Yamen. Fix these and you are ready.':'Keep going, Yamen. Read these, then try them again.'}</p>
+  <div class="act">${miss.length?`<button class="main" id="again">Practice my mistakes (${miss.length})</button>`:''}<button class="${miss.length?'plain':'main'}" id="back">Back to all parts</button></div>
+  ${miss.length?'<div style="margin-top:18px">'+miss.map(r=>`<div class="rev"><p><b>${text(r.q,r.q.o&&r.q.s!='B'?r.q.a:'').replace('<span class="gap">&nbsp;</span>','')}</b></p><p class="bad">You: ${esc(r.given)}</p><p class="good-t">Answer: ${r.q.a}</p><p>${r.q.e}</p><p class="ar" lang="ar">${r.q.ar}</p></div>`).join('')+'</div>':''}</div></div>`;
+  if(miss.length)$('again').onclick=()=>start(miss.map(r=>r.q),'My mistakes',null);
+  $('back').onclick=home;scrollTo(0,0);
+}
+$('home').onclick=home;home();
+</script>
+</body>
+</html>
