@@ -58,6 +58,16 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--g);outline-offse
 .foot{color:var(--mut);font-size:12.5px;line-height:1.7;text-align:center;margin:auto 0 0}
 .app h2{margin:0 0 4px;font-size:19px}.app p{margin:0 0 12px;color:var(--mut);font-size:15.5px}
 .score small{font-size:.45em;font-weight:500}.stack{display:grid;gap:10px}
+.crew h2{margin:0 0 2px;font-size:19px;overflow-wrap:anywhere}
+.crew table{width:100%;border-collapse:collapse;margin:10px 0 14px}
+.crew th{font-size:13px;font-weight:500;color:var(--mut);text-align:center;padding:0 4px 4px}.crew th:nth-child(2),.crew td:nth-child(2){text-align:start;overflow-wrap:anywhere}
+.crew td{border-top:1px solid var(--line);padding:9px 4px;text-align:center;font-weight:700}.crew td:first-child{width:34px;color:var(--mut)}
+.crew tr.me td{background:var(--soft);color:var(--p)}
+.crew label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.crew input{font:500 17px/1.5 Plex,system-ui,sans-serif;width:100%;padding:11px 13px;border:1.5px solid #8a97a3;border-radius:12px;background:#fff;color:var(--ink)}
+.crew input:focus{outline:3px solid var(--g);outline-offset:1px}
+.crew summary{cursor:pointer;font-weight:700;padding:4px 0}
+.crew .link{background:none;color:var(--mut);font-size:14px;font-weight:500;padding:8px;text-decoration:underline}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -82,6 +92,74 @@ const DKEY = 'daily-' + C.app;
 const doneDays = () => { try { return JSON.parse(localStorage.getItem(DKEY)) || {}; } catch { return {}; } };
 const before = (s) => new Date((dayNo(s) - 1) * 864e5).toISOString().slice(0, 10);
 const streak = () => { const r = doneDays(); let d = today(), n = 0; if (!r[d]) d = before(d); while (r[d]) { n++; d = before(d); } return n; };
+// Friends' ranking (apps-1240): a board = {g: id, n: name, p: {player: [name, {day: score}]}}. It lives in the link's # part (never sent to a server)
+// and on each phone; opening a link merges both, so the newest link holds everyone's scores. Text from a link is untrusted: always esc().
+const CKEY = 'crew-' + C.app, MAX_P = 12, DAYS = 7, ZERO = 20800, pals = C.app === 'rukhsa' ? 'زملائك' : 'أصحابك';
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const clean = (s, n) => [...String(s).replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim()].slice(0, n).join('').trim();
+const rid = (n) => Array.from({ length: n }, () => Math.floor(Math.random() * 36).toString(36)).join('');
+const recent = (scores) => Object.fromEntries(Object.entries(scores).filter(([d]) => +d > dayNo(today()) - DAYS && +d <= dayNo(today()) + 1));
+const pack = (b) => {
+  const text = JSON.stringify([b.g, b.n, ranked(b).slice(0, MAX_P).map((r) => [r.id, r.name, Object.entries(recent(b.p[r.id][1])).map(([d, s]) => (+d - ZERO).toString(36).padStart(2, '0') + s).join('')])]);
+  return btoa(String.fromCharCode(...new TextEncoder().encode(text))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const unpack = (s) => {
+  try {
+    const [g, n, list] = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+    if (!/^[0-9a-z]{6}$/.test(g) || !Array.isArray(list)) return null;
+    const p = {};
+    for (const [id, name, scores] of list.slice(0, MAX_P)) if (/^[0-9a-z]{6}$/.test(id) && clean(name, 16) && /^([0-9a-z]{2}[0-5])*$/.test(scores)) p[id] = [clean(name, 16), recent(Object.fromEntries((scores.match(/.{3}/g) || []).map((x) => [parseInt(x.slice(0, 2), 36) + ZERO, +x[2]])))];
+    return { g, n: clean(n, 20) || 'التحدي', p };
+  } catch { return null; }
+};
+let crew = { me: rid(6), name: '', list: {} };
+try { const c = JSON.parse(localStorage.getItem(CKEY)); if (c && /^[0-9a-z]{6}$/.test(c.me) && c.list && typeof c.list === 'object') crew = { me: c.me, name: clean(c.name || '', 16), list: c.list }; } catch {}
+const saveCrew = () => { try { localStorage.setItem(CKEY, JSON.stringify(crew)); } catch {} };
+// The first score of a day stays; my own row is always the one on my phone.
+const merge = (mine, link) => { if (!mine) return link; const p = { ...mine.p }; for (const [id, [name, sc]] of Object.entries(link.p)) if (id !== crew.me && (p[id] || Object.keys(p).length < MAX_P)) p[id] = [name, { ...sc, ...(p[id]?.[1] || {}) }]; return { ...mine, p }; };
+const ranked = (b) => Object.entries(b.p).map(([id, [name, sc]]) => { const r = recent(sc); return { id, name, today: r[dayNo(today())], sum: Object.values(r).reduce((a, x) => a + x, 0) }; }).sort((a, x) => x.sum - a.sum || (x.today ?? -1) - (a.today ?? -1) || (a.id < x.id ? -1 : 1));
+const hash = new URLSearchParams(location.hash.slice(1));
+let guest = day === today() && hash.get('c') ? unpack(hash.get('c')) : null; // a board I am not in yet
+if (guest && crew.list[guest.g]) { crew.list[guest.g] = { ...merge(crew.list[guest.g], guest), at: Date.now() }; saveCrew(); guest = { ...guest, member: true }; }
+addEventListener('hashchange', () => location.reload()); // a newer link of the same page opened in this tab
+const board = (b) => { const rows = ranked(b); return `<table><thead><tr><th></th><th scope="col">الاسم</th><th scope="col">اليوم</th><th scope="col">آخر ${num(DAYS)} أيام</th></tr></thead><tbody>${rows.map((r, i) => `<tr${r.id === crew.me ? ' class="me"' : ''}><td>${num(i + 1)}</td><td>${esc(r.name)}</td><td>${r.today === undefined ? 'لم يحل' : num(r.today)}</td><td>${num(r.sum)}</td></tr>`).join('')}</tbody></table>`; };
+const crewLink = (b) => `${location.origin}${location.pathname}?d#c=${pack(b)}`;
+function crewHtml() {
+  const own = Object.values(crew.list).sort((a, b) => (b.g === guest?.g) - (a.g === guest?.g) || (b.at || 0) - (a.at || 0));
+  const form = (button) => `<form class="stack" id="join"><label>اسمك${guest ? '' : ' (ليظهر ترتيبك)'}<input id="cname" maxlength="16" autocomplete="off" value="${esc(crew.name)}"></label><button class="wa">${button}</button><p class="n">اسمك يظهر لمن معه الرابط فقط، ولا نحفظه عندنا.</p></form>`;
+  let h = own.map((b) => { const rows = ranked(b), at = rows.findIndex((r) => r.id === crew.me) + 1; return `<section class="card crew"><h2>${rows.length > 1 ? `ترتيبك: ${num(at)} من ${num(rows.length)}` : 'أنت أول واحد في الترتيب'}</h2>${rows.length > 1 ? '' : `<p class="n">أرسل الرابط إلى ${pals}، ومن يحل يظهر اسمه هنا.</p>`}${board(b)}<button class="wa" data-send="${b.g}">أرسل الترتيب إلى ${pals}</button><button class="link" data-leave="${b.g}">الخروج من هذا الترتيب</button></section>`; }).join('');
+  if (guest && !guest.member) h = `<section class="card crew"><h2>أين ترتيبك بينهم؟</h2>${board(guest)}${Object.keys(guest.p).length >= MAX_P ? `<p class="n">اكتمل العدد هنا (${num(MAX_P)} مشاركًا).</p>` : form('اعرف ترتيبي وأرسله')}</section>` + h;
+  else if (!own.length) h = `<section class="card crew"><h2>من الأول بين ${pals}؟</h2>${form(`أرسل التحدي إلى ${pals}`)}</section>`;
+  return h;
+}
+function crewOn(mine, plain) {
+  const box = document.getElementById('crew'); if (!box) return;
+  const me = (b) => { const sc = b.p[crew.me]?.[1] || {}; b.p[crew.me] = [crew.name, { [dayNo(today())]: mine, ...recent(sc) }]; b.at ??= Date.now(); return b; };
+  for (const b of Object.values(crew.list)) me(b); if (Object.keys(crew.list).length) saveCrew();
+  const share = (b) => {
+    const rows = ranked(b); track('web_crew_share', { n: rows.length });
+    send(`🏆 ${rows.length > 1 ? `ترتيبنا في ${C.say}\n${rows.slice(0, 5).map((r, i) => `${num(i + 1)}. ${r.name}: ${num(r.sum)}`).join('\n')}` : `${rows[0].name} جاب ${num(mine)} من ${num(5)} في ${C.say}`}\n\nحل أسئلة اليوم واعرف ترتيبك، بدون تحميل:\n${crewLink(b)}`);
+  };
+  const draw = () => {
+    box.innerHTML = crewHtml();
+    const form = box.querySelector('form');
+    if (form) form.onsubmit = (e) => {
+      e.preventDefault(); const f = document.getElementById('cname'), name = clean(f.value, 16);
+      if (!name) { if (guest) f.focus(); else plain(); return; } // no name = the plain challenge, still one tap
+      crew.name = name; const join = !!guest && !guest.member;
+      const b = join ? guest : { g: rid(6), n: 'التحدي', p: {} };
+      delete b.member; b.at = Date.now(); crew.list[b.g] = b; for (const x of Object.values(crew.list)) me(x); if (join) guest = { ...b, member: true }; saveCrew();
+      track(join ? 'web_crew_join' : 'web_crew_make', { n: Object.keys(b.p).length }); draw(); box.scrollIntoView({ block: 'start' }); share(b);
+    };
+    box.querySelectorAll('[data-send]').forEach((x) => (x.onclick = () => share(crew.list[x.dataset.send])));
+    box.querySelectorAll('[data-leave]').forEach((x) => (x.onclick = () => { if (!confirm('تخرج من هذا الترتيب على هذا الجوال؟')) return; delete crew.list[x.dataset.leave]; if (guest?.g === x.dataset.leave) guest = null; saveCrew(); draw(); }));
+  };
+  draw();
+}
+async function send(text) {
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+}
 const invited = ids.length > 0;
 const rawScore = url.get('s');
 let friend = invited && /^\d{1,2}$/.test(rawScore || '') && +rawScore <= ids.length ? +rawScore : null;
@@ -123,10 +201,11 @@ function show(html, focus) { $.innerHTML = html; scrollTo(0, 0); $.querySelector
 const count = (n) => (n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : `${num(n)} أسئلة`);
 
 function intro() {
-  track('web_open', { n: ids.length, daily: !!day });
+  track('web_open', { n: ids.length, daily: !!day, crew: !!guest });
   const title = day && friend === null ? `${C.say} ${day === today() ? 'اليوم' : `(${num(+day.slice(8))}/${num(+day.slice(5, 7))})`}` : friend !== null ? `${C.mate} جاب ${num(friend)} من ${num(ids.length)}` : invited ? `${C.mate} أرسل لك تحديًا` : C.ask;
+  const crewTop = guest ? `<section class="card crew"><h2>أين ترتيبك بينهم؟</h2><p class="n">حل نفس الأسئلة واعرف ترتيبك.</p>${board(crew.list[guest.g] || guest)}</section>` : '';
   const sub = day && friend === null ? `${count(ids.length)} متكررة، نفسها لكل ${C.all} ${day === today() ? 'اليوم' : 'في ذلك اليوم'}، والحل يظهر بعد كل إجابة.` : friend !== null ? 'نفس الأسئلة عندك الآن. تقدر تجيب أعلى؟' : `${count(ids.length)} ${C.kind}، والحل يظهر بعد كل إجابة.`;
-  show(`${brand}<section class="card hero"><h1>${title}</h1><p>${sub}</p></section>
+  show(`${brand}<section class="card hero"><h1>${title}</h1><p>${sub}</p></section>${crewTop}
   <button class="gold" id="go">ابدأ التحدي</button>
   <p class="n" style="text-align:center">بدون تحميل ولا تسجيل، أقل من ${num(5)} دقائق</p>${foot}`);
   document.getElementById('go').onclick = () => { track('web_start', { daily: !!day }); ask(); };
@@ -161,7 +240,8 @@ function result(again) {
   const grid = qs.map((q, i) => (picks[i] === q.a ? '🟩' : '🟥')).join('');
   show(`${brand}<section class="card hero"><h1>${head}</h1><div class="score">${num(mine)} <small>من</small> ${num(all)}</div><div class="grid" aria-hidden="true">${grid}</div></section>
   ${friend !== null ? `<div class="vs"><div>أنت<b>${num(mine)}</b></div><div>${C.mate}<b>${num(friend)}</b></div></div>` : ''}
-  <button class="wa" id="share">${friend !== null ? `رُدّ التحدي على ${C.mateObj}` : C.share}</button>
+  ${day === today() ? '<div id="crew" class="stack"></div>' : ''}
+  <button class="wa" id="share"${day === today() ? ' hidden' : ''}>${friend !== null ? `رُدّ التحدي على ${C.mateObj}` : C.share}</button>
   ${tomorrow}
   <section class="card app"><h2>${C.appTitle}</h2><p>${C.pitch}</p><div class="stack">${stores()}</div></section>
   ${day === today() ? '' : '<a class="btn ghost" href="?d">تحدي اليوم: الأسئلة نفسها للجميع</a>'}
@@ -169,15 +249,21 @@ function result(again) {
   document.getElementById('share').onclick = async () => {
     track('web_share', { score: mine, daily: !!day });
     const text = day ? `${C.say} ${day === today() ? 'اليوم' : ''} 🎯 ${num(mine)} من ${num(all)}\n${grid}\nنفس الأسئلة لكل ${C.all}، ${C.app === 'rukhsa' ? 'كم تتوقع تجيب؟' : 'تقدر تغلبني؟'} افتحها بدون تحميل:\n${link(mine)}` : `${C.say} 🎯 ${num(mine)}/${num(all)}\n${grid}\nنفس الأسئلة عندك، تقدر تجيب أعلى؟ افتحها مباشرة بدون تحميل:\n${link(mine)}`;
-    if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-    location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+    send(text);
   };
+  if (day === today()) crewOn(mine, () => document.getElementById('share').onclick());
   $.querySelectorAll('[data-store]').forEach((a) => a.addEventListener('click', () => track('web_store', { store: a.dataset.store })));
   document.getElementById('more').onclick = async (e) => { e.target.disabled = true; const was = ids; const wasDay = day; round++; friend = null; day = null; ids = random(5, was); try { await load(); ask(); } catch { ids = was; day = wasDay; fail(); } };
 }
 function fail() { show(`${brand}<section class="card"><p style="margin:0 0 12px">تعذّر تحميل الأسئلة. تأكد من الاتصال ثم أعد المحاولة.</p><button id="again">أعد المحاولة</button></section>`); document.getElementById('again').onclick = boot; }
 async function boot() { if (!ids.length) ids = random(5); try {
     const want = ids.join(); await load();
+    const fromApp = hash.get('r');
+    if (day && ids.join() === want && !doneDays()[day] && new RegExp(`^[01]{${qs.length}}$`).test(fromApp || '')) {
+      picks = qs.map((q, i) => (fromApp[i] === '1' ? q.a : q.a ? 0 : 1)); track('web_open', { n: ids.length, daily: true, from: 'app' });
+      try { localStorage.setItem(DKEY, JSON.stringify({ ...doneDays(), [day]: picks })); } catch {}
+      return result(true);
+    }
     const old = day && ids.join() === want ? doneDays()[day] : null; // already played on this phone: straight to the result
     if (Array.isArray(old) && old.length === qs.length) { picks = old; track('web_open', { n: ids.length, daily: true, again: true }); return result(true); }
     intro();
