@@ -201,7 +201,7 @@ function show(html, focus) { $.innerHTML = html; scrollTo(0, 0); $.querySelector
 const count = (n) => (n === 1 ? 'سؤال واحد' : n === 2 ? 'سؤالان' : `${num(n)} أسئلة`);
 
 function intro() {
-  track('web_open', { n: ids.length, daily: !!day, crew: !!guest });
+  track('web_open', { n: ids.length, daily: !!day, crew: !!guest, from: (/^[a-z]{2,8}$/.exec(url.get('from') || '') || [])[0] });
   const title = day && friend === null ? `${C.say} ${day === today() ? 'اليوم' : `(${num(+day.slice(8))}/${num(+day.slice(5, 7))})`}` : friend !== null ? `${C.mate} جاب ${num(friend)} من ${num(ids.length)}` : invited ? `${C.mate} أرسل لك تحديًا` : C.ask;
   const crewTop = guest ? `<section class="card crew"><h2>أين ترتيبك بينهم؟</h2><p class="n">حل نفس الأسئلة واعرف ترتيبك.</p>${board(crew.list[guest.g] || guest)}</section>` : '';
   const sub = day && friend === null ? `${count(ids.length)} متكررة، نفسها لكل ${C.all} ${day === today() ? 'اليوم' : 'في ذلك اليوم'}، والحل يظهر بعد كل إجابة.` : friend !== null ? 'نفس الأسئلة عندك الآن. تقدر تجيب أعلى؟' : `${count(ids.length)} ${C.kind}، والحل يظهر بعد كل إجابة.`;
