@@ -138,7 +138,7 @@ VIEWS.home=()=>{
   ['t3','الأربعاء: الوحدات 6–11 (12 مجموعة) — سجّل صوتك وقارن.'],
   ['t4','الأربعاء: الوحدات 1–5 (10 مجموعات) — مراجعة سريعة.'],
   ['t5','الخميس صباحًا: المحاكي مرتين + الأسئلة الشخصية مرة أخيرة.']].map(([k,t])=>`<label><input type="checkbox" ${S.plan[k]?'checked':''} onchange="S.plan['${k}']=this.checked;save()"><span>${t}</span></label>`).join('')}</div>
- <div class="foot">من إعداد <span class="en">Mr. Mahmoud Abuhend</span> · بالتوفيق يا مهند 🌟</div>`};
+ <div class="foot">من إعداد <span class="en">Mr. Mahmoud Abuhend · <a href="tel:+966542260935" dir="ltr" style="color:inherit;text-decoration:none;white-space:nowrap">0542260935</a></span> · بالتوفيق يا مهند 🌟</div>`};
 // ---------- PERSONAL
 VIEWS.me=()=>{
  const seen=new Map();ALL.forEach(s=>s.parts.filter(p=>p.part=='Part 1').forEach(p=>{const k=p.q.toLowerCase().replace(/[^a-z ]/g,'').trim();if(!seen.has(k))seen.set(k,p)}));
