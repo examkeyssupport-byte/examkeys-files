@@ -185,7 +185,7 @@ const stores = () => {
   const ios = `<a class="btn gold" data-store="ios" href="${C.ios}">حمّل التطبيق من App Store</a>`;
   const play = PLAY && `<a class="btn gold" data-store="android" href="${PLAY}">حمّل التطبيق من Google Play</a>`;
   if (phone === 'ios') return ios;
-  if (phone === 'android') return play || `<p>نسخة الأندرويد قريبًا. تابع جديدها في قناة التليجرام:</p><a class="btn gold" data-store="telegram" href="${C.tg}">قناة التليجرام</a>`;
+  if (phone === 'android') return play || `<a class="btn gold" data-store="join" href="https://examkeyssupport-byte.github.io/examkeys-files/asila/tahsili-android/?from=c">انضم إلى نسخة الأندرويد التجريبية</a>`;
   return ios + (play || '');
 };
 // People who came from the app, or said they have it, never see the store card again on this phone.
