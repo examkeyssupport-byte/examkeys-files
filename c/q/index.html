@@ -56,7 +56,7 @@ button:focus-visible,.btn:focus-visible{outline:3px solid var(--g);outline-offse
 .vs b{display:block;font-size:30px;line-height:1.4;color:var(--p)}
 .grid{font-size:26px;letter-spacing:4px}
 .foot{color:var(--mut);font-size:12.5px;line-height:1.7;text-align:center;margin:auto 0 0}
-.app h2{margin:0 0 4px;font-size:19px}.app p{margin:0 0 12px;color:var(--mut);font-size:15.5px}
+.has{background:none;color:var(--mut);font-size:14.5px;font-weight:500;padding:10px 8px 0;text-decoration:underline}.app h2{margin:0 0 4px;font-size:19px}.app p{margin:0 0 12px;color:var(--mut);font-size:15.5px}
 .score small{font-size:.45em;font-weight:500}.stack{display:grid;gap:10px}
 .crew h2{margin:0 0 2px;font-size:19px;overflow-wrap:anywhere}
 .crew table{width:100%;border-collapse:collapse;margin:10px 0 14px}
@@ -188,6 +188,10 @@ const stores = () => {
   if (phone === 'android') return play || `<p>نسخة الأندرويد قريبًا. تابع جديدها في قناة التليجرام:</p><a class="btn gold" data-store="telegram" href="${C.tg}">قناة التليجرام</a>`;
   return ios + (play || '');
 };
+// People who came from the app, or said they have it, never see the store card again on this phone.
+const hasApp = () => { try { return localStorage['app-' + C.app] === '1'; } catch { return false; } };
+const setApp = () => { try { localStorage['app-' + C.app] = '1'; } catch {} };
+const appCard = () => hasApp() ? '' : `<section class="card app" id="appcard"><h2>${C.appTitle}</h2><p>${C.pitch}</p><div class="stack">${stores()}</div><button class="has" id="has">عندي التطبيق</button></section>`;
 const brand = `<div class="brand"><img src="icon.png" alt=""><span>${C.name}</span></div>`;
 const foot = `<p class="foot">تدريب مستقل غير تابع لهيئة تقويم التعليم والتدريب أو أي جهة حكومية. نجمع إحصاءات استخدام مجهولة فقط.</p>`;
 const link = (score) => day ? `${location.origin}${location.pathname}?d=${day}${score === null ? '' : `&s=${score}`}` : `${location.origin}${location.pathname}?q=${ids.map((n) => n.toString(36)).join('-')}${score === null ? '' : `&s=${score}`}`;
@@ -240,10 +244,11 @@ function result(again) {
   const grid = qs.map((q, i) => (picks[i] === q.a ? '🟩' : '🟥')).join('');
   show(`${brand}<section class="card hero"><h1>${head}</h1><div class="score">${num(mine)} <small>من</small> ${num(all)}</div><div class="grid" aria-hidden="true">${grid}</div></section>
   ${friend !== null ? `<div class="vs"><div>أنت<b>${num(mine)}</b></div><div>${C.mate}<b>${num(friend)}</b></div></div>` : ''}
+  ${guest ? '' : appCard()}
   ${day === today() ? '<div id="crew" class="stack"></div>' : ''}
   <button class="wa" id="share"${day === today() ? ' hidden' : ''}>${friend !== null ? `رُدّ التحدي على ${C.mateObj}` : C.share}</button>
   ${tomorrow}
-  <section class="card app"><h2>${C.appTitle}</h2><p>${C.pitch}</p><div class="stack">${stores()}</div></section>
+  ${guest ? appCard() : ''}
   ${day === today() ? '' : '<a class="btn ghost" href="?d">تحدي اليوم: الأسئلة نفسها للجميع</a>'}
   <button class="ghost" id="more">خمسة أسئلة ثانية</button>${foot}`);
   document.getElementById('share').onclick = async () => {
@@ -253,12 +258,15 @@ function result(again) {
   };
   if (day === today()) crewOn(mine, () => document.getElementById('share').onclick());
   $.querySelectorAll('[data-store]').forEach((a) => a.addEventListener('click', () => track('web_store', { store: a.dataset.store })));
+  const has = document.getElementById('has');
+  if (has) has.onclick = () => { setApp(); track('web_has_app'); document.getElementById('appcard').remove(); };
   document.getElementById('more').onclick = async (e) => { e.target.disabled = true; const was = ids; const wasDay = day; round++; friend = null; day = null; ids = random(5, was); try { await load(); ask(); } catch { ids = was; day = wasDay; fail(); } };
 }
 function fail() { show(`${brand}<section class="card"><p style="margin:0 0 12px">تعذّر تحميل الأسئلة. تأكد من الاتصال ثم أعد المحاولة.</p><button id="again">أعد المحاولة</button></section>`); document.getElementById('again').onclick = boot; }
 async function boot() { if (!ids.length) ids = random(5); try {
     const want = ids.join(); await load();
     const fromApp = hash.get('r');
+    if (fromApp) setApp();
     if (day && ids.join() === want && !doneDays()[day] && new RegExp(`^[01]{${qs.length}}$`).test(fromApp || '')) {
       picks = qs.map((q, i) => (fromApp[i] === '1' ? q.a : q.a ? 0 : 1)); track('web_open', { n: ids.length, daily: true, from: 'app' });
       try { localStorage.setItem(DKEY, JSON.stringify({ ...doneDays(), [day]: picks })); } catch {}
