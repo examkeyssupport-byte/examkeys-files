@@ -93,6 +93,26 @@
   ],
   "com.qudratrecurring.app": [
     {
+      "id": "qudrat-jadid-1",
+      "title": "الجديد في القدرات - العدد الأول (للجوال)",
+      "subtitle": "١٤٩ سؤالًا جديدًا من تجميعات المختبرين ٢٥ ديسمبر - ١ يناير، بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-jadid-1.pdf",
+      "pages": 80,
+      "mb": 2.8,
+      "free": true,
+      "page": "https://examkeyssupport-byte.github.io/examkeys-files/asila/malafat/qudrat-jadid-1.html"
+    },
+    {
+      "id": "qudrat-jadid-1-print",
+      "title": "الجديد في القدرات - العدد الأول (للطباعة)",
+      "subtitle": "الأسئلة الـ١٤٩ نفسها بمقاس A4: الأسئلة أولًا والحلول في آخر الملف",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/qudrat-jadid-1-print.pdf",
+      "pages": 34,
+      "mb": 2.8,
+      "free": true,
+      "page": "https://examkeyssupport-byte.github.io/examkeys-files/asila/malafat/qudrat-jadid-1-print.html"
+    },
+    {
       "id": "qudrat-new-1224",
       "title": "جديد قدرات – نماذج ديسمبر الجزء الثالث",
       "subtitle": "56 سؤالًا جديدًا من تجميعات المختبرين في ديسمبر (51 كمي و5 لفظي)، كل سؤال بالحل والشرح",
