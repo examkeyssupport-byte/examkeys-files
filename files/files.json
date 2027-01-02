@@ -305,6 +305,26 @@
   ],
   "com.rukhsarecurring.app": [
     {
+      "id": "rukhsa-jadid-1",
+      "title": "الجديد في الرخصة - العدد الأول (للجوال)",
+      "subtitle": "١٥٩ سؤالًا جديدًا من تجميعات المختبرين ٢٥ ديسمبر - ١ يناير: التربوي العام وعشرة تخصصات، بالحل والشرح",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-jadid-1.pdf",
+      "pages": 97,
+      "mb": 3,
+      "free": true,
+      "page": "https://examkeyssupport-byte.github.io/examkeys-files/asila/malafat/rukhsa-jadid-1.html"
+    },
+    {
+      "id": "rukhsa-jadid-1-print",
+      "title": "الجديد في الرخصة - العدد الأول (للطباعة)",
+      "subtitle": "الأسئلة الـ١٥٩ نفسها بمقاس A4: الأسئلة أولًا والحلول في آخر الملف",
+      "url": "https://examkeyssupport-byte.github.io/examkeys-files/files/rukhsa-jadid-1-print.pdf",
+      "pages": 39,
+      "mb": 3,
+      "free": true,
+      "page": "https://examkeyssupport-byte.github.io/examkeys-files/asila/malafat/rukhsa-jadid-1-print.html"
+    },
+    {
       "id": "rukhsa-new-1224",
       "title": "جديد الرخصة – 24 ديسمبر 2026",
       "subtitle": "46 سؤالًا جديدًا: 16 تربوي عام و30 تخصص (الإنجليزي، العربي، الإسلامية، الإدارية)، كل سؤال بالحل والشرح",
